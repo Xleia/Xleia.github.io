@@ -8,7 +8,7 @@ const years=[...new Set(articles.map(a=>a.data.pubDate.getUTCFullYear()))];
  <section class="page-intro"><p class="eyebrow">ARCHIVES</p><h1>归档</h1><p class="lead">共计 {articles.length} 篇文章</p></section>
  <section class="archive-board" aria-label="文章归档">
  {years.map(year=><div class="archive-year" id={'year-'+year}>
-  <h2>{year}</h2><ol class="article-list">
+  <h2><a href={'/archives/'+year+'/'}>{year}</a></h2><ol class="article-list">
   {articles.filter(a=>a.data.pubDate.getUTCFullYear()===year).map(a=><li class="article-list-item">
    <time class="article-date" datetime={articleDate(a)}>{articleDate(a)}</time>
    <div class="article-info"><a href={getArticlePath(a)}>{a.data.title}</a></div>

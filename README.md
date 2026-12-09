@@ -39,8 +39,13 @@ draft: false
 
 - verify:legacy：验证历史文件 Git Blob SHA 和原始文章 URL。
 - verify:site：验证生成页面、站内链接、canonical 和 Studio 资源。
-- test:blog：创建临时发布文章与草稿，测试路由和分类等，清理后重新构建并验证。
+- test:blog：创建临时发布文章与草稿，测试全文搜索、年度/月度归档、分类标签、RSS/Sitemap、草稿隔离等，清理后重新构建并验证。
+- verify:site 同时校验 47 个旧 HTML 路径及搜索、RSS、Sitemap 输出。
 - PR 与 main push 执行验证，不发布。
+
+## 博客功能
+
+全文搜索：/blog/；RSS：/rss.xml；Sitemap：/sitemap.xml。保留旧文章 URL、归档、分类和标签；旧分页跳转至完整列表。所有发现索引仅包含已发布文章。
 
 ## 部署与回滚
 

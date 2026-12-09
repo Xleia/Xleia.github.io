@@ -233,7 +233,9 @@ for (const asset of studioAssets.slice(1)) {
 
 // Historical source integrity is checked by verify-legacy.mjs.
 const legacyManifest = JSON.parse(readFileSync('scripts/legacy-manifest.json', 'utf8'));
-expectedRoutes.push(...legacyManifest.routes);
+const legacyAliases = JSON.parse(readFileSync('src/data/legacy-aliases.json', 'utf8'));
+const legacyPageRoutes = JSON.parse(readFileSync('scripts/legacy-page-routes.json', 'utf8'));
+expectedRoutes.push(...new Set([...legacyManifest.routes, ...legacyPageRoutes]));
 expectedRoutes.push('/archives/', '/categories/', '/tags/', '/studio/legacy/');
 for (const route of expectedRoutes) {
   const filename = outputPath(route);
@@ -241,6 +243,8 @@ for (const route of expectedRoutes) {
 }
 
 const htmlFiles = filesUnder(outputDirectory).filter((file) => file.endsWith('.html'));
+const indexableUrls = new Set();
+const articleUrls = new Set();
 
 for (const filename of htmlFiles) {
   const html = readFileSync(filename, 'utf8');
@@ -274,8 +278,13 @@ for (const filename of htmlFiles) {
   if (!html.includes('<meta name="description"')) failures.push(`Missing description: ${route}`);
 
   const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
-  const canonicalAliases = { '/studio/': '/', '/studio/room/': '/', '/studio/visual/': '/', '/studio/sketch/': '/' };
+  const canonicalAliases = { ...legacyAliases, '/studio/': '/', '/studio/room/': '/', '/studio/visual/': '/', '/studio/sketch/': '/' };
   const expectedCanonical = new URL(canonicalAliases[route] ?? route, siteOrigin).href;
+  if (!Object.hasOwn(canonicalAliases, route) && !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)) indexableUrls.add(pageUrl.href);
+  if (/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(route)) articleUrls.add(pageUrl.href);
+  if (Object.hasOwn(legacyAliases, route)) {
+    if (!html.includes('http-equiv="refresh"') || !html.includes('noindex, follow') || !html.includes(expectedCanonical)) failures.push('Invalid legacy redirect: ' + route);
+  }
   if (!canonicalMatch || canonicalMatch[1] !== expectedCanonical) {
     failures.push(`Unexpected canonical in ${route}: ${canonicalMatch?.[1] ?? 'missing'}`);
   }
@@ -293,6 +302,49 @@ for (const filename of htmlFiles) {
     }
   }
 }
+
+// Validate the generated discovery artifacts against the actual built article/page inventory.
+function readArtifact(path) {
+  if (!existsSync(join(outputDirectory,path))) {
+    failures.push('Missing discovery artifact: '+path);
+    return '';
+  }
+  return readFileSync(join(outputDirectory,path),'utf8');
+}
+function unescapeXml(text) {
+  return text.replace(/&(?:amp|lt|gt|quot|apos);/g, token => ({
+    '&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",
+  })[token]);
+}
+function valuesOf(xml, pattern) {
+  return [...xml.matchAll(pattern)].map(match => unescapeXml(match[1]));
+}
+function sameInventory(label, actual, expected) {
+  const values = new Set(actual);
+  if (values.size !== actual.length) failures.push(label+' contains duplicate URLs');
+  for (const url of expected) if (!values.has(url)) failures.push(label+' missing '+url);
+  for (const url of values) if (!expected.has(url)) failures.push(label+' unexpected '+url);
+}
+const sitemap = readArtifact('sitemap.xml');
+if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) failures.push('Invalid sitemap root');
+sameInventory('Sitemap', valuesOf(sitemap, /<loc>([^<]+)<\/loc>/g), indexableUrls);
+const rss = readArtifact('rss.xml');
+if (!rss.includes('<rss version="2.0"') || !rss.includes('rel="self"')) failures.push('Invalid RSS root or self-link');
+sameInventory('RSS', valuesOf(rss, /<guid isPermaLink="true">([^<]+)<\/guid>/g), articleUrls);
+try {
+  const records = JSON.parse(readArtifact('search-index.json'));
+  if (!Array.isArray(records)) throw new Error('Expected an array');
+  for (const record of records) {
+    if (!record || typeof record.path !== 'string' || typeof record.title !== 'string' ||
+        typeof record.text !== 'string' || !record.text.trim()) throw new Error('Invalid search record');
+  }
+  sameInventory('Search index', records.map(record => new URL(record.path,siteOrigin).href),articleUrls);
+} catch(error) { failures.push('Invalid search index: '+String(error)); }
+const legacySearch = readArtifact('local-search.xml');
+const legacySearchAlias = readArtifact('xml/local-search.xml');
+if (legacySearch !== legacySearchAlias || !legacySearch.includes('<search>')) failures.push('Invalid legacy search feed');
+sameInventory('Legacy search', valuesOf(legacySearch, /<url>([^<]+)<\/url>/g).map(path => new URL(path,siteOrigin).href), articleUrls);
+if (!readArtifact('robots.txt').includes('Sitemap: '+siteOrigin+'/sitemap.xml')) failures.push('Missing robots sitemap directive');
 
 if (failures.length) {
   console.error(failures.join('\n'));

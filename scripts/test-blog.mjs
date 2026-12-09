@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
+import { matchesSearch } from '../src/utils/search.ts';
 const dir = 'src/content/blog/__p0_regression';
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 function run(...args) {
@@ -10,22 +11,38 @@ function run(...args) {
 if (existsSync(dir)) throw new Error('Regression fixture directory already exists: ' + dir);
 mkdirSync(dir);
 try {
-  writeFileSync(dir + '/published.md', '---\ntitle: "P0 regression article"\npubDate: "2027-01-02"\nslug: "p0-regression-published"\ncategory: "P0Regression"\ntags: ["P0RegressionTag"]\n---\n\nRegression content.\n');
-  writeFileSync(dir + '/draft.md', '---\ntitle: "P0 regression draft"\npubDate: "2027-01-02"\nslug: "p0-regression-draft"\ncategory: "P0DraftOnly"\ntags: ["P0DraftOnlyTag"]\ndraft: true\n---\n\nDraft content.\n');
+  writeFileSync(dir + '/published.md', '---\ntitle: "P0 regression article"\npubDate: "2027-01-02"\nslug: "p0-regression-published"\ncategory: "P0Regression"\ntags: ["P0RegressionTag"]\n---\n\nRegression content. P1BodyOnlyNeedle 全文搜索专用标识。\n');
+  writeFileSync(dir + '/draft.md', '---\ntitle: "P0 regression draft"\npubDate: "2027-01-02"\nslug: "p0-regression-draft"\ncategory: "P0DraftOnly"\ntags: ["P0DraftOnlyTag"]\ndraft: true\n---\n\nDraft content. P1DraftOnlyNeedle 不应进入发布产物。\n');
   run('run', 'check');
   run('run', 'build');
   run('run', 'verify');
   const url = '/2027/01/02/p0-regression-published/';
   assert(existsSync('dist' + url + 'index.html'));
-  for (const page of ['index.html','blog/index.html','archives/index.html','categories/P0Regression/index.html','tags/P0RegressionTag/index.html']) {
+  for (const page of ['index.html','blog/index.html','archives/index.html','categories/P0Regression/index.html','tags/P0RegressionTag/index.html','tags/git/index.html','tags/测试标签/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
     assert(readFileSync('dist/' + page, 'utf8').includes(url), 'Missing article link: ' + page);
   }
   for (const path of ['2027/01/02/p0-regression-draft/index.html','categories/P0DraftOnly/index.html','tags/P0DraftOnlyTag/index.html']) {
     assert(!existsSync('dist/' + path), 'Draft leaked: ' + path);
   }
-  for (const page of ['index.html','blog/index.html','archives/index.html','categories/index.html','tags/index.html']) {
+  for (const page of ['index.html','blog/index.html','archives/index.html','categories/index.html','tags/index.html','studio/legacy/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
     assert(!readFileSync('dist/' + page, 'utf8').includes('p0-regression-draft'), 'Draft leaked in ' + page);
   }
+
+  const records = JSON.parse(readFileSync('dist/search-index.json','utf8'));
+  const record = records.find(entry => entry.path === url);
+  assert(record, 'Published article missing from index');
+  assert(!matchesSearch(record.title, 'P1BodyOnlyNeedle'), 'Body-only keyword is in title');
+  assert(matchesSearch(record.text, 'P1BodyOnlyNeedle 全文搜索专用标识'), 'Full-text multi-keyword search failed');
+  assert(matchesSearch(record.text, 'Ｐ１ＢＯＤＹＯＮＬＹＮＥＥＤＬＥ'), 'Width/case normalization failed');
+  assert(!matchesSearch(record.text, 'P1BodyOnlyNeedle missing-word-xyz'), 'Search must match all terms');
+  for (const artifact of ['search-index.json','rss.xml','sitemap.xml','local-search.xml','xml/local-search.xml']) {
+    const content = readFileSync('dist/'+artifact,'utf8');
+    assert(content.includes(url), 'Published article missing from '+artifact);
+    assert(!/p0-regression-draft|p1draftonlyneedle/i.test(content), 'Draft leaked in '+artifact);
+  }
+  assert(readFileSync('dist/studio/legacy/index.html','utf8').includes(url), 'New article not linked in Studio');
+  assert(readFileSync('dist/sitemap.xml','utf8').includes('/archives/2027/01/'), 'Month missing from sitemap');
+  console.log('P1 full-text search, dynamic archive/taxonomy, XML and draft regression passed.');
   console.log('Published article, future year, taxonomy and draft regression passed.');
 } finally {
   rmSync(dir, { recursive: true, force: true });
