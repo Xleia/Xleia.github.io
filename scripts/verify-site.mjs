@@ -231,49 +231,10 @@ for (const asset of studioAssets.slice(1)) {
 }
 
 
-// Verify the complete original article inventory and copied public assets.
-const sourceBlogDirectory = 'src/content/blog';
-const markdownFiles = filesUnder(sourceBlogDirectory).filter((file) => file.endsWith('.md'));
-const originalArticleRoutes = [];
-const articleImagePaths = new Set();
-let articleImageReferences = 0;
-
-for (const markdownFile of markdownFiles) {
-  const source = readFileSync(markdownFile, 'utf8');
-  const legacyPath = source.match(/^legacyPath: "([^"]+)"$/m)?.[1];
-  if (!legacyPath || !/^\/2023\/\d{2}\/\d{2}\/[^/]+\/$/.test(legacyPath)) {
-    failures.push(`Invalid historical route in ${markdownFile}`);
-    continue;
-  }
-  originalArticleRoutes.push(legacyPath);
-
-  for (const match of source.matchAll(/!\[[^\]]*\]\((\/img\/[^\s)]+)\)/g)) {
-    articleImageReferences++;
-    articleImagePaths.add(match[1]);
-    const imageFile = outputPath(match[1]);
-    if (!imageFile || !existsSync(imageFile)) failures.push(`Missing article image ${match[1]} in ${markdownFile}`);
-  }
-}
-
-// Ensure real legacy tables survive the conversion from HTML to Markdown.
-const expectedLegacyTables = [
-  { file: 'src/content/blog/2023-06-25-10.md', count: 6 },
-  { file: 'src/content/blog/2023-06-22-08.md', count: 1 },
-  { file: 'src/content/blog/2023-06-30-12.md', count: 8 },
-  { file: 'src/content/blog/2023-07-13-18.md', count: 1 },
-];
-for (const { file, count } of expectedLegacyTables) {
-  const markdown = readFileSync(file, 'utf8');
-  const actual = (markdown.match(/<table\s+class="legacy-table">/g) ?? []).length;
-  if (actual !== count) failures.push(`Expected ${count} restored legacy tables in ${file}, found ${actual}`);
-}
-
-if (markdownFiles.length !== 19) failures.push(`Expected 19 historical posts, found ${markdownFiles.length}`);
-if (new Set(originalArticleRoutes).size !== 19) failures.push('Expected 19 unique historical URLs');
-if (articleImageReferences !== 75) failures.push(`Expected 75 image references, found ${articleImageReferences}`);
-if (articleImagePaths.size !== 74) failures.push(`Expected 74 distinct article images, found ${articleImagePaths.size}`);
-expectedRoutes.push(...originalArticleRoutes);
-
+// Historical source integrity is checked by verify-legacy.mjs.
+const legacyManifest = JSON.parse(readFileSync('scripts/legacy-manifest.json', 'utf8'));
+expectedRoutes.push(...legacyManifest.routes);
+expectedRoutes.push('/archives/', '/categories/', '/tags/', '/studio/legacy/');
 for (const route of expectedRoutes) {
   const filename = outputPath(route);
   if (!filename || !existsSync(filename)) failures.push(`Missing route: ${route}`);

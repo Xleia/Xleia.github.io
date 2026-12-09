@@ -1,25 +1,27 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedArticles, getArticlePath, getCategories, getTags, articleDate } from '../../utils/blog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const articles = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-const categories = [...new Set(articles.map((article) => article.data.category))].sort();
-const prettyDate = (value: Date) => value.toISOString().slice(0, 10);
+const articles = await getPublishedArticles();
+const groups = getCategories(articles);
+const tags = getTags(articles);
+const categories = groups.map(group => group.slug);
+const membership = (article: (typeof articles)[number]) => groups.filter(group => group.paths.includes(getArticlePath(article))).map(group => group.slug);
+const tagNames = (article: (typeof articles)[number]) => tags.filter(group => group.paths.includes(getArticlePath(article))).map(group => group.slug);
 ---
 
-<BaseLayout title="博客" description="Xleia 的历史技术笔记及开发实践，2023 年归档文章。">
+<BaseLayout title="博客" description="Xleia 的技术笔记及开发实践。">
   <section class="page-intro">
     <p class="eyebrow">工作室 / 书架</p>
     <h1>技术博客</h1>
-    <p class="lead">完整归档 2023 年发布的 {articles.length} 篇技术笔记。旧版内容保留原貌，涉及的技术版本与配置不保证适用于当前环境。</p>
+    <p class="lead">共 {articles.length} 篇技术笔记与开发记录。</p>
   </section>
   <section aria-labelledby="archive-heading">
     <h2 id="archive-heading">全部文章</h2>
-    <div class="archive-controls" role="search" aria-label="筛选历史文章">
+    <div class="archive-controls" role="search" aria-label="筛选文章">
       <label>
         <span>关键词</span>
-        <input id="blog-search" type="search" placeholder="搜索标题或分类" autocomplete="off" />
+        <input id="blog-search" type="search" placeholder="搜索标题、分类或标签" autocomplete="off" />
       </label>
       <label>
         <span>主题</span>
@@ -32,10 +34,10 @@ const prettyDate = (value: Date) => value.toISOString().slice(0, 10);
     <p id="blog-count" class="archive-count" aria-live="polite">共 {articles.length} 篇文章</p>
     <ol class="article-list" id="blog-article-list">
       {articles.map((article) => (
-        <li class="article-list-item" data-category={article.data.category} data-title={article.data.title}>
-          <span class="article-date"><time datetime={prettyDate(article.data.pubDate)}>{prettyDate(article.data.pubDate)}</time></span>
+        <li class="article-list-item" data-categories={JSON.stringify(membership(article))} data-search={[article.data.title, article.data.category, ...membership(article), ...tagNames(article)].join(' ')}>
+          <span class="article-date"><time datetime={articleDate(article)}>{articleDate(article)}</time></span>
           <div class="article-info">
-            <a href={article.data.legacyPath}>{article.data.title}</a>
+            <a href={getArticlePath(article)}>{article.data.title}</a>
             <span class="article-category">{article.data.category}</span>
           </div>
         </li>
@@ -56,10 +58,10 @@ const prettyDate = (value: Date) => value.toISOString().slice(0, 10);
     let visible = 0;
 
     for (const entry of entries) {
-      const title = (entry.dataset.title ?? '').toLocaleLowerCase();
-      const topic = entry.dataset.category ?? '';
-      const matches = (!query || title.includes(query) || topic.toLocaleLowerCase().includes(query))
-        && (!selectedCategory || topic === selectedCategory);
+      const searchText = (entry.dataset.search ?? '').toLocaleLowerCase();
+      const topics: string[] = JSON.parse(entry.dataset.categories ?? '[]');
+      const matches = (!query || searchText.includes(query))
+        && (!selectedCategory || topics.includes(selectedCategory));
       entry.hidden = !matches;
       if (matches) visible++;
     }

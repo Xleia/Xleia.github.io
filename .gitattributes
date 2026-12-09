@@ -1,0 +1,3 @@
+src/content/blog/2023-*.md text eol=lf
+src/data/legacyTaxonomy.ts text eol=lf
+public/img/** -text

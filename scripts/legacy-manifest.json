@@ -1,0 +1,434 @@
+{
+  "baseline": "131ea141747c2c9d60bb28fdc208fd74ddb89732",
+  "files": [
+    {
+      "path": "public/img/avatar.png",
+      "sha": "ffd1c77930f623902ad3106a25247370b44e4ccd"
+    },
+    {
+      "path": "public/img/default.png",
+      "sha": "2bc2cd744cb49e00c98f17dba523970ff1b7f476"
+    },
+    {
+      "path": "public/img/favicon.png",
+      "sha": "56006e1b300f98e5b0e35330d5b058daf9f1b620"
+    },
+    {
+      "path": "public/img/fluid.png",
+      "sha": "368a58ace8fa8c5e9e9aebcec2fa503a8ee322e2"
+    },
+    {
+      "path": "public/img/loading.gif",
+      "sha": "c5126ed9c993a540f00d7580819096de15cd02a7"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/ChainTableWithoutHeaders.png",
+      "sha": "c1bd84072bab1137627ca6a19d123cde23eae34e"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/CompleteBinaryTree.png",
+      "sha": "db1df2739f6d93226bb5451e18a34c77806c7803"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/DoublyLinkedList.png",
+      "sha": "82ceef45433080b28a0b3232730b3709057c5f38"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/FullBinaryTree.png",
+      "sha": "98147c5b8b3b5dc598930a75bb9b10ccc086de0e"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/HeadedChainedTables.png",
+      "sha": "1135fb7d75b62ce44e06c9eb0e415ce9c059db1b"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/LinkedListQueue.png",
+      "sha": "f0ec47fc726b3b3295b3f76e6c677103f5079bd6"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/LinkedListStack.png",
+      "sha": "0f5aa4cc95b5b50593536ee415986fa67ef7c2c5"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/LoopLinkedList.png",
+      "sha": "8a8158b0d6621ff3d371e02e2129987cd4a21506"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/Queue.png",
+      "sha": "a2db577228c1b6338e8efc18ac52e8faaa63cab8"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/ShareStack.png",
+      "sha": "f8509cf26d3d710ad024a994286b6e3d189889c8"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/Stack.png",
+      "sha": "30c404427f3bfe48389c008603b5a1e324742f68"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/StackOrder.png",
+      "sha": "bd29536580c6183541743f81e881ad2d17255349"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/Tree.png",
+      "sha": "f1915504aaeb370e864c588b12a152f01b542bc4"
+    },
+    {
+      "path": "public/img/mdImg/dataStructure/dataStructureType.png",
+      "sha": "16e06c5e3dae21cd6bce00c10b6044a5882fa30d"
+    },
+    {
+      "path": "public/img/mdImg/git/1.png",
+      "sha": "a821fdff79b1b0bbb63eae88eeaebe7d0c36d35c"
+    },
+    {
+      "path": "public/img/mdImg/git/2.png",
+      "sha": "55c49e1c2cf93278db4f0088675b5f0eef758bfd"
+    },
+    {
+      "path": "public/img/mdImg/redis/Cache.png",
+      "sha": "29f932ff6cef39099e7201069dc2c5e21f648d72"
+    },
+    {
+      "path": "public/img/mdImg/redis/CacheAvalanche.png",
+      "sha": "ff9caf815dd5787f89e63b7fb05b4e3552571034"
+    },
+    {
+      "path": "public/img/mdImg/redis/CacheBreakdown.png",
+      "sha": "dba19b41ef39e1ca9eec775d06af43bf563ea616"
+    },
+    {
+      "path": "public/img/mdImg/redis/CachePenetration.png",
+      "sha": "63a746ae2cbe22e6d094e3d5510fb7aba17f45a1"
+    },
+    {
+      "path": "public/img/mdImg/redis/cluster.png",
+      "sha": "b26907dab05d2cfbe762cfad9de9a9b1a7b4402e"
+    },
+    {
+      "path": "public/img/mdImg/redis/redisCluster.png",
+      "sha": "f3e812d9c6fded9a256b367b94463dc062e63b69"
+    },
+    {
+      "path": "public/img/mdImg/redis/redisConnectionClusterIssue1.png",
+      "sha": "b143ba88a37f7e7a62b39b0cb34767a6b6d5fb22"
+    },
+    {
+      "path": "public/img/mdImg/redis/redisHashSurplusPartition.png",
+      "sha": "d7763edf097dbf0e326b8ed3e153d31cf6f3548b"
+    },
+    {
+      "path": "public/img/mdImg/redis/redisSlot.png",
+      "sha": "b0e648a16e61c0a0e875dc18ee8bab190f041239"
+    },
+    {
+      "path": "public/img/mdImg/redis/redisTransalationDifference.png",
+      "sha": "d389f5d3cee10bd6d14564f82545a90a508583df"
+    },
+    {
+      "path": "public/img/mdImg/redis/slot.png",
+      "sha": "0df9ebb5660d65e17eadc962ed51315297692074"
+    },
+    {
+      "path": "public/img/mdImg/springboot/AutoConfigurationCompleteProcess.png",
+      "sha": "517aee9db9c6b9d15072bc76c01697c2c17c8496"
+    },
+    {
+      "path": "public/img/mdImg/springboot/BufferingScenario.png",
+      "sha": "9c935f695da7e448d5e702db79730797e9503a82"
+    },
+    {
+      "path": "public/img/mdImg/springboot/CrossPlatformMirroringPrinciple.png",
+      "sha": "9739732fa3ed61ac7249eb617548b25080bdc25e"
+    },
+    {
+      "path": "public/img/mdImg/springboot/DecouplingScenarios.png",
+      "sha": "fa1fe49f537052b03d6d748a609fccddb85f23a4"
+    },
+    {
+      "path": "public/img/mdImg/springboot/DependencyManagementMechanism.png",
+      "sha": "783a269bc7d6b33b6ad67daf2847b80d1e64f320"
+    },
+    {
+      "path": "public/img/mdImg/springboot/EmailAgreement.png",
+      "sha": "aff1d64ea8756e5a94811a9051f2ab40d51c4c0b"
+    },
+    {
+      "path": "public/img/mdImg/springboot/ExceptionHandler.png",
+      "sha": "ad12f5ad218e5b85825466b1d80992be330a169e"
+    },
+    {
+      "path": "public/img/mdImg/springboot/FilterChainProxy.png",
+      "sha": "8acfcbc06d7ef90da714da9e6162f727e8354b53"
+    },
+    {
+      "path": "public/img/mdImg/springboot/JVM.png",
+      "sha": "fc5ddac4601333f1539ce443125118671e7d86f7"
+    },
+    {
+      "path": "public/img/mdImg/springboot/LogFacadeAndlogImplementation.png",
+      "sha": "4b40d6510c990c941fc8ef34a4e88be38e0bf6ca"
+    },
+    {
+      "path": "public/img/mdImg/springboot/PeakShavingScenario.png",
+      "sha": "bb9974e9644433d253458e5d688faa1d6b472ed7"
+    },
+    {
+      "path": "public/img/mdImg/springboot/PrometheusGrafana.png",
+      "sha": "a766056e61d66e5e965622a7ec4e011a85b2e5ef"
+    },
+    {
+      "path": "public/img/mdImg/springboot/WebMvcConfigurerInterface.png",
+      "sha": "f7b02c60c9fc37be20eccf8d0857c52fe3f2d537"
+    },
+    {
+      "path": "public/img/mdImg/springboot/axynScenario.png",
+      "sha": "a0535a5e1d1e37feacfc71a6ab67c9afd9db0f12"
+    },
+    {
+      "path": "public/img/mdImg/springboot/contentNegotiation.png",
+      "sha": "a65c8cd20e9a6bd1d2b9682d0ad8fd012dad4a80"
+    },
+    {
+      "path": "public/img/mdImg/springboot/contentType.png",
+      "sha": "c1fb1159f7a7c84fa259add6725ad331aae4ce10"
+    },
+    {
+      "path": "public/img/mdImg/springboot/defaultContentType.png",
+      "sha": "396921828065a49c042ee440a8ebfb09c22d787d"
+    },
+    {
+      "path": "public/img/mdImg/springboot/kafkaPrinciple.png",
+      "sha": "c862fb9306c00c4367bf90c9ecedc6f62df842b2"
+    },
+    {
+      "path": "public/img/mdImg/springboot/messageMode.png",
+      "sha": "46f4463c37f6d9df04beab3b8e807f1edc3ec87b"
+    },
+    {
+      "path": "public/img/mdImg/springboot/publishEventListener.png",
+      "sha": "9ca8fd95ea3c8ed27aca83b9166eb0fa3eb2a1be"
+    },
+    {
+      "path": "public/img/mdImg/springboot/securityFilterChain.png",
+      "sha": "2bf92ff27ee88be1f5fecfd1370d8b748ebc42b9"
+    },
+    {
+      "path": "public/img/mdImg/springboot/springSecurityFilterChainFrame.png",
+      "sha": "ec249d45795f50e5b52babd1175f4d3ab1b5304c"
+    },
+    {
+      "path": "public/img/mdImg/springboot/springbootLifeCycle.png",
+      "sha": "7d24ec5d6ad1059d40b04a51fbc66acd5f644995"
+    },
+    {
+      "path": "public/img/mdImg/springboot/springbootLifeCyclePlus.png",
+      "sha": "f9b7f8c6c06b5a0f6c16f2cb5d38c6b920792c7f"
+    },
+    {
+      "path": "public/img/mdImg/springboot/templateEngine.png",
+      "sha": "598db2289b316304daf1002b0ec246e64793b9ac"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/1.png",
+      "sha": "53de8bfe1f0ef30c6a90f2ac2a24e2a80060f74e"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/10.png",
+      "sha": "42e3804f30559191f8d30f4b1022ae18f87dcf0f"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/11.png",
+      "sha": "50bb82b86ed40c10fce20ea43a718124698247a3"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/12.png",
+      "sha": "5ceb308c44b99bb76bb090443c9c1ff46a0657a9"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/13.png",
+      "sha": "d6ff05a1952261614e7abf62cedd43b45c15c476"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/14.png",
+      "sha": "4b3f3dc61abfee47471c8191dea1dfe449080729"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/15.png",
+      "sha": "5c33daf2cc2ede9d64d244b744b5d006c55ade9b"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/16.png",
+      "sha": "eba932de1fe7e3d46849973c5cca9996cc989cc8"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/17.png",
+      "sha": "52b3112ce89bc0284295a7695277c0162e13f9a2"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/18.png",
+      "sha": "9808fe018a6a4fa7ae0eeca4e24c0e5af2d99e33"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/19.png",
+      "sha": "f772646664e7103c82255dcf9da1edf78f4fee3a"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/2.png",
+      "sha": "8fda3ad08193984f8d94ba248831d7978482c0d0"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/20.png",
+      "sha": "ec91a8cf4bd91c8bee31784ad2a96f7295d6ac9e"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/21.png",
+      "sha": "d7a067a437957b909a5c37bdf396eaa05c322556"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/22.png",
+      "sha": "efb3aaff960dd70b1e89968c1fd7334398730464"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/3.png",
+      "sha": "626b00ded3a19e99083938883a455a18baf4475a"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/4.png",
+      "sha": "bf0712273e678f2e4d26866ac7b6b08dc5469742"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/5.png",
+      "sha": "708b9cf63575743615c730b7159229b2f15b0e50"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/6.png",
+      "sha": "aaffdf6a569eb071dfcc5feb415b300c463974d0"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/7.png",
+      "sha": "b662ded9d5b6d0918715db7d22439661c52435f1"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/8.png",
+      "sha": "ca5a359c87a7a9ffc612f34028584c410677cb12"
+    },
+    {
+      "path": "public/img/mdImg/springcloud/9.png",
+      "sha": "558000e66ad0a9a63563d15f04fc85ba079dc9c4"
+    },
+    {
+      "path": "public/img/me.jpg",
+      "sha": "353b12bdc2b17ba92f4937a221cd5794d5d52666"
+    },
+    {
+      "path": "public/img/police_beian.png",
+      "sha": "60190da03c7ffbc39d90b68bb675902eb4f3ca72"
+    },
+    {
+      "path": "public/img/wechat.png",
+      "sha": "646de68eb933d48973818897daff14facae59868"
+    },
+    {
+      "path": "src/content/blog/2023-06-09-01.md",
+      "sha": "b63de5ef8e8ae9b53e13fdb897920a9ee1d4d846"
+    },
+    {
+      "path": "src/content/blog/2023-06-11-02.md",
+      "sha": "43463ed8ae5ccc357973278e950e210cb6c8857c"
+    },
+    {
+      "path": "src/content/blog/2023-06-15-03.md",
+      "sha": "aee23c151d87d90f7075eb430ad84b5f83923b44"
+    },
+    {
+      "path": "src/content/blog/2023-06-16-04.md",
+      "sha": "02d81c16bef8aed81916970bec67a98de63f2475"
+    },
+    {
+      "path": "src/content/blog/2023-06-19-05.md",
+      "sha": "130a9f97f2329a22a69bc8755522239a107b3dfc"
+    },
+    {
+      "path": "src/content/blog/2023-06-20-06.md",
+      "sha": "110be66e3fee971d4654d41ab905d925d6bb47e9"
+    },
+    {
+      "path": "src/content/blog/2023-06-20-07.md",
+      "sha": "26169c72dabff899c9d51d3e23e97865513a05ff"
+    },
+    {
+      "path": "src/content/blog/2023-06-22-08.md",
+      "sha": "af43f27f49a30341b1bf2ff7e56f3b442ee47c80"
+    },
+    {
+      "path": "src/content/blog/2023-06-25-09.md",
+      "sha": "a0faa269135452ea686ee4f89822d6b09db168f9"
+    },
+    {
+      "path": "src/content/blog/2023-06-25-10.md",
+      "sha": "fd8bd59ad581fb5e2434405bd45a60895169191a"
+    },
+    {
+      "path": "src/content/blog/2023-06-26-11.md",
+      "sha": "399c0d8da18fc537353e64f89725f36665dc0960"
+    },
+    {
+      "path": "src/content/blog/2023-06-30-12.md",
+      "sha": "7edde49990467fb16231ca730e488cd1825945fa"
+    },
+    {
+      "path": "src/content/blog/2023-06-30-13.md",
+      "sha": "45cf7767234e111684d97eed8fd79a3c16c3db9a"
+    },
+    {
+      "path": "src/content/blog/2023-07-02-14.md",
+      "sha": "15c513aa522ff7d94d7eec1c6397c8b88d1c4569"
+    },
+    {
+      "path": "src/content/blog/2023-07-09-15.md",
+      "sha": "4eb2ed94fedfb7352b2e7bc1b3c8426e3127d1ae"
+    },
+    {
+      "path": "src/content/blog/2023-07-09-16.md",
+      "sha": "11b54f6d69a60f9b5cda886d11ba4267e76210a9"
+    },
+    {
+      "path": "src/content/blog/2023-07-11-17.md",
+      "sha": "2717984a76a6b34bb23ab8e9a6c2636b448100b4"
+    },
+    {
+      "path": "src/content/blog/2023-07-13-18.md",
+      "sha": "681b84e143731c9860e88cc9fabc9af31b87de3b"
+    },
+    {
+      "path": "src/content/blog/2023-07-18-19.md",
+      "sha": "2df534e217229b371bb4d34a9d6ab93876695bbd"
+    },
+    {
+      "path": "src/data/legacyTaxonomy.ts",
+      "sha": "c0a72ab94247319271e8b7bba34f20ad94a15b77"
+    }
+  ],
+  "routes": [
+    "/2023/06/09/DriverManager.register()为什么会注册两次驱动/",
+    "/2023/06/11/redis学习笔记/",
+    "/2023/06/15/hello-world/",
+    "/2023/06/16/SSM整合配置PageHelper遇到的坑/",
+    "/2023/06/19/indexOf-与lastIndexOf-区别/",
+    "/2023/06/20/SpringBoot整合Redis/",
+    "/2023/06/20/本地Java连接虚拟机Redis报错/",
+    "/2023/06/22/数据结构与算法--线性结构/",
+    "/2023/06/25/Springboot3学习笔记（一）--Spring3-核心特性--快速入门/",
+    "/2023/06/25/git clone下来的vue项目报错解决/",
+    "/2023/06/26/Springboot3学习笔记（二）--Spring3-核心特性--Web开发/",
+    "/2023/06/30/git常用命令及具体上传流程/",
+    "/2023/06/30/git推送代码到远程仓库报错/",
+    "/2023/07/02/数据结构与算法---树形结构/",
+    "/2023/07/09/Springboot3学习笔记（三）--Spring3-核心特性--数据访问/",
+    "/2023/07/09/Springboot3学习笔记（四）--Spring3-核心特性--基础特性/",
+    "/2023/07/11/Springboot3学习笔记（五）--Spring3-核心特性--核心原理/",
+    "/2023/07/13/SpringBoot3学习笔记 --SpringBoot3-场景整合/",
+    "/2023/07/18/SpringCloud学习笔记/"
+  ]
+}
