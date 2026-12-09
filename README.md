@@ -1,33 +1,53 @@
 # Xleia Personal Site
 
-个人开发者网站重构工程：Astro + React + TypeScript。
+个人博客：Astro + React + TypeScript，静态构建。
 
-> **P1 初始工程**。生产网站仍由 `gh-pages` 分支的 `/ (root)` 发布。
-> 此分支不包含 GitHub Pages 部署动作；**不要**在迁移完成前切换 Pages Source。
+## 本地开发
 
-## 环境
+使用 .nvmrc 指定的 Node.js 版本及 npm。
 
-- Node.js 22.23.4 或更高的受支持版本
-- npm（不要求 pnpm）
-
-## 本地启动
-
-```bash
-npm install
+```sh
+npm ci
 npm run check
 npm run build
+npm run verify
+npm run test:blog
 npm run dev
 ```
 
-打开 Astro 终端输出的本地开发地址，点击首页的 React 交互测试按钮。
+## 文章发布
 
-初始提交不包含 `package-lock.json`：请在第一次成功运行 `npm install` 后将自动生成的锁文件提交到 `main`，然后把验证工作流中的 `npm install` 改为 `npm ci`。**不要**手工伪造锁文件。
+在 src/content/blog 下新增 Markdown 文件，例如：
 
-## 分支与部署安全
+```markdown
+---
+title: "JMeter 性能测试实践"
+pubDate: "2026-12-09"
+slug: "jmeter-guide"
+category: "性能测试"
+tags: ["JMeter", "Java"]
+description: "性能测试实践记录"
+draft: false
+---
 
-- `main`：新 Astro 源代码；目前不发布到线上
-- `gh-pages`：线上 Hexo/Fluid 旧站；不得被 P1 操作覆盖
-- `backup/hexo-2026-11-17`：旧站固定快照
-- 正式网站 URL：https://xleia.github.io/
+正文。
+```
 
-详见 Notion 中的 P0 审计和重构计划。后续 P2 实现完整主页与项目展示，P3 迁移旧文章及 URL，P4 建立 Lab。
+新文章使用 /YYYY/MM/DD/slug/，slug 使用小写 ASCII 字母、数字及连字符。分类、标签由文章自动生成；历史分类关系保留。draft: true 不生成页面或列表链接。注意：仓库公开，草稿源码并不保密。历史文章不得直接修改，确需纠错时应独立审核并更新历史基准。发布日期使用 YYYY-MM-DD。
+
+## 验证
+
+- verify:legacy：验证历史文件 Git Blob SHA 和原始文章 URL。
+- verify:site：验证生成页面、站内链接、canonical 和 Studio 资源。
+- test:blog：创建临时发布文章与草稿，测试路由和分类等，清理后重新构建并验证。
+- PR 与 main push 执行验证，不发布。
+
+## 部署与回滚
+
+生产旧站仍由 gh-pages 分支发布。main 为 Astro 源码。backup/hexo-2026-11-17 保留旧站快照。
+
+deploy.yml 初始仅 workflow_dispatch，且只允许 main 构建。上线前完成浏览器验收和旧路径兼容检查；将默认分支改为 main（以便手动触发工作流），确认 GitHub Pages Source 为 GitHub Actions、github-pages environment 允许 main，再运行部署。不要在验收前切换设置。部署稳定后可另行增加 main push 触发。
+
+回滚：Settings → Pages → Deploy from a branch，选择 gh-pages / (root)。保持旧站分支及备份不变。
+
+详细流程见 docs/blog-publishing.md。
