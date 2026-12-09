@@ -21,7 +21,7 @@ const tagNames = (article: (typeof articles)[number]) => tags.filter(group => gr
     <div class="archive-controls" role="search" aria-label="筛选文章">
       <label>
         <span>关键词</span>
-        <input id="blog-search" type="search" placeholder="搜索标题、分类或标签" autocomplete="off" />
+        <input id="blog-search" type="search" placeholder="搜索标题、正文、分类或标签" autocomplete="off" />
       </label>
       <label>
         <span>主题</span>
@@ -31,10 +31,11 @@ const tagNames = (article: (typeof articles)[number]) => tags.filter(group => gr
         </select>
       </label>
     </div>
+    <p id="blog-search-status" class="muted-note" role="status" aria-live="polite"></p>
     <p id="blog-count" class="archive-count" aria-live="polite">共 {articles.length} 篇文章</p>
     <ol class="article-list" id="blog-article-list">
       {articles.map((article) => (
-        <li class="article-list-item" data-categories={JSON.stringify(membership(article))} data-search={[article.data.title, article.data.category, ...membership(article), ...tagNames(article)].join(' ')}>
+        <li class="article-list-item" data-path={getArticlePath(article)} data-categories={JSON.stringify(membership(article))} data-search={[article.data.title, article.data.category, ...membership(article), ...tagNames(article)].join(' ')}>
           <span class="article-date"><time datetime={articleDate(article)}>{articleDate(article)}</time></span>
           <div class="article-info">
             <a href={getArticlePath(article)}>{article.data.title}</a>
@@ -47,27 +48,58 @@ const tagNames = (article: (typeof articles)[number]) => tags.filter(group => gr
 </BaseLayout>
 
 <script>
+  import { matchesSearch } from '../../utils/search';
+  type SearchRecord = { path: string; title: string; text: string };
   const search = document.querySelector<HTMLInputElement>('#blog-search');
   const category = document.querySelector<HTMLSelectElement>('#blog-category');
   const count = document.querySelector<HTMLElement>('#blog-count');
+  const status = document.querySelector<HTMLElement>('#blog-search-status');
   const entries = Array.from(document.querySelectorAll<HTMLElement>('#blog-article-list .article-list-item'));
+  let index: Map<string, string> | undefined;
+  let loading: Promise<void> | undefined;
 
-  const applyFilter = () => {
-    const query = search?.value.trim().toLocaleLowerCase() ?? '';
+  function applyFilter() {
+    const query = search?.value.trim() ?? '';
     const selectedCategory = category?.value ?? '';
     let visible = 0;
-
     for (const entry of entries) {
-      const searchText = (entry.dataset.search ?? '').toLocaleLowerCase();
+      const metadata = entry.dataset.search ?? '';
+      const body = index?.get(entry.dataset.path ?? '') ?? '';
       const topics: string[] = JSON.parse(entry.dataset.categories ?? '[]');
-      const matches = (!query || searchText.includes(query))
+      const matches = matchesSearch(metadata + ' ' + body, query)
         && (!selectedCategory || topics.includes(selectedCategory));
       entry.hidden = !matches;
       if (matches) visible++;
     }
-    if (count) count.textContent = `符合条件的文章：${visible} 篇`;
-  };
+    if (count) count.textContent = '符合条件的文章：' + visible + ' 篇';
+  }
 
-  search?.addEventListener('input', applyFilter);
+  function loadIndex() {
+    if (index || loading) return;
+    if (status) status.textContent = '正在加载正文索引，当前先按标题、分类和标签筛选…';
+    loading = fetch('/search-index.json', { credentials: 'same-origin' })
+      .then(response => {
+        if (!response.ok) throw new Error('Search index unavailable');
+        return response.json() as Promise<SearchRecord[]>;
+      })
+      .then(records => {
+        if (!Array.isArray(records) || records.some(record => typeof record.path !== 'string' || typeof record.text !== 'string')) {
+          throw new Error('Invalid search index');
+        }
+        index = new Map(records.map(record => [record.path, record.text]));
+        if (status) status.textContent = '全文搜索已启用。';
+      })
+      .catch(() => {
+        if (status) status.textContent = '正文索引加载失败，仍可搜索标题、分类及标签；再次输入可重试。';
+      })
+      .finally(() => { loading = undefined; applyFilter(); });
+  }
+
+  function onInput() {
+    applyFilter();
+    if (search?.value.trim()) loadIndex();
+  }
+  search?.addEventListener('input', onInput);
   category?.addEventListener('change', applyFilter);
+  onInput();
 </script>

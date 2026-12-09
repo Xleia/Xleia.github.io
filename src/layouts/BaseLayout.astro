@@ -30,7 +30,8 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toSt
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <link rel="canonical" href={canonicalUrl} />
-    <title>{title} · {SITE.name}</title>
+    <link rel="alternate" type="application/rss+xml" title="Xleia RSS" href="/rss.xml" />
+  <title>{title} · {SITE.name}</title>
 
     <!-- Apply studio theme before the page paints. No React hydration required. -->
     <script is:inline>

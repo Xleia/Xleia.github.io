@@ -32,6 +32,7 @@ const excerpt = (raw:string) => raw.replace(/<[^>]*>/g,' ').replace(/!\[[^\]]*\]
   <link rel="canonical" href={SITE.url + '/'} />
   <link rel="icon" href="/img/favicon.png" />
   <link rel="preload" href="/img/default.png" as="image" />
+  <link rel="alternate" type="application/rss+xml" title="Xleia RSS" href="/rss.xml" />
   <title>{SITE.name}</title>
   <script is:inline>
     try { document.documentElement.dataset.theme = localStorage.getItem('xleia-theme') === 'dark' ? 'dark' : 'light'; }
