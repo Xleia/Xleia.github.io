@@ -6,6 +6,15 @@
 
 分类和标签使用单段 URL，支持中文；历史分类使用原映射，不以迁移后的展示 category 替代。新文章按 category、tags 自动分组。草稿仅从网站构建中排除，公开 GitHub 仓库中的源码仍可阅读。
 
+## 搜索与 SEO
+
+- 全文索引由 /search-index.json 在构建时生成，浏览器首次搜索时加载；支持标题、正文 Markdown（含代码）、分类及标签的多关键词匹配。失败时降级为标题、分类和标签搜索。
+- /sitemap.xml 列出所有可索引的 canonical 页面；排除重定向、404、noindex 技术预览与草稿。
+- /rss.xml 提供公开文章摘要及永久 URL，/robots.txt 声明 Sitemap。
+- /local-search.xml 与 /xml/local-search.xml 提供兼容旧搜索入口的纯文本 XML；不是历史 HTML 搜索文件的逐字节复制。
+- 旧分页用静态 HTML meta refresh（并提供普通链接）合并到完整列表。年度/月度归档按发布日期自动生成，友情链接恢复旧版三个资源。
+- CI 对生成页面、搜索索引、RSS、Sitemap、旧 XML URL 集合进行一致性检查。
+
 ## 回归验证
 
 执行 npm ci、npm run check、npm run build、npm run verify、npm run test:blog。回归脚本使用独立临时目录，不提交测试文章，退出前删除临时产物；成功后重新构建正式产物。不要与正在运行的 dev/build 同时执行。
@@ -15,7 +24,7 @@
 ## 上线前
 
 - 验证全部 CI 检查通过；本地预览桌面、移动端、深浅色。
-- 检查旧站非文章 URL 兼容性（归档分页、友情链接等），此项仍需独立处理。
+- 核对旧站 URL 兼容：CI 校验 47 个旧 HTML 路径；人工检查旧分页跳转、年度/月度归档及友情链接。
 - 检查历史文章渲染、图片、分类与标签。
 - 确认 main 与旧站备份，保留 gh-pages。
 - 将默认分支设置为 main；GitHub Pages Source 切换为 GitHub Actions；确认部署环境分支策略。
