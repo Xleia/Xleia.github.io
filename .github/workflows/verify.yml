@@ -27,4 +27,6 @@ jobs:
       - name: Build static site
         run: npm run build
       - name: Verify generated routes and links
-        run: npm run verify:site
+        run: npm run verify
+      - name: Test article publishing and draft isolation
+        run: npm run test:blog

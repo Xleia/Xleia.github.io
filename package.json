@@ -11,7 +11,10 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "verify:site": "node scripts/verify-site.mjs"
+    "verify:site": "node scripts/verify-site.mjs",
+    "verify:legacy": "node scripts/verify-legacy.mjs",
+    "verify": "npm run verify:legacy && npm run verify:site",
+    "test:blog": "node scripts/test-blog.mjs"
   },
   "dependencies": {
     "astro": "7.4.12",
