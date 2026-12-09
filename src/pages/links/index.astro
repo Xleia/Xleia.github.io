@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const links = [
+  { name: 'Fluid Blog', href: 'https://hexo.fluid-dev.com/', description: '原博客使用的 Hexo Fluid 主题官方网站。' },
+  { name: 'Fluid Docs', href: 'https://hexo.fluid-dev.com/docs/', description: 'Fluid 主题使用文档。' },
+  { name: 'Fluid GitHub', href: 'https://github.com/fluid-dev/hexo-theme-fluid', description: 'Fluid 主题源码。' },
+];
+---
+<BaseLayout title="友情链接" description="原版博客保留的友情链接">
+  <section class="page-intro"><p class="eyebrow">LINKS</p><h1>友情链接</h1><p class="lead">保留原版 Hexo 博客的相关资源。</p></section>
+  <section class="archive-board"><ul class="article-list">
+    {links.map(link => <li class="article-list-item"><div class="article-info"><a href={link.href} target="_blank" rel="noopener noreferrer">{link.name} ↗</a><p>{link.description}</p></div></li>)}
+  </ul></section>
+</BaseLayout>

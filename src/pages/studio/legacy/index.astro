@@ -1,7 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedArticles, getArticlePath } from '../../../utils/blog';
 import { NAV_ITEMS } from '../../../data/site';
-const reading = (await getCollection('blog')).sort((a,b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()).slice(0,3);
+const reading = (await getPublishedArticles()).slice(0,3);
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -159,7 +159,7 @@ const reading = (await getCollection('blog')).sort((a,b) => b.data.pubDate.getTi
       <button class="return">坐回沙发</button>
       <aside class="catalogue" aria-labelledby="reading-title" hidden>
         <h2 id="reading-title">架上的笔记</h2>
-        {reading.map(article => <a href={article.data.legacyPath}><small>{article.data.category}</small>{article.data.title}</a>)}
+        {reading.map(article => <a href={getArticlePath(article)}><small>{article.data.category}</small>{article.data.title}</a>)}
         <a href="/blog/">全部文章</a>
       </aside>
       <section class="paper-desk" tabindex="-1" aria-label="夜色落在猫爪上，桌上的短篇漫画" hidden>

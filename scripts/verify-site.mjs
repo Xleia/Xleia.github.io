@@ -233,7 +233,9 @@ for (const asset of studioAssets.slice(1)) {
 
 // Historical source integrity is checked by verify-legacy.mjs.
 const legacyManifest = JSON.parse(readFileSync('scripts/legacy-manifest.json', 'utf8'));
-expectedRoutes.push(...legacyManifest.routes);
+const legacyAliases = JSON.parse(readFileSync('src/data/legacy-aliases.json', 'utf8'));
+const legacyPageRoutes = JSON.parse(readFileSync('scripts/legacy-page-routes.json', 'utf8'));
+expectedRoutes.push(...new Set([...legacyManifest.routes, ...legacyPageRoutes]));
 expectedRoutes.push('/archives/', '/categories/', '/tags/', '/studio/legacy/');
 for (const route of expectedRoutes) {
   const filename = outputPath(route);
@@ -274,8 +276,11 @@ for (const filename of htmlFiles) {
   if (!html.includes('<meta name="description"')) failures.push(`Missing description: ${route}`);
 
   const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
-  const canonicalAliases = { '/studio/': '/', '/studio/room/': '/', '/studio/visual/': '/', '/studio/sketch/': '/' };
+  const canonicalAliases = { ...legacyAliases, '/studio/': '/', '/studio/room/': '/', '/studio/visual/': '/', '/studio/sketch/': '/' };
   const expectedCanonical = new URL(canonicalAliases[route] ?? route, siteOrigin).href;
+  if (Object.hasOwn(legacyAliases, route)) {
+    if (!html.includes('http-equiv="refresh"') || !html.includes('noindex, follow') || !html.includes(expectedCanonical)) failures.push('Invalid legacy redirect: ' + route);
+  }
   if (!canonicalMatch || canonicalMatch[1] !== expectedCanonical) {
     failures.push(`Unexpected canonical in ${route}: ${canonicalMatch?.[1] ?? 'missing'}`);
   }
