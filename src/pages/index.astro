@@ -1,14 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublishedArticles, getArticlePath, getCategories, getTags, groupPath } from '../utils/blog';
 import { SITE } from '../data/site';
 import { PROJECTS, projectPath } from '../data/projects';
-import { LEGACY_CATEGORIES, LEGACY_TAGS } from '../data/legacyTaxonomy';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import '../styles/global.css';
 import '../styles/landing.css';
 
-const articles = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.getTime()-a.data.pubDate.getTime());
+const articles = await getPublishedArticles();
+const categories = getCategories(articles);
+const tags = getTags(articles);
 const featured = articles[0];
 const recent = articles.slice(1,7);
 const formatDate = (d:Date) => d.toISOString().slice(0,10);
@@ -65,32 +66,32 @@ const excerpt = (raw:string) => raw.replace(/<[^>]*>/g,' ').replace(/!\[[^\]]*\]
         </div>
         <a href="/archives/" class="landing-heading-link">浏览归档 ↗</a>
       </div>
-      <nav class="landing-category-tabs" aria-label="原博客文章分类">
+      <nav class="landing-category-tabs" aria-label="文章分类">
         <a href="/blog/" class="is-active">全部文章</a>
-        {LEGACY_CATEGORIES.map(group=><a href={'/categories/'+encodeURIComponent(group.slug)+'/'}>{group.slug}</a>)}
+        {categories.map(group=><a href={groupPath('categories', group.slug)}>{group.slug}</a>)}
       </nav>
       <div class="landing-columns">
         <section class="landing-feed" aria-label="文章列表">
           {featured && <article class="landing-featured">
-            <a class="landing-featured-visual" href={featured.data.legacyPath} aria-label={'阅读文章：'+featured.data.title}>
+            <a class="landing-featured-visual" href={getArticlePath(featured)} aria-label={'阅读文章：'+featured.data.title}>
               <span>DEVELOPMENT NOTES</span>
             </a>
             <div class="landing-featured-body">
               <div class="landing-post-meta"><span class="post-category">{featured.data.category}</span><time datetime={formatDate(featured.data.pubDate)}>{formatDate(featured.data.pubDate)}</time></div>
-              <h3><a href={featured.data.legacyPath}>{featured.data.title}</a></h3>
-              <p>{excerpt(featured.body ?? '')}</p>
-              <a class="landing-read-more" href={featured.data.legacyPath}>阅读全文 →</a>
+              <h3><a href={getArticlePath(featured)}>{featured.data.title}</a></h3>
+              <p>{featured.data.description ?? excerpt(featured.body ?? '')}</p>
+              <a class="landing-read-more" href={getArticlePath(featured)}>阅读全文 →</a>
             </div>
           </article>}
           <div class="landing-feed-list">
             {recent.map(article=><article class="landing-post-item">
               <div class="landing-post-meta"><span class="post-category">{article.data.category}</span><time datetime={formatDate(article.data.pubDate)}>{formatDate(article.data.pubDate)}</time></div>
-              <h3><a href={article.data.legacyPath}>{article.data.title}</a></h3>
-              <p>{excerpt(article.body ?? '')}</p>
-              <a href={article.data.legacyPath} class="landing-inline-link">阅读文章 ↗</a>
+              <h3><a href={getArticlePath(article)}>{article.data.title}</a></h3>
+              <p>{article.data.description ?? excerpt(article.body ?? '')}</p>
+              <a href={getArticlePath(article)} class="landing-inline-link">阅读文章 ↗</a>
             </article>)}
           </div>
-          <a class="landing-all-posts" href="/archives/">查看全部 {articles.length} 篇历史文章 →</a>
+          <a class="landing-all-posts" href="/archives/">查看全部 {articles.length} 篇文章 →</a>
         </section>
         <aside class="landing-sidebar" aria-label="作者与博客导航">
           <section class="sidebar-panel sidebar-author">
@@ -100,18 +101,18 @@ const excerpt = (raw:string) => raw.replace(/<[^>]*>/g,' ').replace(/!\[[^\]]*\]
             <p>{SITE.description}</p>
             <div class="sidebar-statistics">
               <a href="/archives/"><strong>{articles.length}</strong><span>文章</span></a>
-              <a href="/categories/"><strong>{LEGACY_CATEGORIES.length}</strong><span>分类</span></a>
-              <a href="/tags/"><strong>{LEGACY_TAGS.length}</strong><span>标签</span></a>
+              <a href="/categories/"><strong>{categories.length}</strong><span>分类</span></a>
+              <a href="/tags/"><strong>{tags.length}</strong><span>标签</span></a>
             </div>
             <div class="sidebar-author-links"><a href="/about/">关于作者 →</a><a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
           </section>
           <section class="sidebar-panel sidebar-taxonomy">
             <h3>文章分类 <a href="/categories/" aria-label="查看全部分类">↗</a></h3>
-            <ul>{LEGACY_CATEGORIES.map(group=><li><a href={'/categories/'+encodeURIComponent(group.slug)+'/'}>{group.slug}<span>{group.paths.length}</span></a></li>)}</ul>
+            <ul>{categories.map(group=><li><a href={groupPath('categories', group.slug)}>{group.slug}<span>{group.paths.length}</span></a></li>)}</ul>
           </section>
           <section class="sidebar-panel sidebar-tag-panel">
             <h3>文章标签 <a href="/tags/" aria-label="查看全部标签">↗</a></h3>
-            <div class="sidebar-tags">{LEGACY_TAGS.map(tag=><a href={'/tags/'+encodeURIComponent(tag.slug)+'/'}>#{tag.slug}</a>)}</div>
+            <div class="sidebar-tags">{tags.map(tag=><a href={groupPath('tags', tag.slug)}>#{tag.slug}</a>)}</div>
           </section>
           <section class="sidebar-panel sidebar-quick-links">
             <h3>更多内容</h3>
