@@ -1,5 +1,7 @@
 # 首页：双屏个人博客
 
+> 当前视觉规范已更新为篮球极简主题，见 [Court Minimal](court-minimal-design.md)。以下为双屏结构的历史设计说明。
+
 参考用户提供的两屏截图及 Stalux newMain 源码，保留原创开发主题线稿。
 
 - 首页仍为一个 URL；首屏显示站名、头像、Xleia、原有签名、本地日期/时钟、GitHub/RSS 和所有文章入口。

@@ -279,6 +279,9 @@ for (const filename of htmlFiles) {
     }
   }
   if (route === '/blog/' && (!html.includes('id="blog-search"') || !html.includes('id="blog-article-list"') || !html.includes('post-preview'))) failures.push('Missing article library/search UI');
+  if (route === '/about/' && !html.includes('href="/licenses/stalux-MIT.txt"')) failures.push('Missing published third-party license');
+  if (route === '/projects/' && !html.includes('reading-project-card')) failures.push('Missing new project grid');
+  if (route === '/archives/' && !html.includes('reading-timeline')) failures.push('Missing archive timeline');
   if (route === '/studio/legacy/' && !html.includes('href="/">返回博客首页</a>')) {
     failures.push('Legacy Studio is missing its return link to the blog');
   }
