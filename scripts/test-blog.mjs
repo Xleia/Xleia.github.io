@@ -11,7 +11,7 @@ function run(...args) {
 if (existsSync(dir)) throw new Error('Regression fixture directory already exists: ' + dir);
 mkdirSync(dir);
 try {
-  writeFileSync(dir + '/published.md', '---\ntitle: "P0 regression article"\npubDate: "2027-01-02"\nslug: "p0-regression-published"\ncategory: "P0Regression"\ntags: ["P0RegressionTag"]\n---\n\nRegression content. P1BodyOnlyNeedle 全文搜索专用标识。\n');
+  writeFileSync(dir + '/published.md', '---\ntitle: "P0 regression article"\npubDate: "2027-01-02"\nslug: "p0-regression-published"\ncategory: "P0Regression"\ntags: ["P0RegressionTag", "git", "测试标签"]\n---\n\nRegression content. P1BodyOnlyNeedle 全文搜索专用标识。\n');
   writeFileSync(dir + '/draft.md', '---\ntitle: "P0 regression draft"\npubDate: "2027-01-02"\nslug: "p0-regression-draft"\ncategory: "P0DraftOnly"\ntags: ["P0DraftOnlyTag"]\ndraft: true\n---\n\nDraft content. P1DraftOnlyNeedle 不应进入发布产物。\n');
   run('run', 'check');
   run('run', 'build');
