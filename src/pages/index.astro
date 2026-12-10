@@ -1,140 +1,99 @@
 ---
-import { getPublishedArticles, getArticlePath, getCategories, getTags, groupPath } from '../utils/blog';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { articleDate, getArticlePath, getCategories, getPublishedArticles, getTags, groupPath } from '../utils/blog';
 import { SITE } from '../data/site';
 import { PROJECTS, projectPath } from '../data/projects';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import '../styles/global.css';
 import '../styles/landing.css';
 
 const articles = await getPublishedArticles();
-const categories = getCategories(articles);
-const tags = getTags(articles);
-const featured = articles[0];
-const recent = articles.slice(1,7);
-const formatDate = (d:Date) => d.toISOString().slice(0,10);
-const excerpt = (raw:string) => raw.replace(/<[^>]*>/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ')
-  .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[#*_~>|{}]/g,' ')
-  .replace(/\s+/g,' ').trim().slice(0,170);
+const recent = articles.slice(0, 6);
+const categories = getCategories(articles).sort((a, b) => b.paths.length - a.paths.length);
+const tags = getTags(articles).sort((a, b) => b.paths.length - a.paths.length).slice(0, 7);
 ---
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="description" content={SITE.description} />
-  <meta name="theme-color" content="#344a62" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={SITE.name} />
-  <meta property="og:title" content={SITE.name} />
-  <meta property="og:description" content={SITE.description} />
-  <meta property="og:url" content={SITE.url + '/'} />
-  <link rel="canonical" href={SITE.url + '/'} />
-  <link rel="icon" href="/img/favicon.png" />
-  <link rel="preload" href="/img/default.png" as="image" />
-  <link rel="alternate" type="application/rss+xml" title="Xleia RSS" href="/rss.xml" />
-  <title>{SITE.name}</title>
-  <script is:inline>
-    try { document.documentElement.dataset.theme = localStorage.getItem('xleia-theme') === 'dark' ? 'dark' : 'light'; }
-    catch { document.documentElement.dataset.theme = 'light'; }
-  </script>
-</head>
-<body id="page-top" data-room="home" class="home-body">
-  <a href="#main-content" class="skip-link">跳转到正文</a>
-  <SiteHeader overlay />
+
+<BaseLayout title={SITE.name} home>
   <section class="landing-hero" aria-labelledby="landing-title">
-    <div class="landing-hero-shade" aria-hidden="true"></div>
     <div class="landing-hero-content">
-      <p class="landing-hero-eyebrow">{SITE.name}</p>
+      <img class="landing-avatar" src="/img/avatar.png" width="60" height="60" alt="" />
+      <p class="landing-kicker">{SITE.name}</p>
       <h1 id="landing-title">{SITE.brand}</h1>
-      <p class="landing-hero-tagline">{SITE.tagline}</p>
-      <p class="landing-hero-subtagline">{SITE.taglineZh}</p>
-      <div class="landing-hero-actions">
-        <a href="#main-content" class="landing-hero-primary">阅读文章 <span aria-hidden="true">→</span></a>
-        <a href="/projects/" class="landing-hero-secondary">查看项目 <span aria-hidden="true">↗</span></a>
+      <p class="landing-intro">记录开发笔记、学习过程和个人项目。</p>
+      <div class="landing-actions">
+        <a class="landing-primary" href="/blog/">浏览文章 <span aria-hidden="true">→</span></a>
+        <a class="landing-secondary" href="/about/">关于我</a>
       </div>
     </div>
-    <a class="landing-scroll" href="#main-content" aria-label="向下滚动查看文章">
-      <span class="landing-scroll-arrow" aria-hidden="true">↓</span>
-    </a>
   </section>
-  <main class="landing-main" id="main-content">
-    <div class="landing-shell">
-      <div class="landing-content-head">
+
+  <div class="landing-columns">
+    <section aria-labelledby="recent-heading">
+      <div class="landing-section-heading">
         <div>
-          <p class="section-overline">BLOG / RECENT</p>
-          <h2>最新文章 <span class="headline-count">{articles.length} 篇</span></h2>
+          <p class="landing-kicker">WRITING</p>
+          <h2 id="recent-heading">最新文章</h2>
         </div>
-        <a href="/archives/" class="landing-heading-link">浏览归档 ↗</a>
+        <a class="landing-text-link" href="/archives/">浏览归档 <span aria-hidden="true">↗</span></a>
       </div>
-      <nav class="landing-category-tabs" aria-label="文章分类">
-        <a href="/blog/" class="is-active">全部文章</a>
-        {categories.map(group=><a href={groupPath('categories', group.slug)}>{group.slug}</a>)}
-      </nav>
-      <div class="landing-columns">
-        <section class="landing-feed" aria-label="文章列表">
-          {featured && <article class="landing-featured">
-            <a class="landing-featured-visual" href={getArticlePath(featured)} aria-label={'阅读文章：'+featured.data.title}>
-              <span>DEVELOPMENT NOTES</span>
-            </a>
-            <div class="landing-featured-body">
-              <div class="landing-post-meta"><span class="post-category">{featured.data.category}</span><time datetime={formatDate(featured.data.pubDate)}>{formatDate(featured.data.pubDate)}</time></div>
-              <h3><a href={getArticlePath(featured)}>{featured.data.title}</a></h3>
-              <p>{featured.data.description ?? excerpt(featured.body ?? '')}</p>
-              <a class="landing-read-more" href={getArticlePath(featured)}>阅读全文 →</a>
-            </div>
-          </article>}
-          <div class="landing-feed-list">
-            {recent.map(article=><article class="landing-post-item">
-              <div class="landing-post-meta"><span class="post-category">{article.data.category}</span><time datetime={formatDate(article.data.pubDate)}>{formatDate(article.data.pubDate)}</time></div>
-              <h3><a href={getArticlePath(article)}>{article.data.title}</a></h3>
-              <p>{article.data.description ?? excerpt(article.body ?? '')}</p>
-              <a href={getArticlePath(article)} class="landing-inline-link">阅读文章 ↗</a>
-            </article>)}
-          </div>
-          <a class="landing-all-posts" href="/archives/">查看全部 {articles.length} 篇文章 →</a>
-        </section>
-        <aside class="landing-sidebar" aria-label="作者与博客导航">
-          <section class="sidebar-panel sidebar-author">
-            <div class="sidebar-author-backdrop" aria-hidden="true"></div>
-            <img src="/img/avatar.png" alt="站点头像" class="sidebar-avatar" width="80" height="80" loading="lazy" />
-            <h3>{SITE.brand}</h3>
-            <p>{SITE.description}</p>
-            <div class="sidebar-statistics">
-              <a href="/archives/"><strong>{articles.length}</strong><span>文章</span></a>
-              <a href="/categories/"><strong>{categories.length}</strong><span>分类</span></a>
-              <a href="/tags/"><strong>{tags.length}</strong><span>标签</span></a>
-            </div>
-            <div class="sidebar-author-links"><a href="/about/">关于作者 →</a><a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-          </section>
-          <section class="sidebar-panel sidebar-taxonomy">
-            <h3>文章分类 <a href="/categories/" aria-label="查看全部分类">↗</a></h3>
-            <ul>{categories.map(group=><li><a href={groupPath('categories', group.slug)}>{group.slug}<span>{group.paths.length}</span></a></li>)}</ul>
-          </section>
-          <section class="sidebar-panel sidebar-tag-panel">
-            <h3>文章标签 <a href="/tags/" aria-label="查看全部标签">↗</a></h3>
-            <div class="sidebar-tags">{tags.map(tag=><a href={groupPath('tags', tag.slug)}>#{tag.slug}</a>)}</div>
-          </section>
-          <section class="sidebar-panel sidebar-quick-links">
-            <h3>更多内容</h3>
-            <a href="/projects/">项目 ↗</a>
-            <a href="/lab/">实验室 ↗</a>
-            <a href="/studio/legacy/">原版工作室 ↗</a>
-          </section>
-        </aside>
-      </div>
-      <section class="landing-projects" aria-labelledby="landing-projects-heading">
-        <div class="landing-project-heading"><div><p class="section-overline">PROJECTS</p><h2 id="landing-projects-heading">项目</h2></div><a href="/projects/">查看全部 →</a></div>
-        <div class="landing-project-list">
-          {PROJECTS.map(project=><a href={projectPath(project)} class="landing-project">
-            <span class="landing-project-symbol" aria-hidden="true">{project.symbol}</span>
-            <span class="landing-project-content"><strong>{project.name}</strong><small>{project.summary}</small></span>
-            <span class="landing-project-arrow" aria-hidden="true">↗</span>
-          </a>)}
+      {recent.length ? (
+        <ol class="landing-feed" aria-label="按发布日期排序">
+          {recent.map(article => (
+            <li>
+              <a class="landing-entry" href={getArticlePath(article)}>
+                <div class="landing-entry-info">
+                  <span class="landing-entry-title">{article.data.title}</span>
+                  <span class="landing-entry-category">{article.data.category}</span>
+                </div>
+                <time datetime={articleDate(article)}>{articleDate(article)}</time>
+                <span class="landing-entry-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : <p class="landing-empty">暂时没有已发布的文章。</p>}
+      <a class="landing-text-link landing-all" href="/blog/">查看全部 {articles.length} 篇文章 <span aria-hidden="true">→</span></a>
+    </section>
+
+    <aside class="landing-aside" aria-label="文章索引和站点入口">
+      <section class="landing-panel" aria-labelledby="landing-index">
+        <div class="landing-panel-heading">
+          <h2 id="landing-index">按主题浏览</h2>
+          <a class="landing-text-link" href="/categories/">全部分类</a>
         </div>
+        <ul class="landing-category-list">
+          {categories.slice(0, 4).map(group => (
+            <li><a href={groupPath('categories', group.slug)}><span>{group.slug}</span><span class="landing-count">{group.paths.length} 篇</span></a></li>
+          ))}
+        </ul>
+        {!!tags.length && (
+          <ul class="landing-tags" aria-label="常用标签">
+            {tags.map(tag => <li><a href={groupPath('tags', tag.slug)}>#{tag.slug}</a></li>)}
+          </ul>
+        )}
       </section>
+      <section class="landing-panel landing-shortcuts" aria-labelledby="landing-shortcuts">
+        <h2 id="landing-shortcuts">站内导航</h2>
+        <a href="/lab/">实验室 <span aria-hidden="true">↗</span></a>
+        <a href="/studio/legacy/">原版工作室 <span aria-hidden="true">↗</span></a>
+      </section>
+    </aside>
+  </div>
+
+  <section class="landing-projects" aria-labelledby="landing-projects">
+    <div class="landing-section-heading">
+      <div>
+        <p class="landing-kicker">PROJECTS</p>
+        <h2 id="landing-projects">个人项目</h2>
+      </div>
+      <a class="landing-text-link" href="/projects/">全部项目 <span aria-hidden="true">↗</span></a>
     </div>
-  </main>
-  <SiteFooter />
-</body>
-</html>
+    <div class="landing-project-grid">
+      {PROJECTS.map(project => (
+        <a href={projectPath(project)} class="landing-project">
+          <span class="landing-project-mark" aria-hidden="true">{project.symbol}</span>
+          <div><h3>{project.name}</h3><p>{project.summary}</p></div>
+          <span class="landing-entry-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

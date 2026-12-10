@@ -10,10 +10,11 @@ export const SITE = {
 
 export const NAV_ITEMS = [
   { label: '首页', href: '/' },
+  { label: '文章', href: '/blog/' },
   { label: '归档', href: '/archives/' },
   { label: '分类', href: '/categories/' },
   { label: '标签', href: '/tags/' },
-  { label: '作者', href: '/about/' },
+  { label: '关于', href: '/about/' },
 ] as const;
 export const MORE_ITEMS = [
   { label: '项目', href: '/projects/' },

@@ -256,6 +256,22 @@ for (const filename of htmlFiles) {
       : '/' + filenameFromRoot;
   const pageUrl = new URL(route, siteOrigin);
 
+  if (route === '/') {
+    if (!/<html\b[^>]*data-theme="dark"/.test(html)) {
+      failures.push('Homepage must default to the dark reading theme');
+    }
+    if (html.includes('href="/links/"') || /href="https?:\/\/(?:www\.)?(?:travellings\.cn|foreverblog\.cn)\//i.test(html)) {
+      failures.push('Homepage must not surface blogroll or webring links');
+    }
+    for (const href of ['/blog/', '/blog/#blog-search', '/archives/', '/categories/', '/tags/', '/projects/', '/studio/legacy/']) {
+      if (!html.includes(`href="${href}"`)) failures.push(`Missing homepage entry point: ${href}`);
+    }
+  }
+
+  if (route === '/studio/legacy/' && !html.includes('href="/">返回博客首页</a>')) {
+    failures.push('Legacy Studio is missing its return link to the blog');
+  }
+
   // P2-3: Public project pages must not link to private app deployments,
   // unverified downloads or upstream builds presented as this fork.
   // To approve a future public project URL, review it and add the exact URL

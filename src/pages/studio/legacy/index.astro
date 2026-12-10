@@ -180,7 +180,7 @@ const reading = (await getPublishedArticles()).slice(0,3);
     <button data-place="shelf">走到书架</button>
     <button data-place="sketch">读桌上的漫画</button>
     <button data-lamp aria-pressed="true">桌灯</button>
-    {NAV_ITEMS.filter(item => item.href !== '/').map(item => <a href={item.href}>{item.label}</a>)}
+    {NAV_ITEMS.map(item => <a href={item.href}>{item.href === '/' ? '返回博客首页' : item.label}</a>)}
   </nav></details>
   <script>
     import '../../../scripts/studio-sketch-evening.js';

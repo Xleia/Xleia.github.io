@@ -317,7 +317,7 @@ h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); }
   text-decoration: none;
 }
 
-@media (max-width: 740px) {
+@media (max-width: 960px) {
   .desktop-nav { display: none; }
   .mobile-menu { display: block; position: relative; }
   .mobile-menu-trigger { list-style: none; }
@@ -411,8 +411,8 @@ h1,h2,h3{line-height:1.4;letter-spacing:-.018em}
 .project-symbol{border-radius:.75rem;background:var(--color-surface-alt);color:var(--color-accent)}
 .tech-tag{background:var(--color-surface-alt)}
 .desk-note{padding:clamp(1.4rem,4vw,3rem)}
-.button-link,.button-link:hover{background:var(--color-accent);color:white}
+.button-link,.button-link:hover{background:var(--color-accent);color:var(--color-on-accent)}
 .site-footer{background:var(--color-surface);border-top:1px solid var(--color-border)}
-@media(max-width:900px){.desktop-nav{display:none}.mobile-menu{display:block;position:relative}.mobile-nav{background:var(--color-surface);color:var(--color-text)}.site-header--overlay .mobile-nav a{color:var(--color-text)}}
+@media(max-width:960px){.desktop-nav{display:none}.mobile-menu{display:block;position:relative}.mobile-nav{background:var(--color-surface);color:var(--color-text)}.site-header--overlay .mobile-nav a{color:var(--color-text)}}
 @media(max-width:640px){.header-inner{min-height:4.2rem;gap:.4rem}.site-brand{font-size:.9rem;gap:.6rem}.site-avatar{width:2rem;height:2rem}.header-actions{gap:.16rem}.theme-toggle,.mobile-menu-trigger,.header-search{width:2.4rem;height:2.4rem}.page-intro{min-height:12rem;padding:1.6rem}.page-intro .lead,.page-intro .muted-note{max-width:100%}.post,.project-detail{padding:clamp(1.1rem,4vw,2rem)}}
 @media(prefers-reduced-motion:reduce){.site-header,.project-card{transition:none}}

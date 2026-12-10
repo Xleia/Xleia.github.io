@@ -9,31 +9,34 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   noindex?: boolean;
+  home?: boolean;
 }
 
-const { title, description = SITE.description, canonicalPath, noindex = false } = Astro.props;
+const { title, description = SITE.description, canonicalPath, noindex = false, home = false } = Astro.props;
+const pageTitle = home ? SITE.name : `${title} · ${SITE.name}`;
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="generator" content={Astro.generator} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={`${title} · ${SITE.name}`} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <link rel="icon" href="/img/favicon.png" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" type="application/rss+xml" title="Xleia RSS" href="/rss.xml" />
-  <title>{title} · {SITE.name}</title>
+    <title>{pageTitle}</title>
 
-    <!-- Apply studio theme before the page paints. No React hydration required. -->
+    <!-- Apply the saved reading theme before the page paints. No React hydration required. -->
     <script is:inline>
       (() => {
         let saved;
@@ -43,14 +46,14 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toSt
           // Storage can be blocked in private or restricted browser contexts.
         }
         document.documentElement.dataset.theme =
-          saved === 'dark' ? 'dark' : 'light';
+          saved === 'light' ? 'light' : 'dark';
       })();
     </script>
   </head>
-  <body id="page-top" data-room={Astro.url.pathname.split('/')[1]}>
+  <body id="page-top" data-room={home ? 'home' : Astro.url.pathname.split('/')[1]}>
     <a href="#main-content" class="skip-link">跳转到正文</a>
     <SiteHeader />
-    <main id="main-content" class="site-main container">
+    <main id="main-content" class:list={['container', home ? 'landing-main' : 'site-main']}>
       <slot />
     </main>
     <SiteFooter />
