@@ -167,7 +167,7 @@ body[data-room='home'] .site-header:not(.is-scrolled) { background: transparent;
 body[data-room='home'] .site-header.is-scrolled { background: color-mix(in srgb, var(--color-surface) 94%, transparent); }
 
 
-@media (min-width: 961px) {
+@media (min-width: 1101px) {
   body[data-room='home'] .header-inner { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: .5rem; }
   body[data-room='home'] .site-brand { display: none; }
   body[data-room='home'] .desktop-nav { grid-column: 2; }
