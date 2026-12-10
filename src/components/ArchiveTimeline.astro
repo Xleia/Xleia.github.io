@@ -1,0 +1,27 @@
+---
+import { articleDate, getArticlePath, type Article } from '../utils/blog';
+import { archivePath } from '../utils/archive';
+interface Props { articles: Article[] }
+const { articles } = Astro.props;
+const years = [...new Set(articles.map(article => articleDate(article).slice(0,4)))];
+---
+<section class="reading-timeline" aria-label="文章时间轴">
+  {years.map(year => {
+    const yearArticles = articles.filter(article => articleDate(article).startsWith(year+'-'));
+    const months = [...new Set(yearArticles.map(article => articleDate(article).slice(0,7)))];
+    return <section class="timeline-year" id={'year-'+year}>
+      <header class="timeline-year-header">
+        <h2><a href={archivePath(year)}>{year}</a></h2><span>{yearArticles.length} 篇</span>
+      </header>
+      {months.map(month => <section class="timeline-month">
+        <h3><a href={archivePath(month.replace('-', '/'))}>{Number(month.slice(5))} 月</a></h3>
+        <ul>
+          {yearArticles.filter(article => articleDate(article).startsWith(month+'-')).map(article =>
+            <li><time datetime={articleDate(article)}>{articleDate(article).slice(5)}</time><a href={getArticlePath(article)}>{article.data.title}</a></li>
+          )}
+        </ul>
+      </section>)}
+    </section>;
+  })}
+  {!articles.length && <p class="reading-empty">暂无文章。</p>}
+</section>

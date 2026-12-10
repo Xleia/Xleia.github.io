@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { getPublishedArticles, getArticlePath, articleDate, type Article } from '../../../utils/blog';
+import PageHeading from '../../../components/PageHeading.astro';
+import ArchiveTimeline from '../../../components/ArchiveTimeline.astro';
+import { getPublishedArticles, articleDate, type Article } from '../../../utils/blog';
 import { archivePeriods, archivePath } from '../../../utils/archive';
 export async function getStaticPaths() {
   const articles = await getPublishedArticles();
@@ -11,21 +13,9 @@ export async function getStaticPaths() {
 }
 interface Props { period: string; articles: Article[] }
 const { period, articles } = Astro.props;
-const months = archivePeriods(articles).filter(value => value.includes('/'));
 const label = period.replace('/', ' 年 ') + (period.includes('/') ? ' 月' : ' 年');
 ---
 <BaseLayout title={label+'归档'} description={label+'的技术文章归档'}>
-  <section class="page-intro">
-    <p class="eyebrow"><a href="/archives/">ARCHIVES</a></p>
-    <h1>{label}归档</h1>
-    <p class="lead">共 {articles.length} 篇文章</p>
-    {!period.includes('/') && <p>{months.map(month => <a class="text-link" href={archivePath(month)}>{month.slice(5)} 月　</a>)}</p>}
-    {period.includes('/') && <p><a class="text-link" href={archivePath(period.slice(0,4))}>返回年度归档</a></p>}
-  </section>
-  <section class="archive-board"><ol class="article-list">
-    {articles.map(article => <li class="article-list-item">
-      <time class="article-date" datetime={articleDate(article)}>{articleDate(article)}</time>
-      <div class="article-info"><a href={getArticlePath(article)}>{article.data.title}</a></div>
-    </li>)}
-  </ol></section>
+  <PageHeading eyebrow="ARCHIVE" title={label+'归档'} description={`共 ${articles.length} 篇文章`} back={{ label:'← 全部归档',href:'/archives/' }} />
+  <ArchiveTimeline articles={articles} />
 </BaseLayout>

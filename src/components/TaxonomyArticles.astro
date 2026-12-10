@@ -1,0 +1,14 @@
+---
+import { getArticlePath, getCategories, getTags, type Article } from '../utils/blog';
+import ArticleCard from './ArticleCard.astro';
+interface Props { articles: Article[]; allArticles: Article[] }
+const { articles, allArticles } = Astro.props;
+const categories = getCategories(allArticles);
+const tags = getTags(allArticles);
+---
+<section class="reading-card-grid" aria-label="文章列表">
+  {articles.map(article => {
+    const path = getArticlePath(article);
+    return <ArticleCard article={article} categories={categories.filter(group=>group.paths.includes(path)).map(group=>group.slug)} tags={tags.filter(group=>group.paths.includes(path)).map(group=>group.slug)} />;
+  })}
+</section>

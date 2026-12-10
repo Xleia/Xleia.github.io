@@ -1,15 +1,15 @@
 ---
-import {getPublishedArticles, getArticlePath, getTags} from '../../../utils/blog';
+import { getPublishedArticles, getArticlePath, getTags } from '../../../utils/blog';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import {type LegacyGroup} from '../../../data/legacyTaxonomy';
+import PageHeading from '../../../components/PageHeading.astro';
+import TaxonomyArticles from '../../../components/TaxonomyArticles.astro';
+import type { LegacyGroup } from '../../../data/legacyTaxonomy';
 export async function getStaticPaths(){return getTags(await getPublishedArticles()).map(group=>({params:{slug:group.slug},props:{group}}));}
 const {group}=Astro.props as {group:LegacyGroup};
-const articles=(await getPublishedArticles()).filter(a=>group.paths.includes(getArticlePath(a))).sort((a,b)=>b.data.pubDate.getTime()-a.data.pubDate.getTime());
-const date=(v:Date)=>v.toISOString().slice(0,10);
+const allArticles = await getPublishedArticles();
+const articles = allArticles.filter(article=>group.paths.includes(getArticlePath(article)));
 ---
 <BaseLayout title={group.slug} description={`标签：${group.slug}`}>
- <section class="page-intro"><p class="eyebrow"><a href="/tags/">标签</a> / {group.slug}</p><h1>{group.slug}</h1><p class="lead">共 {articles.length} 篇文章</p></section>
- <section class="archive-board"><ol class="article-list">
-  {articles.map(a=><li class="article-list-item"><time class="article-date" datetime={date(a.data.pubDate)}>{date(a.data.pubDate)}</time><div class="article-info"><a href={getArticlePath(a)}>{a.data.title}</a></div></li>)}
- </ol></section>
+  <PageHeading eyebrow="标签" title={'# '+group.slug} description={`共 ${articles.length} 篇文章`} back={{label:'← 全部标签',href:'/tags/'}} />
+  <TaxonomyArticles articles={articles} allArticles={allArticles} />
 </BaseLayout>

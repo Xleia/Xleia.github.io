@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import {getPublishedArticles, getTags, groupPath} from '../../utils/blog';
-const tags = getTags(await getPublishedArticles());
+import PageHeading from '../../components/PageHeading.astro';
+import { getPublishedArticles, getTags, groupPath } from '../../utils/blog';
+const tags = getTags(await getPublishedArticles()).sort((a,b)=>b.paths.length-a.paths.length || a.slug.localeCompare(b.slug));
 ---
 <BaseLayout title="标签" description="xleiaの个人博客 - 文章标签">
- <section class="page-intro"><p class="eyebrow">TAGS</p><h1>标签</h1><p class="lead">按照标签查看文章。</p></section>
- <section class="archive-board"><div class="legacy-tag-cloud">
- {tags.map(t=><a href={groupPath('tags', t.slug)}>{t.slug}<small>{t.paths.length}</small></a>)}
- </div></section>
+  <PageHeading eyebrow="TAGS / 关键词" title="文章标签" description={`${tags.length} 个标签，探索相关技术笔记`} />
+  <section class="reading-tag-grid" aria-label="全部标签">
+    {tags.map(tag => <a class="reading-card tag-card" href={groupPath('tags',tag.slug)}>
+      <span class="tag-card-name"><span aria-hidden="true">#</span> {tag.slug}</span><span class="tag-card-count">{tag.paths.length}</span>
+    </a>)}
+  </section>
 </BaseLayout>

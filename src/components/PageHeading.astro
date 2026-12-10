@@ -1,0 +1,15 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  back?: { label: string; href: string };
+}
+const { eyebrow, title, description, back } = Astro.props;
+---
+<header class="reading-page-heading">
+  <p class="reading-eyebrow">{back ? <a href={back.href}>{back.label}</a> : eyebrow}</p>
+  <h1>{title}</h1>
+  {description && <p class="reading-page-description">{description}</p>}
+  <slot />
+</header>

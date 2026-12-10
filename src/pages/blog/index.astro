@@ -1,6 +1,8 @@
 ---
-import { getPublishedArticles, getArticlePath, getCategories, getTags, articleDate } from '../../utils/blog';
+import { getPublishedArticles, getArticlePath, getCategories, getTags } from '../../utils/blog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
 
 const articles = await getPublishedArticles();
 const groups = getCategories(articles);
@@ -11,39 +13,28 @@ const tagNames = (article: (typeof articles)[number]) => tags.filter(group => gr
 ---
 
 <BaseLayout title="博客" description="Xleia 的技术笔记及开发实践。">
-  <section class="page-intro">
-    <p class="eyebrow">工作室 / 书架</p>
-    <h1>技术博客</h1>
-    <p class="lead">共 {articles.length} 篇技术笔记与开发记录。</p>
-  </section>
-  <section aria-labelledby="archive-heading">
-    <h2 id="archive-heading">全部文章</h2>
-    <div class="archive-controls" role="search" aria-label="筛选文章">
-      <label>
-        <span>关键词</span>
-        <input id="blog-search" type="search" placeholder="搜索标题、正文、分类或标签" autocomplete="off" />
+  <PageHeading eyebrow="WRITING / 技术笔记" title="文章" description={`共 ${articles.length} 篇技术笔记与开发记录`} />
+  <section aria-label="文章列表" class="reading-library">
+    <div class="archive-controls reading-search" role="search" aria-label="筛选文章">
+      <label class="reading-search-keyword">
+        <span>全文搜索</span>
+        <span class="reading-input-wrap"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="blog-search" type="search" placeholder="输入标题、正文、分类或标签关键词" autocomplete="off" /></span>
       </label>
-      <label>
-        <span>主题</span>
-        <select id="blog-category">
-          <option value="">全部主题</option>
-          {categories.map((category) => <option value={category}>{category}</option>)}
-        </select>
-      </label>
+      <label><span>分类</span><select id="blog-category">
+        <option value="">全部分类</option>
+        {categories.map(category => <option value={category}>{category}</option>)}
+      </select></label>
     </div>
-    <p id="blog-search-status" class="muted-note" role="status" aria-live="polite"></p>
-    <p id="blog-count" class="archive-count" aria-live="polite">共 {articles.length} 篇文章</p>
-    <ol class="article-list" id="blog-article-list">
-      {articles.map((article) => (
+    <p id="blog-search-status" class="reading-search-status" role="status" aria-live="polite"></p>
+    <div class="reading-list-toolbar"><p id="blog-count" class="archive-count" aria-live="polite">共 {articles.length} 篇文章</p><a href="/archives/">按时间浏览 ↗</a></div>
+    <ol class="reading-card-grid article-list" id="blog-article-list">
+      {articles.map(article => (
         <li class="article-list-item" data-path={getArticlePath(article)} data-categories={JSON.stringify(membership(article))} data-search={[article.data.title, article.data.category, ...membership(article), ...tagNames(article)].join(' ')}>
-          <span class="article-date"><time datetime={articleDate(article)}>{articleDate(article)}</time></span>
-          <div class="article-info">
-            <a href={getArticlePath(article)}>{article.data.title}</a>
-            <span class="article-category">{article.data.category}</span>
-          </div>
+          <ArticleCard article={article} categories={membership(article)} tags={tagNames(article)} />
         </li>
       ))}
     </ol>
+    <p id="blog-empty" class="reading-empty" hidden>未找到匹配文章，请尝试其他关键词。</p>
   </section>
 </BaseLayout>
 
@@ -55,6 +46,7 @@ const tagNames = (article: (typeof articles)[number]) => tags.filter(group => gr
   const count = document.querySelector<HTMLElement>('#blog-count');
   const status = document.querySelector<HTMLElement>('#blog-search-status');
   const entries = Array.from(document.querySelectorAll<HTMLElement>('#blog-article-list .article-list-item'));
+  const empty = document.querySelector<HTMLElement>('#blog-empty');
   let index: Map<string, string> | undefined;
   let loading: Promise<void> | undefined;
 
@@ -72,6 +64,7 @@ const tagNames = (article: (typeof articles)[number]) => tags.filter(group => gr
       if (matches) visible++;
     }
     if (count) count.textContent = '符合条件的文章：' + visible + ' 篇';
+    if (empty) empty.hidden = visible !== 0;
   }
 
   function loadIndex() {
