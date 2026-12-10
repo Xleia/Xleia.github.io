@@ -8,6 +8,8 @@ function run(...args) {
   const result = spawnSync(npm, args, { stdio: 'inherit', shell: process.platform === 'win32' });
   assert.equal(result.status, 0, args.join(' ') + ' failed');
 }
+const clockTest = spawnSync(process.execPath, ['--test', 'scripts/test-visible-clock.mjs'], { stdio: 'inherit' });
+assert.equal(clockTest.status, 0, 'Visible clock test failed');
 if (existsSync(dir)) throw new Error('Regression fixture directory already exists: ' + dir);
 mkdirSync(dir);
 try {

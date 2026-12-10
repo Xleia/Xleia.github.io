@@ -1,5 +1,7 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import NavIcon from './NavIcon.astro';
+import '../styles/navigation.css';
 import { SITE, NAV_ITEMS, MORE_ITEMS } from '../data/site';
 interface Props { overlay?: boolean; }
 const { overlay=false } = Astro.props;
@@ -14,12 +16,12 @@ const isCurrent=(href:string)=>href==='/'?path==='/':path===href||path.startsWit
     </a>
     <nav class="desktop-nav" aria-label="主导航">
       <ul class="nav-list">
-        {NAV_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}>{item.label}</a></li>)}
+        {NAV_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}><NavIcon href={item.href} /><span>{item.label}</span></a></li>)}
         <li>
           <details class="nav-more">
             <summary>更多 <span aria-hidden="true">⌄</span></summary>
             <div class="nav-more-content">
-              {MORE_ITEMS.map(item=><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}>{item.label}</a>)}
+              {MORE_ITEMS.map(item=><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}><NavIcon href={item.href} /><span>{item.label}</span></a>)}
             </div>
           </details>
         </li>
@@ -39,8 +41,8 @@ const isCurrent=(href:string)=>href==='/'?path==='/':path===href||path.startsWit
         </summary>
         <nav class="mobile-nav" aria-label="移动端导航">
           <ul class="mobile-nav-list">
-            {NAV_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}>{item.label}</a></li>)}
-            {MORE_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}>{item.label}</a></li>)}
+            {NAV_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}><NavIcon href={item.href} /><span>{item.label}</span></a></li>)}
+            {MORE_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}><NavIcon href={item.href} /><span>{item.label}</span></a></li>)}
           </ul>
         </nav>
       </details>
@@ -48,11 +50,19 @@ const isCurrent=(href:string)=>href==='/'?path==='/':path===href||path.startsWit
   </div>
 </header>
 <script>
-  const overlay=document.querySelector<HTMLElement>('.site-header--overlay');
+  const overlay=document.querySelector<HTMLElement>('.site-header');
   if(overlay){
     const sync=()=>overlay.classList.toggle('is-scrolled',window.scrollY>48);
     sync();window.addEventListener('scroll',sync,{passive:true});
   }
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const opened = document.querySelectorAll<HTMLDetailsElement>('.nav-more[open],.mobile-menu[open]');
+    for (const item of opened) {
+      if (item.contains(document.activeElement)) item.querySelector('summary')?.focus();
+      item.open = false;
+    }
+  });
   document.addEventListener('click',e=>{
     if(!(e.target instanceof Node))return;
     document.querySelectorAll<HTMLDetailsElement>('.nav-more[open],.mobile-menu[open]')

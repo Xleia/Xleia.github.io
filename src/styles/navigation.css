@@ -1,0 +1,16 @@
+/* Icon links use the existing color tokens, without extra icon runtime. */
+.site-header .nav-list a,
+.site-header .mobile-nav a,
+.site-header .nav-more-content a {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.site-header .nav-icon { flex: 0 0 auto; }
+.site-footer .footer-top-icon { display: none; }
+@media (max-width: 1100px) and (min-width: 961px) {
+  .header-inner { gap: .6rem; }
+  .site-brand { font-size: .9rem; }
+  .nav-list { gap: .15rem; }
+  .site-header .nav-list a, .nav-more summary { padding-inline: .4rem; }
+}
