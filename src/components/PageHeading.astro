@@ -1,4 +1,5 @@
 ---
+import NavIcon from './NavIcon.astro';
 interface Props {
   eyebrow: string;
   title: string;
@@ -6,8 +7,10 @@ interface Props {
   back?: { label: string; href: string };
 }
 const { eyebrow, title, description, back } = Astro.props;
+const sectionPath = '/'+Astro.url.pathname.split('/').filter(Boolean)[0]+'/';
 ---
 <header class="reading-page-heading">
+  <div class="reading-heading-icon" aria-hidden="true"><NavIcon href={sectionPath} /></div>
   <p class="reading-eyebrow">{back ? <a href={back.href}>{back.label}</a> : eyebrow}</p>
   <h1>{title}</h1>
   {description && <p class="reading-page-description">{description}</p>}

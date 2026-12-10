@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="600" viewBox="0 0 660 600">
+  <!-- Original seamless basketball line-art tile; no external assets, logos or fonts. -->
+  <defs>
+    <g id="ball">
+      <circle cx="50" cy="50" r="43"/><path d="M7 50h86M50 7v86M19 21c37 14 37 44 0 58M81 21c-37 14-37 44 0 58"/>
+    </g>
+    <g id="hoop">
+      <rect x="9" y="4" width="92" height="57" rx="4"/><rect x="35" y="24" width="39" height="25" rx="1"/>
+      <ellipse cx="54" cy="52" rx="30" ry="8"/><path d="M25 53l12 36h34l13-36M30 64l41 25M78 64L37 89M39 61l20 28M69 61L49 89M34 76h42"/>
+    </g>
+    <g id="shoe">
+      <path d="M8 62c8-5 12-18 16-34l15-10 14 19 9 7 18 3c14 1 28 12 28 25v10H8c-6-7-5-15 0-20zM9 73h99M20 82v4m16-4v4m16-4v4m16-4v4m16-4v4m16-4v4M41 31l-11 13m20-6-13 14m21-8-11 13M80 47c-6 10-13 15-24 15"/>
+      <path d="M17 54c8 2 13 4 19 10h22M32 20l7 15M87 55l8 7"/>
+    </g>
+    <g id="jersey">
+      <path d="M28 9 42 4c4 18 20 18 24 0l15 5 19 25-16 14-11-9v60H35V39l-11 9L9 34zM35 88h38M21 29l12 12M87 29 75 41"/>
+      <path d="M42 46h12v11H42v13h12M60 46v12h12m-1-12v24"/>
+    </g>
+    <g id="trophy">
+      <path d="M27 8h48v30c0 20-12 31-24 31S27 58 27 38zM27 16H8v13c0 18 11 27 25 28m42-41h19v13c0 18-11 27-25 28M46 69v14h10V69M34 83h34l7 15H27z"/>
+      <path d="m51 19 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z"/>
+    </g>
+    <g id="clock">
+      <circle cx="50" cy="57" r="37"/><path d="M43 4h14v13H43zM50 17v3m25 7 9-8 6 6-8 8M50 31v8m0 38v7M24 57h7m38 0h7M50 57l14-17"/>
+      <circle cx="50" cy="57" r="3"/>
+    </g>
+    <g id="board">
+      <rect x="7" y="10" width="97" height="75" rx="5"/><path d="M45 10V4h20v6M55 18v59M17 33h16v30H17m77-30H78v30h16M55 38a10 10 0 1 0 0 20 10 10 0 1 0 0-20"/>
+      <path d="m23 23 8 8m0-8-8 8M80 65l8 8m0-8-8 8M38 66q14-24 34-35m-9 1 9-1-2 9" stroke-dasharray="4 4"/><circle cx="72" cy="24" r="4"/>
+    </g>
+    <g id="whistle">
+      <path d="M10 37h42l14-12c14-10 34 0 34 20s-12 28-27 28H50V60H10zM10 42H3v11h7M50 60V45h14"/>
+      <circle cx="75" cy="49" r="12"/><path d="M94 22l10-9m0 22 11-2M76 13V3"/>
+    </g>
+    <g id="score">
+      <rect x="4" y="16" width="105" height="63" rx="6"/><rect x="12" y="23" width="89" height="42" rx="2"/>
+      <path d="M22 31h13v11H22v13h13M42 31h12v24H42zM69 31h13v11H69v13h13M89 31v24M62 38v1m0 10v1M23 72h9m9 0h9m9 0h9m9 0h9"/>
+    </g>
+    <g id="bottle">
+      <path d="M36 6h28v12H36zM38 18v11L27 41v47c0 7 6 10 23 10s23-3 23-10V41L62 29V18M29 48h42M29 72h42M41 56l13-7-4 12 10-1-14 12 3-11z"/>
+    </g>
+    <g id="court">
+      <rect x="5" y="17" width="106" height="66" rx="2"/><path d="M58 17v66M5 36h24v28H5m106-28H87v28h24M5 24a34 34 0 0 1 0 52m106-52a34 34 0 0 0 0 52"/>
+      <circle cx="58" cy="50" r="10"/><path d="M29 40a10 10 0 0 1 0 20m58-20a10 10 0 0 0 0 20"/>
+    </g>
+    <g id="play">
+      <circle cx="12" cy="20" r="7"/><circle cx="54" cy="68" r="7"/><path d="m76 12 14 14m0-14L76 26M11 62l14 14m0-14L11 76M21 20q30 2 41 25l9 12m-2-12 2 12-11-2M57 57q13-18 36-20m-10-5 10 5-8 7" stroke-dasharray="5 4"/>
+    </g>
+    <g id="cone"><path d="M13 82h74v9H13zM25 82 45 12h10l20 70M38 36h24M32 57h36"/><path d="M3 96h94"/></g>
+    <g id="star"><path d="M10 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+  </defs>
+  <g fill="none" stroke="#ad967f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#ball" transform="translate(18 15) rotate(-19 45 45) scale(.88)"/>
+    <use href="#hoop" transform="translate(141 9) rotate(11 50 45) scale(.86)"/>
+    <use href="#shoe" transform="translate(285 10) rotate(-14 55 45) scale(.9)"/>
+    <use href="#clock" transform="translate(449 8) rotate(14 50 50) scale(.8)"/>
+    <use href="#jersey" transform="translate(549 8) rotate(-12 50 50) scale(.88)"/>
+    <use href="#play" transform="translate(11 138) rotate(12 50 50) scale(.91)"/>
+    <use href="#bottle" transform="translate(129 119) rotate(-24 50 50) scale(.88)"/>
+    <use href="#trophy" transform="translate(230 130) rotate(9 50 50) scale(.86)"/>
+    <use href="#court" transform="translate(356 128) rotate(-14 58 50) scale(1.03)"/>
+    <use href="#whistle" transform="translate(519 135) rotate(21 55 50) scale(.95)"/>
+    <use href="#shoe" transform="translate(8 248) rotate(14 55 45) scale(.9)"/>
+    <use href="#score" transform="translate(158 254) rotate(-9 55 50) scale(.94)"/>
+    <use href="#ball" transform="translate(302 246) rotate(28 50 50) scale(.9)"/>
+    <use href="#jersey" transform="translate(423 248) rotate(-16 50 50) scale(.93)"/>
+    <use href="#cone" transform="translate(552 252) rotate(12 50 50) scale(.86)"/>
+    <use href="#hoop" transform="translate(20 376) rotate(-11 50 45) scale(.91)"/>
+    <use href="#board" transform="translate(160 375) rotate(14 50 50) scale(.93)"/>
+    <use href="#clock" transform="translate(307 370) rotate(-19 50 50) scale(.84)"/>
+    <use href="#trophy" transform="translate(423 375) rotate(14 50 50) scale(.83)"/>
+    <use href="#ball" transform="translate(551 373) rotate(20 50 50) scale(.9)"/>
+    <use href="#jersey" transform="translate(15 501) rotate(10 50 50) scale(.75)"/>
+    <use href="#whistle" transform="translate(126 505) rotate(-11 55 50) scale(.9)"/>
+    <use href="#court" transform="translate(271 505) rotate(12 58 50) scale(.95)"/>
+    <use href="#shoe" transform="translate(423 499) rotate(-13 55 45) scale(.88)"/>
+    <use href="#play" transform="translate(550 498) rotate(15 50 50) scale(.9)"/>
+    <use href="#star" transform="translate(111 107) scale(.62)"/><use href="#star" transform="translate(255 105) scale(.8)"/>
+    <use href="#star" transform="translate(398 102) scale(.72)"/><use href="#star" transform="translate(520 101) scale(.65)"/>
+    <use href="#star" transform="translate(102 221) scale(.75)"/><use href="#star" transform="translate(336 221) scale(.62)"/>
+    <use href="#star" transform="translate(491 226) scale(.72)"/><use href="#star" transform="translate(631 225) scale(.65)"/>
+    <use href="#star" transform="translate(126 348) scale(.75)"/><use href="#star" transform="translate(276 348) scale(.6)"/>
+    <use href="#star" transform="translate(521 348) scale(.73)"/><use href="#star" transform="translate(632 348) scale(.7)"/>
+    <use href="#star" transform="translate(121 474) scale(.8)"/><use href="#star" transform="translate(270 470) scale(.62)"/>
+    <use href="#star" transform="translate(389 474) scale(.7)"/><use href="#star" transform="translate(516 474) scale(.65)"/>
+    <path d="M112 32l14-8M111 42l11-5M268 28l10 3m-10 7 9 4M530 47l10 4m-11 7 10 3M203 116l12 3m-14 7 12 3M345 148l6-10m-13 7 6-10M496 164l12-10m-12 22 11-8M137 282l-9 14m14-4-7 11M280 279l13-4m-14 14 13-4M543 296l-8 14m13-7-7 12M141 417l-12-2m9 11-10-2M280 428l13-7m-10 15 9-5M529 414l11 3m-10 7 9 3M104 547l12-7m-11 15 9-5M246 548l11 3m-12 7 9 2M390 544l14-5m-13 13 12-5"/>
+    <circle cx="9" cy="118" r="3"/><circle cx="209" cy="233" r="3"/><circle cx="481" cy="120" r="4"/><circle cx="650" cy="97" r="3"/><circle cx="12" cy="361" r="3"/><circle cx="401" cy="353" r="4"/><circle cx="655" cy="354" r="3"/><circle cx="12" cy="485" r="3"/><circle cx="649" cy="479" r="3"/><circle cx="97" cy="594" r="3"/><circle cx="359" cy="588" r="3"/><circle cx="539" cy="592" r="3"/>
+  </g>
+</svg>

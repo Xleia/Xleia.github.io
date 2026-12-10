@@ -14,3 +14,30 @@
   .nav-list { gap: .15rem; }
   .site-header .nav-list a, .nav-more summary { padding-inline: .4rem; }
 }
+
+/* Same centered icon navigation on all blog routes, with mobile menu at narrow widths. */
+.site-header .nav-list a { position:relative; border-radius:.35rem; }
+.site-header .nav-list a[aria-current='page'] { color:var(--color-accent); background:transparent; }
+.site-header .nav-list a[aria-current='page']::after { position:absolute; content:''; height:2px; width:1.5rem; left:50%; bottom:.05rem; transform:translateX(-50%); background:var(--color-accent); border-radius:2px; }
+.site-header:not(.site-header--overlay):not(.is-scrolled) { background:transparent; border-bottom-color:transparent; box-shadow:none; backdrop-filter:none; }
+.site-header:not(.site-header--overlay).is-scrolled { background:color-mix(in srgb,var(--color-surface) 94%,transparent); box-shadow:none; }
+.header-search-label { display:none; }
+@media(min-width:1101px) {
+  .site-header .header-inner { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.5rem; }
+  .site-header .site-brand { display:none; }
+  .site-header .desktop-nav { grid-column:2; display:block; }
+  .site-header .header-actions { grid-column:3; justify-self:end; }
+  .site-header .nav-list { gap:clamp(.12rem,.55vw,.65rem); }
+  .site-header .nav-list a,.site-header .nav-more summary { padding-inline:.45rem; }
+  .site-header .header-search { display:flex; width:auto; gap:.35rem; padding-inline:.4rem; }
+  .header-search-label { display:inline; font-size:.9rem; }
+}
+@media(max-width:1100px) {
+  body .site-header .header-inner { display:flex; justify-content:space-between; gap:.5rem; }
+  body .site-header .site-brand { display:inline-flex; }
+  body .site-header .desktop-nav { display:none; }
+  body .site-header .mobile-menu { display:block; position:relative; }
+  body .site-header .mobile-menu-trigger { list-style:none; }
+  body .site-header .mobile-menu-trigger::-webkit-details-marker { display:none; }
+  body .site-header .mobile-nav { position:absolute; right:0; top:calc(100% + .7rem); width:min(17rem,calc(100vw - 2rem)); padding:.65rem; background:var(--color-surface); border:1px solid var(--color-border); border-radius:.8rem; box-shadow:var(--shadow-card); }
+}

@@ -3,6 +3,7 @@ export const SITE = {
   brand: 'H的学习小破站',
   tagline: 'Today’s Task : stay up all night',
   taglineZh: '今日任务：熬夜',
+  themeMotto: '用代码、文字与篮球，记录成长的每一个回合。',
   description: 'Xleia 的个人博客，记录开发笔记、学习过程和个人项目。',
   url: 'https://xleia.github.io',
   github: 'https://github.com/Xleia',
@@ -14,6 +15,7 @@ export const NAV_ITEMS = [
   { label: '归档', href: '/archives/' },
   { label: '分类', href: '/categories/' },
   { label: '标签', href: '/tags/' },
+  { label: '一言', href: '/words/' },
   { label: '关于', href: '/about/' },
 ] as const;
 export const MORE_ITEMS = [

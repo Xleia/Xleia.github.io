@@ -17,7 +17,7 @@ const years = [...new Set(articles.map(article => articleDate(article).slice(0,4
         <h3><a href={archivePath(month.replace('-', '/'))}>{Number(month.slice(5))} 月</a></h3>
         <ul>
           {yearArticles.filter(article => articleDate(article).startsWith(month+'-')).map(article =>
-            <li><time datetime={articleDate(article)}>{articleDate(article).slice(5)}</time><a href={getArticlePath(article)}>{article.data.title}</a></li>
+            <li><time datetime={articleDate(article)}>{articleDate(article)}</time><a href={getArticlePath(article)}>{article.data.title}</a></li>
           )}
         </ul>
       </section>)}

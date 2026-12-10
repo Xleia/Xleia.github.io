@@ -12,6 +12,7 @@ const categories = getCategories(articles).sort((a,b)=>b.paths.length-a.paths.le
       <span class="taxonomy-card-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 3h9v11H3z"/></svg></span>
       <div><h2>{group.slug}</h2><p>{group.paths.length} 篇文章</p></div>
       <span class="taxonomy-arrow" aria-hidden="true">↗</span>
+      <span class="category-watermark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="43"/><path d="M7 50h86M50 7v86M19 21c37 14 37 44 0 58M81 21c-37 14-37 44 0 58"/></svg></span>
     </a>)}
   </section>
 </BaseLayout>

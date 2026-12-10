@@ -21,13 +21,12 @@ body[data-room='home'] {
   z-index: -1;
   inset: 0;
   content: '';
-  background: url('/patterns/court.svg') center / clamp(650px, 96vw, 1400px) auto no-repeat;
-  filter: none;
-  opacity: .16;
+  background: url('/patterns/basketball-doodles.svg') center top / clamp(500px, 47vw, 720px) auto repeat;
+  opacity: .24;
   pointer-events: none;
 }
 
-:root[data-theme='light'] .landing-main::before { opacity: .23; }
+:root[data-theme='light'] .landing-main::before { opacity: .21; }
 @media (prefers-reduced-data: reduce) { .landing-main::before { display: none; } }
 
 .landing-hero {
@@ -180,6 +179,7 @@ body[data-room='home'] .site-header.is-scrolled { background: color-mix(in srgb,
 @media (max-width: 640px) {
   body[data-room='home'] { --landing-header-height: 4.2rem; }
   .landing-hero { padding-inline: 1rem; }
+  .landing-main::before { background-size: 460px auto; }
   .landing-recent { padding-inline: 1rem; min-height: 22rem; }
   .landing-entry { grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: .85rem .1rem; }
   .landing-entry time { justify-self: start; }
@@ -195,3 +195,15 @@ body[data-room='home'] .site-header.is-scrolled { background: color-mix(in srgb,
 @media (prefers-reduced-motion: reduce) {
   .landing-main, .landing-main * { scroll-behavior: auto; }
 }
+
+/* Basketball accent, retaining the approved two-screen structure. */
+.landing-hero h1::after {
+  content: ''; display: block; width: clamp(3.7rem,12vw,7.4rem); height: 4px; margin: .8rem auto 0;
+  border-top: 3px solid var(--color-accent); border-radius: 50%; transform: rotate(-3deg); opacity: .85;
+}
+.landing-clock-time { display: flex; align-items: center; gap: .85rem; }
+.landing-clock-time::before,.landing-clock-time::after {
+  content:''; width: clamp(1rem,4vw,2.4rem); height:1px; background:var(--color-accent); opacity:.78;
+}
+.landing-motto { text-shadow: 0 2px 8px var(--color-shadow); }
+.landing-entry { padding-block: .9rem; }

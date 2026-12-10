@@ -6,7 +6,7 @@ import { SITE, NAV_ITEMS, MORE_ITEMS } from '../data/site';
 interface Props { overlay?: boolean; }
 const { overlay=false } = Astro.props;
 const path=Astro.url.pathname;
-const isCurrent=(href:string)=>href==='/'?path==='/':path===href||path.startsWith(href);
+const isCurrent=(href:string)=>href==='/'?path==='/':href==='/blog/' && /^\/\d{4}\/\d{2}\/\d{2}\//.test(path) ? true : path===href||path.startsWith(href);
 ---
 <header class:list={['site-header',{'site-header--overlay':overlay}]} id="site-header">
   <div class="container header-inner">
@@ -32,6 +32,7 @@ const isCurrent=(href:string)=>href==='/'?path==='/':path===href||path.startsWit
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.4 4.4"/>
         </svg>
+        <span class="header-search-label">搜索</span>
       </a>
       <ThemeToggle />
       <details class="mobile-menu">
