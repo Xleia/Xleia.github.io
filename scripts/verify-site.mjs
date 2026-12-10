@@ -263,6 +263,11 @@ for (const filename of htmlFiles) {
     if (html.includes('href="/links/"') || /href="https?:\/\/(?:www\.)?(?:travellings\.cn|foreverblog\.cn)\//i.test(html)) {
       failures.push('Homepage must not surface blogroll or webring links');
     }
+    const homeScreens = [...html.matchAll(/data-home-screen="([^"]+)"/g)].map(match => match[1]);
+    if (homeScreens.join(',') !== 'intro,recent') failures.push('Homepage must contain exactly the intro and recent screens');
+    if ((html.match(/class="landing-feed-item"/g) ?? []).length > 4) failures.push('Homepage must show at most four recent articles');
+    if (!html.includes('id="recent"') || !html.includes('href="#recent"') || !html.includes('data-home-clock')) failures.push('Missing two-screen homepage controls');
+    if (!existsSync(join(outputDirectory, 'patterns/developer-notes.svg'))) failures.push('Missing homepage pattern');
     for (const href of ['/blog/', '/blog/#blog-search', '/archives/', '/categories/', '/tags/', '/projects/', '/studio/legacy/']) {
       if (!html.includes(`href="${href}"`)) failures.push(`Missing homepage entry point: ${href}`);
     }

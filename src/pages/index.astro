@@ -1,99 +1,85 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { articleDate, getArticlePath, getCategories, getPublishedArticles, getTags, groupPath } from '../utils/blog';
+import { articleDate, getArticlePath, getPublishedArticles } from '../utils/blog';
 import { SITE } from '../data/site';
-import { PROJECTS, projectPath } from '../data/projects';
 import '../styles/landing.css';
 
 const articles = await getPublishedArticles();
-const recent = articles.slice(0, 6);
-const categories = getCategories(articles).sort((a, b) => b.paths.length - a.paths.length);
-const tags = getTags(articles).sort((a, b) => b.paths.length - a.paths.length).slice(0, 7);
+const recent = articles.slice(0, 4);
 ---
 
 <BaseLayout title={SITE.name} home>
-  <section class="landing-hero" aria-labelledby="landing-title">
+  <section class="landing-hero" data-home-screen="intro" aria-labelledby="landing-title">
     <div class="landing-hero-content">
-      <img class="landing-avatar" src="/img/avatar.png" width="60" height="60" alt="" />
-      <p class="landing-kicker">{SITE.name}</p>
       <h1 id="landing-title">{SITE.brand}</h1>
-      <p class="landing-intro">记录开发笔记、学习过程和个人项目。</p>
-      <div class="landing-actions">
-        <a class="landing-primary" href="/blog/">浏览文章 <span aria-hidden="true">→</span></a>
-        <a class="landing-secondary" href="/about/">关于我</a>
+      <a class="landing-identity" href="/about/" aria-label="关于 Xleia">
+        <img class="landing-avatar" src="/img/avatar.png" width="88" height="88" alt="" />
+        <span>Xleia</span>
+      </a>
+      <div class="landing-message">
+        <p class="landing-motto">{SITE.taglineZh}</p>
+        <p class="landing-intro">记录开发笔记、学习过程和个人项目。</p>
       </div>
+      <div class="landing-clock" data-home-clock hidden aria-label="本地日期和时间">
+        <time class="landing-clock-date" data-clock-date></time>
+        <time class="landing-clock-time" data-clock-time></time>
+      </div>
+      <div class="landing-social" aria-label="个人链接">
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.61 0c2.14-1.46 3.08-1.16 3.08-1.16.62 1.55.23 2.7.12 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.16 5.56.41.36.77 1.04.77 2.09v3.07c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+        </a>
+        <a href="/rss.xml" aria-label="RSS 订阅" title="RSS 订阅">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5a15 15 0 0 1 15 15M4 12a8 8 0 0 1 8 8"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+      <a class="landing-all-link" href="/blog/">查看所有文章 <span aria-hidden="true">↗</span></a>
     </div>
+    <a class="landing-scroll" href="#recent" aria-label="向下滚动查看最新文章">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </a>
   </section>
 
-  <div class="landing-columns">
-    <section aria-labelledby="recent-heading">
+  <section class="landing-recent" data-home-screen="recent" id="recent" aria-labelledby="recent-heading">
+    <div class="landing-recent-inner">
       <div class="landing-section-heading">
-        <div>
-          <p class="landing-kicker">WRITING</p>
-          <h2 id="recent-heading">最新文章</h2>
-        </div>
-        <a class="landing-text-link" href="/archives/">浏览归档 <span aria-hidden="true">↗</span></a>
+        <h2 id="recent-heading">最新文章</h2>
+        <a class="landing-text-link" href="/blog/">全部 {articles.length} 篇 <span aria-hidden="true">↗</span></a>
       </div>
       {recent.length ? (
         <ol class="landing-feed" aria-label="按发布日期排序">
           {recent.map(article => (
-            <li>
+            <li class="landing-feed-item">
               <a class="landing-entry" href={getArticlePath(article)}>
-                <div class="landing-entry-info">
-                  <span class="landing-entry-title">{article.data.title}</span>
-                  <span class="landing-entry-category">{article.data.category}</span>
-                </div>
+                <span class="landing-entry-title">{article.data.title}</span>
                 <time datetime={articleDate(article)}>{articleDate(article)}</time>
-                <span class="landing-entry-arrow" aria-hidden="true">↗</span>
               </a>
             </li>
           ))}
         </ol>
       ) : <p class="landing-empty">暂时没有已发布的文章。</p>}
-      <a class="landing-text-link landing-all" href="/blog/">查看全部 {articles.length} 篇文章 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <aside class="landing-aside" aria-label="文章索引和站点入口">
-      <section class="landing-panel" aria-labelledby="landing-index">
-        <div class="landing-panel-heading">
-          <h2 id="landing-index">按主题浏览</h2>
-          <a class="landing-text-link" href="/categories/">全部分类</a>
-        </div>
-        <ul class="landing-category-list">
-          {categories.slice(0, 4).map(group => (
-            <li><a href={groupPath('categories', group.slug)}><span>{group.slug}</span><span class="landing-count">{group.paths.length} 篇</span></a></li>
-          ))}
-        </ul>
-        {!!tags.length && (
-          <ul class="landing-tags" aria-label="常用标签">
-            {tags.map(tag => <li><a href={groupPath('tags', tag.slug)}>#{tag.slug}</a></li>)}
-          </ul>
-        )}
-      </section>
-      <section class="landing-panel landing-shortcuts" aria-labelledby="landing-shortcuts">
-        <h2 id="landing-shortcuts">站内导航</h2>
-        <a href="/lab/">实验室 <span aria-hidden="true">↗</span></a>
-        <a href="/studio/legacy/">原版工作室 <span aria-hidden="true">↗</span></a>
-      </section>
-    </aside>
-  </div>
-
-  <section class="landing-projects" aria-labelledby="landing-projects">
-    <div class="landing-section-heading">
-      <div>
-        <p class="landing-kicker">PROJECTS</p>
-        <h2 id="landing-projects">个人项目</h2>
-      </div>
-      <a class="landing-text-link" href="/projects/">全部项目 <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="landing-project-grid">
-      {PROJECTS.map(project => (
-        <a href={projectPath(project)} class="landing-project">
-          <span class="landing-project-mark" aria-hidden="true">{project.symbol}</span>
-          <div><h3>{project.name}</h3><p>{project.summary}</p></div>
-          <span class="landing-entry-arrow" aria-hidden="true">↗</span>
-        </a>
-      ))}
+      <a class="landing-text-link landing-archive" href="/archives/">浏览历史归档 <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const clock = document.querySelector<HTMLElement>('[data-home-clock]');
+  const date = clock?.querySelector<HTMLTimeElement>('[data-clock-date]');
+  const time = clock?.querySelector<HTMLTimeElement>('[data-clock-time]');
+  if (clock && date && time) {
+    const dateFormat = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+    const timeFormat = new Intl.DateTimeFormat('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    function updateClock() {
+      if (!date || !time) return;
+      const now = new Date();
+      date.textContent = dateFormat.format(now);
+      time.textContent = timeFormat.format(now);
+      const localDate = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+      date.dateTime = localDate;
+      time.dateTime = [now.getHours(), now.getMinutes(), now.getSeconds()].map(value => String(value).padStart(2,'0')).join(':');
+    }
+    updateClock();
+    clock.hidden = false;
+    window.setInterval(updateClock, 1000);
+  }
+</script>
