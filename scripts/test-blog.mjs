@@ -26,7 +26,7 @@ try {
   for (const path of ['2027/01/02/p0-regression-draft/index.html','categories/P0DraftOnly/index.html','tags/P0DraftOnlyTag/index.html']) {
     assert(!existsSync('dist/' + path), 'Draft leaked: ' + path);
   }
-  for (const page of ['index.html','blog/index.html','archives/index.html','categories/index.html','tags/index.html','studio/legacy/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
+  for (const page of ['index.html','blog/index.html','archives/index.html','categories/index.html','tags/index.html','studio/legacy/index.html','about/index.html','words/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
     assert(!readFileSync('dist/' + page, 'utf8').includes('p0-regression-draft'), 'Draft leaked in ' + page);
   }
 
@@ -44,6 +44,13 @@ try {
   }
   assert(readFileSync('dist/studio/legacy/index.html','utf8').includes(url), 'New article not linked in Studio');
   assert(readFileSync('dist/sitemap.xml','utf8').includes('/archives/2027/01/'), 'Month missing from sitemap');
+  const about = readFileSync('dist/about/index.html','utf8');
+  assert(about.includes('data-activity-year="2027"'), 'About activity year is not derived from published posts');
+  assert(about.includes('data-published-count="1"'), 'Draft included in publication activity');
+  assert(about.includes('data-date="2027-01-02" data-count="1"'), 'Incorrect publication-day count');
+  assert(readFileSync('dist/tags/index.html','utf8').includes('data-tag-cloud'), 'Missing tag cloud');
+  assert(readFileSync('dist/sitemap.xml','utf8').includes('/words/'), 'One-liner page missing from sitemap');
+  console.log('Court theme tag cloud, one-liners and real publication activity verified.');
   console.log('P1 full-text search, dynamic archive/taxonomy, XML and draft regression passed.');
   console.log('Published article, future year, taxonomy and draft regression passed.');
 } finally {

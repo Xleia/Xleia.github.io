@@ -3,7 +3,7 @@ import { join, relative, sep } from 'node:path';
 
 const siteOrigin = 'https://xleia.github.io';
 const outputDirectory = 'dist';
-const expectedRoutes = ['/', '/projects/', '/projects/koto/', '/projects/train-libre/', '/blog/', '/lab/', '/about/', '/studio/', '/studio/room/', '/studio/visual/', '/studio/sketch/', '/studio/dev/', '/404.html'];
+const expectedRoutes = ['/', '/projects/', '/projects/koto/', '/projects/train-libre/', '/blog/', '/lab/', '/about/', '/words/', '/studio/', '/studio/room/', '/studio/visual/', '/studio/sketch/', '/studio/dev/', '/404.html'];
 const failures = [];
 
 function filesUnder(directory) {
@@ -267,8 +267,8 @@ for (const filename of htmlFiles) {
     if (homeScreens.join(',') !== 'intro,recent') failures.push('Homepage must contain exactly the intro and recent screens');
     if ((html.match(/class="landing-feed-item"/g) ?? []).length > 4) failures.push('Homepage must show at most four recent articles');
     if (!html.includes('id="recent"') || !html.includes('href="#recent"') || !html.includes('data-home-clock')) failures.push('Missing two-screen homepage controls');
-    if (!existsSync(join(outputDirectory, 'patterns/court.svg'))) failures.push('Missing homepage pattern');
-    for (const href of ['/blog/', '/blog/#blog-search', '/archives/', '/categories/', '/tags/', '/projects/', '/studio/legacy/']) {
+    if (!existsSync(join(outputDirectory, 'patterns/basketball-doodles.svg'))) failures.push('Missing homepage pattern');
+    for (const href of ['/blog/', '/blog/#blog-search', '/archives/', '/categories/', '/tags/', '/words/', '/projects/', '/studio/legacy/']) {
       if (!html.includes(`href="${href}"`)) failures.push(`Missing homepage entry point: ${href}`);
     }
   }
@@ -280,6 +280,9 @@ for (const filename of htmlFiles) {
   }
   if (route === '/blog/' && (!html.includes('id="blog-search"') || !html.includes('id="blog-article-list"') || !html.includes('post-preview'))) failures.push('Missing article library/search UI');
   if (route === '/about/' && !html.includes('href="/licenses/stalux-MIT.txt"')) failures.push('Missing published third-party license');
+  if (route === '/tags/' && !html.includes('data-tag-cloud')) failures.push('Missing tag cloud');
+  if (route === '/words/' && !html.includes('reading-words')) failures.push('Missing one-liner page');
+  if (route === '/about/' && !html.includes('data-publication-activity')) failures.push('Missing real publication activity');
   if (route === '/projects/' && !html.includes('reading-project-card')) failures.push('Missing new project grid');
   if (route === '/archives/' && !html.includes('reading-timeline')) failures.push('Missing archive timeline');
   if (route === '/studio/legacy/' && !html.includes('href="/">返回博客首页</a>')) {

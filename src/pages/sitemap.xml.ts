@@ -6,7 +6,7 @@ import { absoluteUrl, escapeXml, xmlResponse } from '../utils/discovery';
 export async function GET() {
   const articles = await getPublishedArticles();
   const paths = new Set<string>();
-  for (const path of ['/', '/blog/', '/archives/', '/categories/', '/tags/', '/about/', '/links/', '/projects/', '/lab/', '/studio/legacy/']) paths.add(path);
+  for (const path of ['/', '/blog/', '/archives/', '/categories/', '/tags/', '/about/', '/words/', '/links/', '/projects/', '/lab/', '/studio/legacy/']) paths.add(path);
   for (const project of PROJECTS) paths.add(projectPath(project));
   for (const period of archivePeriods(articles)) paths.add(archivePath(period));
   for (const group of getCategories(articles)) paths.add(groupPath('categories', group.slug));
