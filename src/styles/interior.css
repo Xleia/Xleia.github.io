@@ -5,10 +5,10 @@ body:not([data-room='home']) {
 }
 body:not([data-room='home'])::before {
   position: fixed; z-index: -1; inset: 0; content: '';
-  background: url('/patterns/developer-notes.svg') center / 460px auto repeat;
-  filter: brightness(.2); opacity: .22; pointer-events: none;
+  background: url('/patterns/court.svg') center / clamp(650px, 100vw, 1500px) auto no-repeat;
+  opacity: .065; pointer-events: none;
 }
-:root[data-theme='light'] body:not([data-room='home'])::before { filter: none; opacity: .11; }
+:root[data-theme='light'] body:not([data-room='home'])::before { opacity: .08; }
 @media (prefers-reduced-data: reduce) { body:not([data-room='home'])::before { display: none; } }
 body:not([data-room='home']) .site-main {
   width: min(calc(100% - 3rem), 66rem);
@@ -34,7 +34,7 @@ body:not([data-room='home']) .site-header { box-shadow: none; }
 .reading-card {
   min-width: 0; background: color-mix(in srgb,var(--color-surface) 93%,transparent);
   border: 1px solid var(--color-border); border-radius: .85rem;
-  box-shadow: 0 4px 15px var(--color-shadow);
+  box-shadow: none;
   transition: border-color .18s, background .18s, transform .18s;
 }
 .reading-card:hover { border-color: color-mix(in srgb,var(--color-accent) 45%,var(--color-border)); background: var(--color-surface); }
@@ -96,3 +96,38 @@ body:not([data-room='home']) .site-header { box-shadow: none; }
   .timeline-month li { grid-template-columns:3.5rem minmax(0,1fr); gap:.6rem; }
 }
 @media (prefers-reduced-motion:reduce) { .reading-card { transition:none; } }
+
+/* Secondary pages share the same restrained court-inspired design. */
+.reading-page-heading { position:relative; padding-right: min(9vw,6rem); }
+.reading-page-heading::after {
+  content:''; position:absolute; right:0; bottom:1.1rem; width:clamp(2.4rem,6vw,4.2rem); aspect-ratio:1;
+  border:1px solid var(--color-border); border-radius:50%;
+  background: linear-gradient(90deg,transparent calc(50% - .5px),var(--color-border) 50%,transparent calc(50% + .5px)),
+              linear-gradient(transparent calc(50% - .5px),var(--color-border) 50%,transparent calc(50% + .5px));
+  opacity:.65; pointer-events:none;
+}
+body:not([data-room='home']) .project-card,
+body:not([data-room='home']) .project-detail,
+body:not([data-room='home']) .archive-board,
+body:not([data-room='home']) .desk-note { box-shadow:none; }
+body:not([data-room='home']) .project-card::before { display:none; }
+body:not([data-room='home']) .project-card:hover { transform:none; box-shadow:none; }
+.project-card .project-symbol { border:1px solid var(--color-border); border-radius:.7rem; }
+.reading-profile { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); gap:1rem; }
+.profile-card { padding:clamp(1.25rem,3vw,2rem); }
+.profile-identity { display:flex; flex-direction:column; align-items:flex-start; gap:.8rem; }
+.profile-identity img { border-radius:50%; width:5.2rem; height:5.2rem; object-fit:cover; border:2px solid var(--color-accent); }
+.profile-identity h2, .profile-card h2 { margin:.25rem 0 .6rem; font-size:1.35rem; }
+.profile-card p { color:var(--color-muted); line-height:1.85; }
+.profile-card .reading-chip-list { margin-block:1rem; }
+.reading-resource-list { display:grid; gap:.8rem; }
+.reading-resource { padding:1.2rem 1.35rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; text-decoration:none; color:var(--color-text); }
+.reading-resource h2 { font-size:1.08rem; margin:0 0 .35rem; letter-spacing:0; }
+.reading-resource p { font-size:.9rem; color:var(--color-muted); margin:0; }
+.reading-resource span { color:var(--color-accent); flex-shrink:0; }
+.reading-not-found { min-height:55vh; display:grid; align-content:center; justify-items:center; text-align:center; }
+.reading-not-found strong { color:var(--color-accent); font-size:clamp(4rem,12vw,8rem); line-height:1; font-variant-numeric:tabular-nums; letter-spacing:-.05em; }
+.reading-not-found h1 { font-size:1.7rem; margin:1rem 0 .5rem; }
+.reading-not-found p { color:var(--color-muted); max-width:30rem; }
+.reading-not-found .action-links { justify-content:center; }
+@media(max-width:700px){ .reading-profile { grid-template-columns:minmax(0,1fr); } .reading-page-heading::after { opacity:.38; } }

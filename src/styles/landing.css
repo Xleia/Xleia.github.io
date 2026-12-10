@@ -21,13 +21,13 @@ body[data-room='home'] {
   z-index: -1;
   inset: 0;
   content: '';
-  background: url('/patterns/developer-notes.svg') center / clamp(340px, 35vw, 510px) auto repeat;
-  filter: brightness(.15);
-  opacity: .32;
+  background: url('/patterns/court.svg') center / clamp(650px, 96vw, 1400px) auto no-repeat;
+  filter: none;
+  opacity: .16;
   pointer-events: none;
 }
 
-:root[data-theme='light'] .landing-main::before { filter: none; opacity: .22; }
+:root[data-theme='light'] .landing-main::before { opacity: .23; }
 @media (prefers-reduced-data: reduce) { .landing-main::before { display: none; } }
 
 .landing-hero {

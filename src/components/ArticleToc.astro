@@ -1,0 +1,16 @@
+---
+interface Heading { depth: number; slug: string; text: string }
+interface Props { headings: Heading[] }
+const { headings } = Astro.props;
+const items = headings.filter(heading=>heading.slug && heading.text && heading.depth<=4);
+const baseDepth = items.length ? Math.min(...items.map(heading=>heading.depth)) : 2;
+---
+<aside class="article-toc" aria-label="文章目录" data-article-toc>
+  <details open data-toc-details>
+    <summary>文章目录 <span aria-hidden="true">⌄</span></summary>
+    <nav aria-label="正文目录">
+      {items.length ? <ol>{items.map(heading=><li style={{'--toc-indent': String(Math.max(0,heading.depth-baseDepth))}}><a href={'#'+encodeURIComponent(heading.slug)} data-toc-link>{heading.text}</a></li>)}</ol> : <p class="toc-empty">本文暂无章节目录。</p>}
+    </nav>
+  </details>
+  <a href="#page-top" class="toc-top">↑ 返回顶部</a>
+</aside>

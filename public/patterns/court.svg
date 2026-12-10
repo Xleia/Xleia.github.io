@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420">
+  <!-- Original geometric basketball court. No team logos, external assets or fonts. -->
+  <g fill="none" stroke="#a68c76" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="24" y="24" width="712" height="372" rx="2"/>
+    <path d="M380 24v372"/>
+    <circle cx="380" cy="210" r="48"/>
+    <path d="M24 135h154v150H24M736 135H582v150h154"/>
+    <path d="M178 162a48 48 0 0 1 0 96M582 162a48 48 0 0 0 0 96"/>
+    <path d="M178 162a48 48 0 0 0 0 96M582 162a48 48 0 0 1 0 96" stroke-dasharray="5 8"/>
+    <path d="M24 58h54a174 174 0 0 1 0 304H24M736 58h-54a174 174 0 0 0 0 304h54"/>
+    <path d="M47 186v48M713 186v48"/>
+    <circle cx="57" cy="210" r="10"/><circle cx="703" cy="210" r="10"/>
+    <path d="M64 194a22 22 0 0 1 0 32M696 194a22 22 0 0 0 0 32"/>
+  </g>
+</svg>

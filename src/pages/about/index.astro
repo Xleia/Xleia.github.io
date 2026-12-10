@@ -1,16 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/PageHeading.astro';
 import { SITE } from '../../data/site';
 ---
 <BaseLayout title="关于" description="关于 Xleia 的个人工作室、技术笔记与项目。">
-  <section class="page-intro">
-    <p class="eyebrow">工作室 / 留言板</p>
-    <h1>关于 Xleia</h1>
-    <p class="lead">这里是我的个人博客。书架上收着学习笔记，电脑里放着我做的项目。</p>
-  </section>
-  <section class="desk-note">
-    <h2>在别处找到我</h2>
-    <p>我把公开的代码和开发记录放在 GitHub。</p>
-    <a class="text-link" href={SITE.github}>github.com/Xleia ↗</a>
+  <PageHeading eyebrow="ABOUT / 关于" title="关于 Xleia" description="开发、学习与生活的个人记录。" />
+  <section class="reading-profile" aria-label="个人介绍">
+    <article class="reading-card profile-card profile-identity">
+      <img src="/img/avatar.png" width="84" height="84" alt="Xleia 的头像" />
+      <div><h2>Xleia</h2><p>记录开发笔记、学习过程和个人项目。</p></div>
+      <div class="reading-chip-list"><span class="reading-chip">开发</span><span class="reading-chip">日语</span><span class="reading-chip">篮球</span></div>
+      <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </article>
+    <article class="reading-card profile-card">
+      <h2>关于这个博客</h2>
+      <p>这里是我的个人博客。书架上收着学习笔记，电脑里放着我做的项目。</p>
+      <p>站点使用 Astro 静态生成，保留原有技术笔记与文章地址。设计以球场线条、柔和深色及阅读舒适性为主。</p>
+      <div class="reading-chip-list"><a class="reading-chip" href="/blog/">文章</a><a class="reading-chip" href="/projects/">项目</a><a class="reading-chip" href="/lab/">实验室</a><a class="reading-chip" href="/rss.xml">RSS</a></div>
+      <p><small>部分实现参考 <a href="https://github.com/xingwangzhe/stalux" target="_blank" rel="noopener noreferrer">Stalux</a>，<a href="/licenses/stalux-MIT.txt">MIT 许可</a>。</small></p>
+    </article>
   </section>
 </BaseLayout>

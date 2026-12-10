@@ -267,12 +267,18 @@ for (const filename of htmlFiles) {
     if (homeScreens.join(',') !== 'intro,recent') failures.push('Homepage must contain exactly the intro and recent screens');
     if ((html.match(/class="landing-feed-item"/g) ?? []).length > 4) failures.push('Homepage must show at most four recent articles');
     if (!html.includes('id="recent"') || !html.includes('href="#recent"') || !html.includes('data-home-clock')) failures.push('Missing two-screen homepage controls');
-    if (!existsSync(join(outputDirectory, 'patterns/developer-notes.svg'))) failures.push('Missing homepage pattern');
+    if (!existsSync(join(outputDirectory, 'patterns/court.svg'))) failures.push('Missing homepage pattern');
     for (const href of ['/blog/', '/blog/#blog-search', '/archives/', '/categories/', '/tags/', '/projects/', '/studio/legacy/']) {
       if (!html.includes(`href="${href}"`)) failures.push(`Missing homepage entry point: ${href}`);
     }
   }
 
+  if (/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(route)) {
+    for (const marker of ['data-reading-article','data-reading-content','data-article-toc','data-reading-progress','data-image-dialog','article-neighbors']) {
+      if (!html.includes(marker)) failures.push('Missing reading UI '+marker+' in '+route);
+    }
+  }
+  if (route === '/blog/' && (!html.includes('id="blog-search"') || !html.includes('id="blog-article-list"') || !html.includes('post-preview'))) failures.push('Missing article library/search UI');
   if (route === '/studio/legacy/' && !html.includes('href="/">返回博客首页</a>')) {
     failures.push('Legacy Studio is missing its return link to the blog');
   }
