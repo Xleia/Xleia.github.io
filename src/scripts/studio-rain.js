@@ -1,3 +1,4 @@
+// 工作室雨景效果：在 Canvas 上绘制雨滴及相关动画。
 import {wetGlass} from './studio-wet-glass.js';
 // Window masks are traced in the photographs' coordinates. Keeping the weather
 // in that space also keeps it behind the sill when object-fit crops the view.

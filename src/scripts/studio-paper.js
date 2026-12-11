@@ -1,3 +1,4 @@
+// 原版工作室纸张交互：管理纸张展示与对应的动画、交互状态。
 // Store vector strokes so repainting and undo never degrade the drawing.
 const paper = document.querySelector('.paper');
 const ctx = paper.getContext('2d');

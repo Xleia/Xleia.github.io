@@ -1,3 +1,4 @@
+// RSS 静态端点：订阅内容仅来自已发布文章，使用永久 URL 和真实发布日期生成订阅条目。
 import { getPublishedArticles, getArticlePath } from '../utils/blog';
 import { SITE } from '../data/site';
 import { absoluteUrl, articleSummary, escapeXml, xmlResponse } from '../utils/discovery';

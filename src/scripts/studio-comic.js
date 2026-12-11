@@ -1,3 +1,4 @@
+// 原版工作室漫画交互：处理漫画展示相关的状态、事件与视觉反馈。
 const desk = document.querySelector('.paper-desk');
 const book = desk.querySelector('.book');
 const left = book.querySelector('.left');

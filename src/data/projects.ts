@@ -1,3 +1,4 @@
+// 个人项目展示数据：维护项目名称、介绍、技术栈与公开访问状态，不在这里保存私有服务凭据。
 export interface Project {
   slug: string;
   name: string;

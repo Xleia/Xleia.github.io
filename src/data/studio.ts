@@ -1,4 +1,5 @@
-/** The navigation contract for the standalone spatial prototype. */
+// 原版工作室导航配置：定义各个交互热点的名称、站内链接、空间坐标与摄像机聚焦参数。
+/** 独立空间原型的导航数据约定。 */
 export type StudioZoneId = 'koto' | 'train' | 'blog' | 'lab' | 'about';
 export type Vec3 = readonly [number, number, number];
 
