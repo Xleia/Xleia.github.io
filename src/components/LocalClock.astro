@@ -1,0 +1,68 @@
+---
+// 首页与文章侧栏共用本地时钟；不同页面仅通过类名控制显示样式。
+interface Props {
+  variant: 'home' | 'article';
+}
+const { variant } = Astro.props;
+const home = variant === 'home';
+---
+
+<div
+  class={home ? 'landing-clock' : 'article-clock'}
+  data-local-clock
+  data-home-clock={home ? '' : undefined}
+  data-article-clock={home ? undefined : ''}
+  hidden
+  aria-label="本地日期和时间"
+>
+  <time class={home ? 'landing-clock-date' : 'article-clock-date'} data-clock-date></time>
+  <time class={home ? 'landing-clock-time' : 'article-clock-time'} data-clock-time></time>
+</div>
+
+<script>
+  import { observeVisibleClock } from '../scripts/visible-clock';
+
+  // 访问者本地日期与时间，不请求位置、天气或第三方接口。
+  for (const clock of document.querySelectorAll<HTMLElement>('[data-local-clock]')) {
+    const date = clock.querySelector<HTMLTimeElement>('[data-clock-date]');
+    const time = clock.querySelector<HTMLTimeElement>('[data-clock-time]');
+    if (!date || !time) continue;
+
+    const dateFormat = new Intl.DateTimeFormat('zh-CN', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+    const timeFormat = new Intl.DateTimeFormat('zh-CN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    });
+    let lastDate = '';
+
+    const updateClock = () => {
+      const now = new Date();
+      time.textContent = timeFormat.format(now);
+      const localDate = [
+        now.getFullYear(),
+        String(now.getMonth() + 1).padStart(2, '0'),
+        String(now.getDate()).padStart(2, '0')
+      ].join('-');
+
+      // 跨越午夜时才重写日期，时钟不可见或页面在后台时停止刷新。
+      if (localDate !== lastDate) {
+        date.textContent = dateFormat.format(now);
+        date.dateTime = localDate;
+        lastDate = localDate;
+      }
+      time.dateTime = [now.getHours(), now.getMinutes(), now.getSeconds()]
+        .map((value) => String(value).padStart(2, '0'))
+        .join(':');
+    };
+
+    updateClock();
+    clock.hidden = false;
+    observeVisibleClock(clock, updateClock);
+  }
+</script>

@@ -13,7 +13,7 @@ const items = headings.filter((heading) => heading.slug && heading.text && headi
 const baseDepth = items.length ? Math.min(...items.map((heading) => heading.depth)) : 2;
 ---
 
-<aside class="article-toc" aria-label="文章目录" data-article-toc>
+<section class="article-side-card article-toc" aria-label="文章目录" data-article-toc>
   <details open data-toc-details>
     <summary>文章目录 <span aria-hidden="true">⌄</span></summary>
     <nav aria-label="正文目录">
@@ -34,5 +34,4 @@ const baseDepth = items.length ? Math.min(...items.map((heading) => heading.dept
       }
     </nav>
   </details>
-  <a href="#page-top" class="toc-top">↑ 返回顶部</a>
-</aside>
+</section>

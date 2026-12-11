@@ -1,7 +1,12 @@
 // 阅读体验增强：静态文章在禁用 JavaScript 时仍可阅读；此脚本补充目录、进度、复制和图片预览。
+import { readingFraction } from '../utils/reading-progress';
+
 const article = document.querySelector<HTMLElement>('[data-reading-article]');
 const content = document.querySelector<HTMLElement>('[data-reading-content]');
 const progress = document.querySelector<HTMLElement>('[data-reading-progress]');
+const meter = document.querySelector<HTMLProgressElement>('[data-reading-meter]');
+const percent = document.querySelector<HTMLElement>('[data-reading-percent]');
+const stage = document.querySelector<HTMLElement>('[data-reading-stage]');
 const details = document.querySelector<HTMLDetailsElement>('[data-toc-details]');
 const toc = document.querySelector<HTMLElement>('[data-article-toc]');
 const nav = toc?.querySelector('ol');
@@ -65,11 +70,14 @@ if (article && content) {
     scheduled = false;
     const top = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 80;
     const rect = article!.getBoundingClientRect();
-    const fraction = Math.min(
-      1,
-      Math.max(0, (top - rect.top) / Math.max(1, rect.height - (window.innerHeight - top)))
-    );
+    const fraction = readingFraction(rect.top, rect.height, top, window.innerHeight);
     if (progress) progress.style.transform = 'scaleX(' + fraction + ')';
+    // 左栏百分比与顶部细进度条共用同一次计算，避免两者显示不一致。
+    const value = Math.round(fraction * 100);
+    if (meter) meter.value = value;
+    if (percent && percent.textContent !== String(value)) percent.textContent = String(value);
+    const label = value === 0 ? '开始阅读' : value === 100 ? '阅读完成' : '阅读中';
+    if (stage && stage.textContent !== label) stage.textContent = label;
     let active = -1;
     for (let i = 0; i < offsets.length; i++)
       if (offsets[i] && offsets[i]!.getBoundingClientRect().top <= top + 32) active = i;
@@ -88,6 +96,10 @@ if (article && content) {
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('load', schedule, { once: true });
+  window.addEventListener('pageshow', schedule);
+  // 图片懒加载、字体变化及代码增强可能改变正文高度，重新计算进度。
+  const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : undefined;
+  observer?.observe(article);
   schedule();
   toc?.addEventListener('click', (event) => {
     if (

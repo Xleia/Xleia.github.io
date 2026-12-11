@@ -18,7 +18,8 @@ const clientTest = spawnSync(
     'scripts/test-site-search.mjs',
     'scripts/test-avatar-orbit.mjs',
     'scripts/test-home-words.mjs',
-    'scripts/test-back-to-top.mjs'
+    'scripts/test-back-to-top.mjs',
+    'scripts/test-reading-layout.mjs'
   ],
   { stdio: 'inherit' }
 );
@@ -40,6 +41,16 @@ try {
   run('run', 'verify');
   const url = '/2027/01/02/p0-regression-published/';
   assert(existsSync('dist' + url + 'index.html'));
+  const detail = readFileSync('dist' + url + 'index.html', 'utf8');
+  const left = detail.match(/<aside\b[^>]*data-article-left[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
+  const right = detail.match(/<aside\b[^>]*data-article-right[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
+  assert(left.includes('data-reading-meter') && left.includes('data-related-articles'), 'Missing reading sidebar');
+  assert(!left.includes(url) && !left.includes('p0-regression-draft'), 'Related articles include self or draft');
+  assert(!/文章操作|复制文章链接|<img\b/.test(left), 'Removed article operations or avatar rendered');
+  assert(right.includes('data-article-clock') && right.includes('data-article-toc'), 'Missing right sidebar');
+  assert(right.includes('/categories/P0Regression/') && right.includes('/tags/P0RegressionTag/'), 'Missing sidebar taxonomy links');
+  assert(detail.includes('data-article-summary'), 'Missing article summary');
+
   for (const page of [
     'archives/index.html',
     'categories/P0Regression/index.html',

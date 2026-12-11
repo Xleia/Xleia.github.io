@@ -1,0 +1,79 @@
+---
+// 阅读右栏：时钟、目录、分类及标签。目录和分类链接来自现有文章数据。
+import ArticleToc from './ArticleToc.astro';
+import LocalClock from './LocalClock.astro';
+import { groupPath } from '../utils/blog';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+interface Props {
+  headings: Heading[];
+  categories: string[];
+  tags: string[];
+}
+const { headings, categories, tags } = Astro.props;
+---
+
+<aside class="article-sidebar article-sidebar-right" data-article-right aria-label="文章导航">
+  <LocalClock variant="article" />
+  <ArticleToc headings={headings} />
+
+  <section class="article-side-card article-category-card" data-article-categories>
+    <header class="article-side-heading">
+      <h2>分类</h2>
+      <svg
+        viewBox="0 0 24 24"
+        width="17"
+        height="17"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 6h7l2 3h9v11H3z" />
+      </svg>
+    </header>
+    <div class="reading-chip-list">
+      {
+        categories.map((category) => (
+          <a class="reading-chip category-chip" href={groupPath('categories', category)}>
+            {category}
+          </a>
+        ))
+      }
+      {!categories.length && <p class="article-side-empty">暂无分类</p>}
+    </div>
+  </section>
+
+  <section class="article-side-card article-tag-card" data-article-tags>
+    <header class="article-side-heading">
+      <h2>标签</h2>
+      <svg
+        viewBox="0 0 24 24"
+        width="17"
+        height="17"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M3 4h8l10 10-7 7L3 10zM7 8h.01" />
+      </svg>
+    </header>
+    <div class="reading-chip-list">
+      {
+        tags.map((tag) => (
+          <a class="reading-chip" href={groupPath('tags', tag)}>#{tag}</a>
+        ))
+      }
+      {!tags.length && <p class="article-side-empty">暂无标签</p>}
+    </div>
+  </section>
+</aside>

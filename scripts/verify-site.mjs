@@ -420,14 +420,36 @@ for (const filename of htmlFiles) {
 
   if (/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(route)) {
     for (const marker of [
+      'article-main',
+      'data-reading-layout',
+      'data-article-left',
+      'data-article-progress-card',
+      'data-reading-percent',
+      'data-reading-meter',
+      'data-related-articles',
       'data-reading-article',
+      'data-article-summary',
       'data-reading-content',
+      'data-article-right',
+      'data-article-clock',
+      'data-article-categories',
+      'data-article-tags',
       'data-article-toc',
       'data-reading-progress',
       'data-image-dialog',
       'article-neighbors'
     ]) {
       if (!html.includes(marker)) failures.push('Missing reading UI ' + marker + ' in ' + route);
+    }
+    // 三栏按左、正文、右的顺序排列，左侧不恢复头像及文章操作区域。
+    const left = html.match(/<aside\b[^>]*data-article-left[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? '';
+    if (
+      !left ||
+      /文章操作|复制文章链接|<img\b/.test(left) ||
+      html.indexOf('data-article-left') > html.indexOf('data-reading-article') ||
+      html.indexOf('data-reading-article') > html.indexOf('data-article-right')
+    ) {
+      failures.push('Invalid three-column reading layout: ' + route);
     }
   }
   // 搜索弹窗必须随公共布局提供；归档页仅显示时间轴，不再包含内联搜索表单。

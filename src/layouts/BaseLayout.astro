@@ -18,6 +18,7 @@ interface Props {
   canonicalPath?: string;
   noindex?: boolean;
   home?: boolean;
+  reading?: boolean;
 }
 
 const {
@@ -25,7 +26,8 @@ const {
   description = SITE.description,
   canonicalPath,
   noindex = false,
-  home = false
+  home = false,
+  reading = false
 } = Astro.props;
 const pageTitle = home ? SITE.name : `${title} · ${SITE.name}`;
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
@@ -66,7 +68,10 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toSt
   <body id="page-top" data-room={home ? 'home' : Astro.url.pathname.split('/')[1]}>
     <a href="#main-content" class="skip-link">跳转到正文</a>
     <SiteHeader />
-    <main id="main-content" class:list={['container', home ? 'landing-main' : 'site-main']}>
+    <main
+      id="main-content"
+      class:list={['container', home ? 'landing-main' : 'site-main', { 'article-main': reading }]}
+    >
       <slot />
     </main>
     <SiteFooter />

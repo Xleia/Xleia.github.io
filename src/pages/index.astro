@@ -2,6 +2,7 @@
 // 单屏首页：集中展示站名、头像、打字机随笔、实时日期和个人链接。
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeWords from '../components/HomeWords.astro';
+import LocalClock from '../components/LocalClock.astro';
 import { SITE } from '../data/site';
 import '../styles/landing.css';
 ---
@@ -17,10 +18,7 @@ import '../styles/landing.css';
         <HomeWords />
         <p class="landing-intro">记录开发笔记、学习过程和个人项目。</p>
       </div>
-      <div class="landing-clock" data-home-clock hidden aria-label="本地日期和时间">
-        <time class="landing-clock-date" data-clock-date></time>
-        <time class="landing-clock-time" data-clock-time></time>
-      </div>
+      <LocalClock variant="home" />
       <div class="landing-social" aria-label="个人链接" role="navigation">
         <a
           href={SITE.github}
@@ -60,46 +58,3 @@ import '../styles/landing.css';
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // 通过浏览器本地日历生成日期和时钟，页面不可见时停止刷新。
-  import { observeVisibleClock } from '../scripts/visible-clock';
-  const clock = document.querySelector<HTMLElement>('[data-home-clock]');
-  const date = clock?.querySelector<HTMLTimeElement>('[data-clock-date]');
-  const time = clock?.querySelector<HTMLTimeElement>('[data-clock-time]');
-  if (clock && date && time) {
-    const dateFormat = new Intl.DateTimeFormat('zh-CN', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-    const timeFormat = new Intl.DateTimeFormat('zh-CN', {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hourCycle: 'h23'
-    });
-    let lastDate = '';
-    function updateClock() {
-      if (!date || !time) return;
-      const now = new Date();
-      time.textContent = timeFormat.format(now);
-      const localDate = [
-        now.getFullYear(),
-        String(now.getMonth() + 1).padStart(2, '0'),
-        String(now.getDate()).padStart(2, '0')
-      ].join('-');
-      if (localDate !== lastDate) {
-        date.textContent = dateFormat.format(now);
-        date.dateTime = localDate;
-        lastDate = localDate;
-      }
-      time.dateTime = [now.getHours(), now.getMinutes(), now.getSeconds()]
-        .map((value) => String(value).padStart(2, '0'))
-        .join(':');
-    }
-    updateClock();
-    clock.hidden = false;
-    observeVisibleClock(clock, updateClock);
-  }
-</script>
