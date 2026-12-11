@@ -1,34 +1,7 @@
 /* 关于页：头像环形菜单与独立个人介绍卡片，共用全站深浅色主题变量。 */
-/* 关于页单独压缩纵向留白，不影响其他内页；内容增长时仍可自然滚动。 */
+/* 页面标题及顶部间距完全沿用公共内页样式，仅压缩下方内容与页脚间距。 */
 body[data-room='about'] main.site-main {
-  padding-block: clamp(0.8rem, 2.5vh, 1.5rem);
-}
-body[data-room='about'] .reading-page-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.2rem 0.4rem;
-  margin-bottom: 0.25rem;
-  padding: 0;
-}
-body[data-room='about'] .reading-heading-icon,
-body[data-room='about'] .reading-page-heading .reading-eyebrow {
-  margin: 0;
-}
-body[data-room='about'] .reading-heading-icon svg {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-body[data-room='about'] .reading-page-heading h1 {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: clamp(1.65rem, 3vw, 2.15rem);
-}
-body[data-room='about'] .reading-page-heading .reading-page-description {
-  flex-basis: 100%;
-  margin: 0;
-  font-size: 0.9rem;
+  padding-bottom: clamp(0.8rem, 2.5vh, 1.5rem);
 }
 .about-profile {
   width: min(100%, 56rem);
@@ -327,14 +300,7 @@ body[data-room='about'] .reading-page-heading .reading-page-description {
 /* 笔记本短屏优先显示完整介绍，不通过固定高度或 overflow 隐藏正文。 */
 @media (max-height: 800px) and (min-width: 761px) {
   body[data-room='about'] main.site-main {
-    padding-block: 0.65rem;
-  }
-  body[data-room='about'] .reading-heading-icon,
-  body[data-room='about'] .reading-page-heading .reading-eyebrow {
-    display: none;
-  }
-  body[data-room='about'] .reading-page-heading h1 {
-    font-size: 1.7rem;
+    padding-bottom: 0.65rem;
   }
   body[data-room='about'] .site-footer {
     padding-block: 0.8rem;
