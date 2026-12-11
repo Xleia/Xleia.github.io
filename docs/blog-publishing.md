@@ -44,3 +44,7 @@
 ## 字体维护
 
 全站普通博客页面采用方案 B：IBM Plex Sans（英文）、Noto Sans SC（中文）、JetBrains Mono（时钟和代码）。Fontsource 依赖固定为 5.3.0，执行 `npm ci` 安装。字体由公共布局本地打包；保留原站名字体。统一字体变量在 `src/styles/tokens.css`，每个字体的 OFL 许可原文保留在 `public/licenses/`。
+
+## Gitee 历史归档（2023 年）
+
+从 Notion 的「博客文章归档」补充 16 篇 Gitee 文章，旧 GitHub 19 篇保持原样。新增文件位于 `src/content/blog/gitee-2023/`，原日期、永久链接、来源及 Notion 分类保留；`legacyCategories` 保存旧站分类（按现站平面分类展示），`tags` 保存旧站标签。原文无分类的 Maven 镜像文章使用 Notion 技术分类。图片存放在 `public/img/gitee-2023/mdImg/`，与旧站受保护的图片目录隔离。新增独立 `scripts/gitee-import-manifest.json` 校验正文及图片 Git Blob SHA；包含 16 篇文章、237 个独立图片文件与 238 处引用。原 GitHub 基准文件不修改。文章原地址支持多级 slug；重复的 SpringCloud 第一篇使用旧地址跳转。Notion 引用及 HTML 行内代码转换为标准 Markdown；历史技术内容不更新。完整保真以 Notion 可读正文及此前离线 Gitee 图片备份为准，不声称还原初始 Markdown 字节。

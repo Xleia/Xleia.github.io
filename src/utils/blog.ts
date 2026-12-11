@@ -49,8 +49,12 @@ function groups(
     for (const path of group.paths) if (published.has(path)) add(group.slug, path);
   }
   for (const article of articles) {
-    if (article.data.historical) continue;
-    const names = kind === 'category' ? [article.data.category] : article.data.tags;
+    // 旧 GitHub 19 篇文章仍由原始映射决定；新归档的 Gitee 文章使用独立元数据。
+    if (article.data.historical && article.data.legacyCategories === undefined) continue;
+    const names =
+      kind === 'category'
+        ? article.data.legacyCategories ?? [article.data.category]
+        : article.data.tags;
     for (const name of names) add(name, getArticlePath(article));
   }
   return [...byName].map(([slug, paths]) => ({

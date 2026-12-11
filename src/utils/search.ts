@@ -27,7 +27,8 @@ export function isSearchRecord(value: unknown): value is SearchRecord {
   const record = value as Partial<SearchRecord>;
   return (
     typeof record.path === 'string' &&
-    /^\/\d{4}\/\d{2}\/\d{2}\/[^/\\?#]+\/$/.test(record.path) &&
+    /^\/\d{4}\/\d{2}\/\d{2}\/(?:[^/\\?#%\u0000-\u001f]+\/)+$/.test(record.path) &&
+    !record.path.split('/').some((part) => part === '.' || part === '..') &&
     typeof record.title === 'string' &&
     typeof record.date === 'string' &&
     /^\d{4}-\d{2}-\d{2}$/.test(record.date) &&

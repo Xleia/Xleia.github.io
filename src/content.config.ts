@@ -29,9 +29,12 @@ const blog = defineCollection({
       description: z.string().trim().min(1).optional(),
       draft: z.boolean().default(false),
       historical: z.boolean().default(false),
+      // Gitee 历史归档可保留多个原始分类；旧 GitHub 文章仍使用受保护的映射。
+      legacyCategories: z.array(groupName).optional(),
       legacyPath: z
         .string()
-        .regex(/^\/2023\/\d{2}\/\d{2}\/[^\/\\?#%]+\/$/)
+        .regex(/^\/2023\/\d{2}\/\d{2}\/(?:[^/\\?#%\u0000-\u001f]+\/)+$/)
+        .refine((path) => !path.split('/').some((part) => part === '.' || part === '..'))
         .optional(),
       originalUrl: z.string().url().optional(),
       notionArchive: z.string().url().optional()
@@ -59,6 +62,12 @@ const blog = defineCollection({
             code: 'custom',
             path: ['slug'],
             message: 'New articles require a lowercase hyphenated slug'
+          });
+        if (data.legacyCategories !== undefined)
+          ctx.addIssue({
+            code: 'custom',
+            path: ['legacyCategories'],
+            message: 'Reserved for historical articles'
           });
         if (data.legacyPath)
           ctx.addIssue({

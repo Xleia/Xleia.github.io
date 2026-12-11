@@ -360,9 +360,15 @@ for (const asset of studioAssets.slice(1)) {
 
 // 历史文件完整性由 verify-legacy.mjs 负责；这里检查对应页面和兼容路径。
 const legacyManifest = JSON.parse(readFileSync('scripts/legacy-manifest.json', 'utf8'));
+const giteeManifest = JSON.parse(readFileSync('scripts/gitee-import-manifest.json', 'utf8'));
+const giteeArticles = new Map(giteeManifest.articles.map((article) => [article.route, article]));
+if (giteeArticles.size !== 16 || giteeManifest.imageCount !== 237)
+  failures.push('Unexpected Gitee archive inventory');
 const legacyAliases = JSON.parse(readFileSync('src/data/legacy-aliases.json', 'utf8'));
 const legacyPageRoutes = JSON.parse(readFileSync('scripts/legacy-page-routes.json', 'utf8'));
-expectedRoutes.push(...new Set([...legacyManifest.routes, ...legacyPageRoutes]));
+expectedRoutes.push(
+  ...new Set([...legacyManifest.routes, ...giteeManifest.routes, ...legacyPageRoutes, ...Object.keys(legacyAliases)])
+);
 expectedRoutes.push('/archives/', '/categories/', '/tags/', '/studio/legacy/');
 for (const route of expectedRoutes) {
   const filename = outputPath(route);
@@ -383,6 +389,23 @@ for (const filename of htmlFiles) {
         ? '/' + filenameFromRoot.slice(0, -'index.html'.length)
         : '/' + filenameFromRoot;
   const pageUrl = new URL(route, siteOrigin);
+  const isArticleRoute =
+    /^\/\d{4}\/\d{2}\/\d{2}\/(?:[^/]+\/)+$/.test(route) &&
+    !Object.hasOwn(legacyAliases, route);
+  // 原始 Gitee 配图必须全部渲染成本地资源，包括同一图片的重复引用。
+  const importedArticle = giteeArticles.get(route);
+  if (importedArticle) {
+    const actualImages = [...html.matchAll(/<img\b[^>]*\bsrc="(\/img\/gitee-2023\/[^"]+)"[^>]*>/g)]
+      .map((match) => decodeURIComponent(match[1]))
+      .sort();
+    const expectedImages = [...importedArticle.images].sort();
+    if (JSON.stringify(actualImages) !== JSON.stringify(expectedImages))
+      failures.push('Gitee image references changed or missing: ' + route + ' expected=' + expectedImages.length + ' actual=' + actualImages.length);
+    if (importedArticle.table && !/<table\b/.test(html))
+      failures.push('Gitee technical table missing: ' + route);
+    if (/<img\b[^>]*src="https:\/\/xleia\.gitee\.io\//i.test(html))
+      failures.push('External Gitee image reference remains: ' + route);
+  }
 
   if (route === '/') {
     if (!/<html\b[^>]*data-theme="dark"/.test(html)) {
@@ -418,7 +441,7 @@ for (const filename of htmlFiles) {
     }
   }
 
-  if (/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(route)) {
+  if (isArticleRoute) {
     for (const marker of [
       'article-main',
       'data-reading-layout',
@@ -587,7 +610,7 @@ for (const filename of htmlFiles) {
     !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)
   )
     indexableUrls.add(pageUrl.href);
-  if (/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(route)) articleUrls.add(pageUrl.href);
+  if (isArticleRoute) articleUrls.add(pageUrl.href);
   if (Object.hasOwn(legacyAliases, route)) {
     if (
       !html.includes('http-equiv="refresh"') ||

@@ -39,3 +39,16 @@ test('正文命中时给出匹配位置附近的短片段', () => {
   assert(result.length <= 152);
   assert.equal(searchSnippet(titleMatch, 'jmeter'), titleMatch.summary);
 });
+
+test('支持原 Gitee 两级文章路径，拒绝路径穿越和不合法地址', () => {
+  const record = {
+    path: '/2023/07/28/刷题/算法/',
+    title: '刷题本',
+    date: '2023-07-28',
+    summary: '算法练习',
+    text: '算法练习'
+  };
+  assert(isSearchRecord(record));
+  assert(!isSearchRecord({ ...record, path: '/2023/07/28/../算法/' }));
+  assert(!isSearchRecord({ ...record, path: '/2023/07/28/%2e%2e/算法/' }));
+});

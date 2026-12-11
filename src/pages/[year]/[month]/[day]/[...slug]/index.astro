@@ -20,9 +20,10 @@ export async function getStaticPaths() {
   const articles = await getPublishedArticles();
   return articles.map((article) => {
     const parts = getArticlePath(article).split('/').filter(Boolean);
-    if (parts.length !== 4) throw new Error(`Invalid article URL ${getArticlePath(article)}`);
+    if (parts.length < 4) throw new Error(`Invalid article URL ${getArticlePath(article)}`);
     return {
-      params: { year: parts[0], month: parts[1], day: parts[2], slug: parts[3] },
+      // Gitee 的刷题本使用两级 slug；其余永久链接保持原样。
+      params: { year: parts[0], month: parts[1], day: parts[2], slug: parts.slice(3).join('/') },
       props: { article }
     };
   });
