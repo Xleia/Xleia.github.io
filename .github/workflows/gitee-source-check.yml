@@ -1,0 +1,24 @@
+name: Gitee image source preflight
+on:
+  push:
+    branches: [feature/blog-soft-dark-layout]
+    paths: ['.github/workflows/gitee-source-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 检查原公开归档是否仍可访问
+        shell: bash
+        run: |
+          set -eu
+          curl -fL --connect-timeout 8 --max-time 35 --retry 1 -o "$RUNNER_TEMP/gitee.zip" 'https://gitee.com/Xleia/xleia/repository/archive/master.zip'
+          python - <<'PY'
+          import os, zipfile
+          with zipfile.ZipFile(os.path.join(os.environ['RUNNER_TEMP'], 'gitee.zip')) as z:
+              files = [n for n in z.namelist() if '/img/mdImg/' in n and not n.endswith('/')]
+              print('GITEE_IMAGE_COUNT',len(files))
+              assert len(files)>200, 'Unexpected archive inventory'
+          PY
