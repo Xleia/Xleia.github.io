@@ -4,26 +4,61 @@ import ThemeToggle from './ThemeToggle.astro';
 import NavIcon from './NavIcon.astro';
 import '../styles/navigation.css';
 import { SITE, NAV_ITEMS } from '../data/site';
-interface Props { overlay?: boolean; }
-const { overlay=false } = Astro.props;
-const path=Astro.url.pathname;
-const isCurrent=(href:string)=>href==='/'?path==='/':href==='/archives/' && /^\/\d{4}\/\d{2}\/\d{2}\//.test(path) ? true : path===href||path.startsWith(href);
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/'
+    ? path === '/'
+    : href === '/archives/' && /^\/\d{4}\/\d{2}\/\d{2}\//.test(path)
+      ? true
+      : path === href || path.startsWith(href);
 ---
-<header class:list={['site-header',{'site-header--overlay':overlay}]} id="site-header">
+
+<header class:list={['site-header', { 'site-header--overlay': overlay }]} id="site-header">
   <div class="container header-inner">
-    <a class="site-brand" href="/" aria-label={SITE.brand+'，返回首页'}>
-      <img class="site-avatar" src="/img/avatar.png" width="36" height="36" alt="" decoding="async" />
+    <a class="site-brand" href="/" aria-label={SITE.brand + '，返回首页'}>
+      <img
+        class="site-avatar"
+        src="/img/avatar.png"
+        width="36"
+        height="36"
+        alt=""
+        decoding="async"
+      />
       <span>{SITE.brand}</span>
     </a>
     <nav class="desktop-nav" aria-label="主导航">
       <ul class="nav-list">
-        {NAV_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}><NavIcon href={item.href} /><span>{item.label}</span></a></li>)}
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                <>
+                  <NavIcon href={item.href} />
+                  <span>{item.label}</span>
+                </>
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
     <div class="header-actions">
       <a class="header-search" href="/archives/#blog-search" title="搜索文章" aria-label="搜索文章">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.4 4.4"/>
+        <svg
+          viewBox="0 0 24 24"
+          width="19"
+          height="19"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="10.7" cy="10.7" r="6.7"></circle><path d="m16 16 4.4 4.4"></path>
         </svg>
         <span class="header-search-label">搜索</span>
       </a>
@@ -35,7 +70,18 @@ const isCurrent=(href:string)=>href==='/'?path==='/':href==='/archives/' && /^\/
         </summary>
         <nav class="mobile-nav" aria-label="移动端导航">
           <ul class="mobile-nav-list">
-            {NAV_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}><NavIcon href={item.href} /><span>{item.label}</span></a></li>)}
+            {
+              NAV_ITEMS.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    <>
+                      <NavIcon href={item.href} />
+                      <span>{item.label}</span>
+                    </>
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </nav>
       </details>
@@ -44,12 +90,13 @@ const isCurrent=(href:string)=>href==='/'?path==='/':href==='/archives/' && /^\/
 </header>
 <script>
   // 根据滚动位置调整导航背景；使用 Escape 或点击外部关闭移动端菜单。
-  const overlay=document.querySelector<HTMLElement>('.site-header');
-  if(overlay){
-    const sync=()=>overlay.classList.toggle('is-scrolled',window.scrollY>48);
-    sync();window.addEventListener('scroll',sync,{passive:true});
+  const overlay = document.querySelector<HTMLElement>('.site-header');
+  if (overlay) {
+    const sync = () => overlay.classList.toggle('is-scrolled', window.scrollY > 48);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
   }
-  document.addEventListener('keydown', e => {
+  document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     const opened = document.querySelectorAll<HTMLDetailsElement>('.mobile-menu[open]');
     for (const item of opened) {
@@ -57,9 +104,10 @@ const isCurrent=(href:string)=>href==='/'?path==='/':href==='/archives/' && /^\/
       item.open = false;
     }
   });
-  document.addEventListener('click',e=>{
-    if(!(e.target instanceof Node))return;
-    document.querySelectorAll<HTMLDetailsElement>('.mobile-menu[open]')
-      .forEach(item=>{if(!item.contains(e.target as Node))item.open=false;});
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Node)) return;
+    document.querySelectorAll<HTMLDetailsElement>('.mobile-menu[open]').forEach((item) => {
+      if (!item.contains(e.target as Node)) item.open = false;
+    });
   });
 </script>

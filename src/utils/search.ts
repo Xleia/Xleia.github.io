@@ -6,5 +6,8 @@ export function normalizeSearch(value: string): string {
 /** 将输入拆成多个关键词，所有关键词均匹配才保留文章。 */
 export function matchesSearch(text: string, query: string): boolean {
   const haystack = normalizeSearch(text);
-  return normalizeSearch(query).split(' ').filter(Boolean).every(term => haystack.includes(term));
+  return normalizeSearch(query)
+    .split(' ')
+    .filter(Boolean)
+    .every((term) => haystack.includes(term));
 }

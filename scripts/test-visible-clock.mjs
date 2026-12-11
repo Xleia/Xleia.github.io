@@ -3,7 +3,12 @@ import { test } from 'node:test';
 import { observeVisibleClock } from '../src/scripts/visible-clock.ts';
 
 test('clock pauses offscreen and hidden, resumes immediately, and disposes', () => {
-  const previous = { document: globalThis.document, IntersectionObserver: globalThis.IntersectionObserver, setInterval: globalThis.setInterval, clearInterval: globalThis.clearInterval };
+  const previous = {
+    document: globalThis.document,
+    IntersectionObserver: globalThis.IntersectionObserver,
+    setInterval: globalThis.setInterval,
+    clearInterval: globalThis.clearInterval
+  };
   const doc = Object.assign(new EventTarget(), { hidden: false });
   let notify;
   let disconnected = false;
@@ -13,13 +18,25 @@ test('clock pauses offscreen and hidden, resumes immediately, and disposes', () 
   try {
     globalThis.document = doc;
     globalThis.IntersectionObserver = class {
-      constructor(callback) { notify = callback; }
+      constructor(callback) {
+        notify = callback;
+      }
       observe() {}
-      disconnect() { disconnected = true; }
+      disconnect() {
+        disconnected = true;
+      }
     };
-    globalThis.setInterval = callback => { const id = ++nextId; timers.set(id, callback); return id; };
-    globalThis.clearInterval = id => { timers.delete(id); };
-    const dispose = observeVisibleClock({}, () => { updates++; });
+    globalThis.setInterval = (callback) => {
+      const id = ++nextId;
+      timers.set(id, callback);
+      return id;
+    };
+    globalThis.clearInterval = (id) => {
+      timers.delete(id);
+    };
+    const dispose = observeVisibleClock({}, () => {
+      updates++;
+    });
     assert.equal(updates, 0);
     assert.equal(timers.size, 0);
     notify([{ isIntersecting: true }]);
@@ -42,7 +59,9 @@ test('clock pauses offscreen and hidden, resumes immediately, and disposes', () 
     assert.equal(updates, 3);
     assert.equal(timers.size, 0);
     globalThis.IntersectionObserver = undefined;
-    const fallback = observeVisibleClock({}, () => { updates++; });
+    const fallback = observeVisibleClock({}, () => {
+      updates++;
+    });
     assert.equal(updates, 4);
     assert.equal(timers.size, 1);
     fallback();

@@ -1,24 +1,53 @@
 ---
 // 首页随想组件：与随想页面共享 WORDS，去重并预留最长文本的高度，避免切换时布局跳动。
 import { WORDS } from '../data/words';
-const sentences = [...new Set(WORDS.map(word=>word.text.trim()).filter(Boolean))];
+const sentences = [...new Set(WORDS.map((word) => word.text.trim()).filter(Boolean))];
 ---
-{sentences.length > 0 && <div class="home-words" data-home-words>
-  <div class="home-words-stage">
-    <div class="home-words-reserve" aria-hidden="true">
-      {sentences.map(sentence => <span>{sentence}</span>)}
+
+{
+  sentences.length > 0 && (
+    <div class="home-words" data-home-words>
+      <div class="home-words-stage">
+        <div class="home-words-reserve" aria-hidden="true">
+          {sentences.map((sentence) => (
+            <span>{sentence}</span>
+          ))}
+        </div>
+        <p class="landing-motto" data-word-current>
+          {sentences[0]}
+        </p>
+      </div>
+      <div class="home-words-controls">
+        <a href="/words/" aria-label="查看全部随想" title="查看全部随想">
+          随想 ↗
+        </a>
+        {sentences.length > 1 && (
+          <>
+            <button type="button" data-word-next hidden aria-label="下一句随想" title="下一句随想">
+              下一句
+            </button>
+            <button
+              type="button"
+              data-word-pause
+              hidden
+              aria-pressed="false"
+              aria-label="暂停自动轮播"
+            >
+              暂停
+            </button>
+          </>
+        )}
+      </div>
+      {sentences.length > 1 && (
+        <ul hidden data-word-items>
+          {sentences.map((sentence) => (
+            <li>{sentence}</li>
+          ))}
+        </ul>
+      )}
     </div>
-    <p class="landing-motto" data-word-current>{sentences[0]}</p>
-  </div>
-  <div class="home-words-controls">
-    <a href="/words/" aria-label="查看全部随想" title="查看全部随想">随想 ↗</a>
-    {sentences.length > 1 && <>
-      <button type="button" data-word-next hidden aria-label="下一句随想" title="下一句随想">下一句</button>
-      <button type="button" data-word-pause hidden aria-pressed="false" aria-label="暂停自动轮播">暂停</button>
-    </>}
-  </div>
-  {sentences.length > 1 && <ul hidden data-word-items>{sentences.map(sentence=><li>{sentence}</li>)}</ul>}
-</div>}
+  )
+}
 <script>
   import { mountWordRotation } from '../scripts/home-words';
   const root = document.querySelector<HTMLElement>('[data-home-words]');

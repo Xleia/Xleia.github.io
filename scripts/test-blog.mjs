@@ -10,59 +10,141 @@ function run(...args) {
   assert.equal(result.status, 0, args.join(' ') + ' failed');
 }
 // 先执行独立的时钟测试，确保后台暂停与恢复正常。
-const clockTest = spawnSync(process.execPath, ['--test', 'scripts/test-visible-clock.mjs'], { stdio: 'inherit' });
+const clockTest = spawnSync(process.execPath, ['--test', 'scripts/test-visible-clock.mjs'], {
+  stdio: 'inherit'
+});
 assert.equal(clockTest.status, 0, 'Visible clock test failed');
 if (existsSync(dir)) throw new Error('Regression fixture directory already exists: ' + dir);
 mkdirSync(dir);
 try {
   // 测试文章覆盖已有标签、新中文标签及跨年份归档；保留 P0RegressionTag。
-  writeFileSync(dir + '/published.md', '---\ntitle: "P0 regression article"\npubDate: "2027-01-02"\nslug: "p0-regression-published"\ncategory: "P0Regression"\ntags: ["P0RegressionTag", "git", "测试标签"]\n---\n\nRegression content. P1BodyOnlyNeedle 全文搜索专用标识。\n');
-  writeFileSync(dir + '/draft.md', '---\ntitle: "P0 regression draft"\npubDate: "2027-01-02"\nslug: "p0-regression-draft"\ncategory: "P0DraftOnly"\ntags: ["P0DraftOnlyTag"]\ndraft: true\n---\n\nDraft content. P1DraftOnlyNeedle 不应进入发布产物。\n');
+  writeFileSync(
+    dir + '/published.md',
+    '---\ntitle: "P0 regression article"\npubDate: "2027-01-02"\nslug: "p0-regression-published"\ncategory: "P0Regression"\ntags: ["P0RegressionTag", "git", "测试标签"]\n---\n\nRegression content. P1BodyOnlyNeedle 全文搜索专用标识。\n'
+  );
+  writeFileSync(
+    dir + '/draft.md',
+    '---\ntitle: "P0 regression draft"\npubDate: "2027-01-02"\nslug: "p0-regression-draft"\ncategory: "P0DraftOnly"\ntags: ["P0DraftOnlyTag"]\ndraft: true\n---\n\nDraft content. P1DraftOnlyNeedle 不应进入发布产物。\n'
+  );
   run('run', 'check');
   run('run', 'build');
   run('run', 'verify');
   const url = '/2027/01/02/p0-regression-published/';
   assert(existsSync('dist' + url + 'index.html'));
-  for (const page of ['index.html','archives/index.html','categories/P0Regression/index.html','tags/P0RegressionTag/index.html','tags/git/index.html','tags/测试标签/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
+  for (const page of [
+    'index.html',
+    'archives/index.html',
+    'categories/P0Regression/index.html',
+    'tags/P0RegressionTag/index.html',
+    'tags/git/index.html',
+    'tags/测试标签/index.html',
+    'archives/2027/index.html',
+    'archives/2027/01/index.html'
+  ]) {
     assert(readFileSync('dist/' + page, 'utf8').includes(url), 'Missing article link: ' + page);
   }
-  for (const path of ['2027/01/02/p0-regression-draft/index.html','categories/P0DraftOnly/index.html','tags/P0DraftOnlyTag/index.html']) {
+  for (const path of [
+    '2027/01/02/p0-regression-draft/index.html',
+    'categories/P0DraftOnly/index.html',
+    'tags/P0DraftOnlyTag/index.html'
+  ]) {
     assert(!existsSync('dist/' + path), 'Draft leaked: ' + path);
   }
-  for (const page of ['index.html','archives/index.html','categories/index.html','tags/index.html','studio/legacy/index.html','about/index.html','words/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
-    assert(!readFileSync('dist/' + page, 'utf8').includes('p0-regression-draft'), 'Draft leaked in ' + page);
+  for (const page of [
+    'index.html',
+    'archives/index.html',
+    'categories/index.html',
+    'tags/index.html',
+    'studio/legacy/index.html',
+    'about/index.html',
+    'words/index.html',
+    'archives/2027/index.html',
+    'archives/2027/01/index.html'
+  ]) {
+    assert(
+      !readFileSync('dist/' + page, 'utf8').includes('p0-regression-draft'),
+      'Draft leaked in ' + page
+    );
   }
 
   // 检查静态搜索索引及 XML/RSS/Sitemap，确保草稿未泄漏。
-  const records = JSON.parse(readFileSync('dist/search-index.json','utf8'));
-  const record = records.find(entry => entry.path === url);
+  const records = JSON.parse(readFileSync('dist/search-index.json', 'utf8'));
+  const record = records.find((entry) => entry.path === url);
   assert(record, 'Published article missing from index');
   assert(!matchesSearch(record.title, 'P1BodyOnlyNeedle'), 'Body-only keyword is in title');
-  assert(matchesSearch(record.text, 'P1BodyOnlyNeedle 全文搜索专用标识'), 'Full-text multi-keyword search failed');
-  assert(matchesSearch(record.text, 'Ｐ１ＢＯＤＹＯＮＬＹＮＥＥＤＬＥ'), 'Width/case normalization failed');
-  assert(!matchesSearch(record.text, 'P1BodyOnlyNeedle missing-word-xyz'), 'Search must match all terms');
-  for (const artifact of ['search-index.json','rss.xml','sitemap.xml','local-search.xml','xml/local-search.xml']) {
-    const content = readFileSync('dist/'+artifact,'utf8');
-    assert(content.includes(url), 'Published article missing from '+artifact);
-    assert(!/p0-regression-draft|p1draftonlyneedle/i.test(content), 'Draft leaked in '+artifact);
+  assert(
+    matchesSearch(record.text, 'P1BodyOnlyNeedle 全文搜索专用标识'),
+    'Full-text multi-keyword search failed'
+  );
+  assert(
+    matchesSearch(record.text, 'Ｐ１ＢＯＤＹＯＮＬＹＮＥＥＤＬＥ'),
+    'Width/case normalization failed'
+  );
+  assert(
+    !matchesSearch(record.text, 'P1BodyOnlyNeedle missing-word-xyz'),
+    'Search must match all terms'
+  );
+  for (const artifact of [
+    'search-index.json',
+    'rss.xml',
+    'sitemap.xml',
+    'local-search.xml',
+    'xml/local-search.xml'
+  ]) {
+    const content = readFileSync('dist/' + artifact, 'utf8');
+    assert(content.includes(url), 'Published article missing from ' + artifact);
+    assert(!/p0-regression-draft|p1draftonlyneedle/i.test(content), 'Draft leaked in ' + artifact);
   }
-  assert(readFileSync('dist/studio/legacy/index.html','utf8').includes(url), 'New article not linked in Studio');
-  assert(readFileSync('dist/sitemap.xml','utf8').includes('/archives/2027/01/'), 'Month missing from sitemap');
-  const about = readFileSync('dist/about/index.html','utf8');
-  assert(about.includes('data-activity-year="2027"'), 'About activity year is not derived from published posts');
+  assert(
+    readFileSync('dist/studio/legacy/index.html', 'utf8').includes(url),
+    'New article not linked in Studio'
+  );
+  assert(
+    readFileSync('dist/sitemap.xml', 'utf8').includes('/archives/2027/01/'),
+    'Month missing from sitemap'
+  );
+  const about = readFileSync('dist/about/index.html', 'utf8');
+  assert(
+    about.includes('data-activity-year="2027"'),
+    'About activity year is not derived from published posts'
+  );
   assert(about.includes('data-published-count="1"'), 'Draft included in publication activity');
-  assert(about.includes('data-date="2027-01-02" data-count="1"'), 'Incorrect publication-day count');
-  assert(!readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://xleia.github.io/blog/</loc>'), 'Old article page remains indexed');
-  assert(readFileSync('dist/blog/index.html','utf8').includes('https://xleia.github.io/archives/'), 'Old article page redirect missing');
-  assert(readFileSync('dist/archives/index.html','utf8').includes('data-archive-entry'), 'Archive search metadata missing');
-  assert(readFileSync('dist/tags/index.html','utf8').includes('data-tag-cloud'), 'Missing tag cloud');
-  assert(readFileSync('dist/sitemap.xml','utf8').includes('/words/'), 'Words page missing from sitemap');
-  const home = readFileSync('dist/index.html','utf8');
-  const words = readFileSync('dist/words/index.html','utf8');
-  for (const text of ['今日任务：熬夜','用代码、文字与篮球，记录成长的每一个回合。']) {
-    assert(home.includes(text) && words.includes(text), 'Home words do not match words page: '+text);
+  assert(
+    about.includes('data-date="2027-01-02" data-count="1"'),
+    'Incorrect publication-day count'
+  );
+  assert(
+    !readFileSync('dist/sitemap.xml', 'utf8').includes('<loc>https://xleia.github.io/blog/</loc>'),
+    'Old article page remains indexed'
+  );
+  assert(
+    readFileSync('dist/blog/index.html', 'utf8').includes('https://xleia.github.io/archives/'),
+    'Old article page redirect missing'
+  );
+  assert(
+    readFileSync('dist/archives/index.html', 'utf8').includes('data-archive-entry'),
+    'Archive search metadata missing'
+  );
+  assert(
+    readFileSync('dist/tags/index.html', 'utf8').includes('data-tag-cloud'),
+    'Missing tag cloud'
+  );
+  assert(
+    readFileSync('dist/sitemap.xml', 'utf8').includes('/words/'),
+    'Words page missing from sitemap'
+  );
+  const home = readFileSync('dist/index.html', 'utf8');
+  const words = readFileSync('dist/words/index.html', 'utf8');
+  for (const text of ['今日任务：熬夜', '用代码、文字与篮球，记录成长的每一个回合。']) {
+    assert(
+      home.includes(text) && words.includes(text),
+      'Home words do not match words page: ' + text
+    );
   }
-  assert(home.includes('data-word-next') && home.includes('data-word-pause'), 'Missing home rotation controls');
+  assert(
+    home.includes('data-word-next') && home.includes('data-word-pause'),
+    'Missing home rotation controls'
+  );
   console.log('Court theme tag cloud, one-liners and real publication activity verified.');
   console.log('P1 full-text search, dynamic archive/taxonomy, XML and draft regression passed.');
   console.log('Published article, future year, taxonomy and draft regression passed.');

@@ -25,13 +25,20 @@ export async function getPublishedArticles(): Promise<Article[]> {
     if (paths.has(path)) throw new Error('Duplicate article URL: ' + path);
     paths.add(path);
   }
-  return articles.filter(article => !article.data.draft)
-    .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.id.localeCompare(b.id));
+  return articles
+    .filter((article) => !article.data.draft)
+    .sort(
+      (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime() || a.id.localeCompare(b.id)
+    );
 }
 
 /** 合并历史分类映射和新文章的分类标签，使用 Set 防止重复归类。 */
-function groups(articles: readonly Article[], historical: readonly LegacyGroup[], kind: 'category' | 'tags'): LegacyGroup[] {
-  const published = new Map(articles.map(article => [getArticlePath(article), article]));
+function groups(
+  articles: readonly Article[],
+  historical: readonly LegacyGroup[],
+  kind: 'category' | 'tags'
+): LegacyGroup[] {
+  const published = new Map(articles.map((article) => [getArticlePath(article), article]));
   const byName = new Map<string, Set<string>>();
   const add = (name: string, path: string) => {
     if (!byName.has(name)) byName.set(name, new Set());
@@ -48,11 +55,13 @@ function groups(articles: readonly Article[], historical: readonly LegacyGroup[]
   }
   return [...byName].map(([slug, paths]) => ({
     slug,
-    paths: articles.map(getArticlePath).filter(path => paths.has(path)),
+    paths: articles.map(getArticlePath).filter((path) => paths.has(path))
   }));
 }
 
-export const getCategories = (articles: readonly Article[]) => groups(articles, LEGACY_CATEGORIES, 'category');
+export const getCategories = (articles: readonly Article[]) =>
+  groups(articles, LEGACY_CATEGORIES, 'category');
 export const getTags = (articles: readonly Article[]) => groups(articles, LEGACY_TAGS, 'tags');
 // 对中文等非 ASCII 分类名进行 URL 编码，保持路径合法。
-export const groupPath = (kind: 'categories' | 'tags', slug: string) => '/' + kind + '/' + encodeURIComponent(slug) + '/';
+export const groupPath = (kind: 'categories' | 'tags', slug: string) =>
+  '/' + kind + '/' + encodeURIComponent(slug) + '/';

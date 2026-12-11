@@ -2,15 +2,33 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import { getPublishedArticles, getTags, groupPath } from '../../utils/blog';
-const tags = getTags(await getPublishedArticles()).sort((a,b)=>a.slug.localeCompare(b.slug));
-const max = Math.max(1,...tags.map(tag=>tag.paths.length));
+const tags = getTags(await getPublishedArticles()).sort((a, b) => a.slug.localeCompare(b.slug));
+const max = Math.max(1, ...tags.map((tag) => tag.paths.length));
 ---
+
 <BaseLayout title="标签" description="xleiaの个人博客 - 文章标签">
-  <PageHeading eyebrow="TAGS / 关键词" title="标签云" description={`探索不同主题的文章标签（共 ${tags.length} 个）`} />
+  <PageHeading
+    eyebrow="TAGS / 关键词"
+    title="标签云"
+    description={`探索不同主题的文章标签（共 ${tags.length} 个）`}
+  />
   <section class="reading-tag-cloud" aria-label="全部标签" data-tag-cloud>
-    {tags.map(tag => <a class="cloud-tag" href={groupPath('tags',tag.slug)} style={{'--tag-weight': Math.sqrt(tag.paths.length/max)}} data-featured={String(tag.paths.length === max)} aria-label={tag.slug+'，'+tag.paths.length+' 篇文章'}>
-      <span>{tag.slug}</span><small>{tag.paths.length}</small>
-    </a>)}
+    {
+      tags.map((tag) => (
+        <a
+          class="cloud-tag"
+          href={groupPath('tags', tag.slug)}
+          style={{ '--tag-weight': Math.sqrt(tag.paths.length / max) }}
+          data-featured={String(tag.paths.length === max)}
+          aria-label={tag.slug + '，' + tag.paths.length + ' 篇文章'}
+        >
+          <>
+            <span>{tag.slug}</span>
+            <small>{tag.paths.length}</small>
+          </>
+        </a>
+      ))
+    }
     {!tags.length && <p class="reading-empty">暂无标签。</p>}
   </section>
 </BaseLayout>

@@ -2,14 +2,28 @@
 // 分类/标签详情的文章集合组件：统一读取实际分类关系，并复用摘要卡片渲染。
 import { getArticlePath, getCategories, getTags, type Article } from '../utils/blog';
 import ArticleCard from './ArticleCard.astro';
-interface Props { articles: Article[]; allArticles: Article[] }
+interface Props {
+  articles: Article[];
+  allArticles: Article[];
+}
 const { articles, allArticles } = Astro.props;
 const categories = getCategories(allArticles);
 const tags = getTags(allArticles);
 ---
+
 <section class="reading-card-grid" aria-label="文章列表">
-  {articles.map(article => {
-    const path = getArticlePath(article);
-    return <ArticleCard article={article} categories={categories.filter(group=>group.paths.includes(path)).map(group=>group.slug)} tags={tags.filter(group=>group.paths.includes(path)).map(group=>group.slug)} />;
-  })}
+  {
+    articles.map((article) => {
+      const path = getArticlePath(article);
+      return (
+        <ArticleCard
+          article={article}
+          categories={categories
+            .filter((group) => group.paths.includes(path))
+            .map((group) => group.slug)}
+          tags={tags.filter((group) => group.paths.includes(path)).map((group) => group.slug)}
+        />
+      );
+    })
+  }
 </section>

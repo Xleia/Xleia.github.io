@@ -196,7 +196,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .project-card::before {
@@ -225,7 +228,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card { transition: none; }
+  .project-card {
+    transition: none;
+  }
   .project-card:hover,
-  .project-card:focus-within { transform: none; }
+  .project-card:focus-within {
+    transform: none;
+  }
 }

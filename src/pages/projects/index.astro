@@ -4,10 +4,15 @@ import PageHeading from '../../components/PageHeading.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { PROJECTS } from '../../data/projects';
 ---
+
 <BaseLayout title="项目" description="探索 Xleia 的 KOTO、Train Libre 中文版与未来的个人开发项目。">
-  <PageHeading eyebrow="PROJECTS / 个人开发" title="个人项目" description="从实际问题出发，持续记录与迭代。" />
+  <PageHeading
+    eyebrow="PROJECTS / 个人开发"
+    title="个人项目"
+    description="从实际问题出发，持续记录与迭代。"
+  />
   <section class="reading-card-grid" aria-label="个人项目">
-    {PROJECTS.map(project => <ProjectCard project={project} />)}
+    {PROJECTS.map((project) => <ProjectCard project={project} />)}
   </section>
   <p class="reading-project-note">项目介绍已建立；公开体验、安装与下载方式将在确认后补充。</p>
 </BaseLayout>

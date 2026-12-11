@@ -4,7 +4,9 @@ export function mountWordRotation(root: HTMLElement) {
   const display = root.querySelector<HTMLElement>('[data-word-current]');
   const next = root.querySelector<HTMLButtonElement>('[data-word-next]');
   const pause = root.querySelector<HTMLButtonElement>('[data-word-pause]');
-  const sentences = Array.from(root.querySelectorAll<HTMLElement>('[data-word-items] li')).map(item=>item.textContent ?? '').filter(Boolean);
+  const sentences = Array.from(root.querySelectorAll<HTMLElement>('[data-word-items] li'))
+    .map((item) => item.textContent ?? '')
+    .filter(Boolean);
   if (!display || !next || !pause || sentences.length < 2) return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const controller = new AbortController();
@@ -24,7 +26,8 @@ export function mountWordRotation(root: HTMLElement) {
   function sync() {
     if (timer !== undefined) clearInterval(timer);
     timer = undefined;
-    if (!paused && !hovered && !focused && visible && !document.hidden) timer = setInterval(advance, WORD_INTERVAL);
+    if (!paused && !hovered && !focused && visible && !document.hidden)
+      timer = setInterval(advance, WORD_INTERVAL);
   }
   // 同步按钮文字与无障碍状态，遵循用户减少动态效果的系统偏好。
   function syncPause() {
@@ -35,24 +38,89 @@ export function mountWordRotation(root: HTMLElement) {
   }
   next.hidden = false;
   pause.hidden = false;
-  next.addEventListener('click', () => { advance(); sync(); }, {signal});
-  pause.addEventListener('click', () => { paused = !paused; syncPause(); }, {signal});
-  root.addEventListener('mouseenter', () => { hovered = true; sync(); }, {signal});
-  root.addEventListener('mouseleave', () => { hovered = false; sync(); }, {signal});
-  root.addEventListener('focusin', () => { focused = true; sync(); }, {signal});
-  root.addEventListener('focusout', event => {
-    if (!(event.relatedTarget instanceof Node) || !root.contains(event.relatedTarget)) { focused = false; sync(); }
-  }, {signal});
-  motion.addEventListener('change', () => { if (motion.matches) { paused = true; syncPause(); } }, {signal});
-  document.addEventListener('visibilitychange', sync, {signal});
-  const observer = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(entries => {
-    visible = entries.some(entry=>entry.isIntersecting);
-    sync();
-  }) : undefined;
+  next.addEventListener(
+    'click',
+    () => {
+      advance();
+      sync();
+    },
+    { signal }
+  );
+  pause.addEventListener(
+    'click',
+    () => {
+      paused = !paused;
+      syncPause();
+    },
+    { signal }
+  );
+  root.addEventListener(
+    'mouseenter',
+    () => {
+      hovered = true;
+      sync();
+    },
+    { signal }
+  );
+  root.addEventListener(
+    'mouseleave',
+    () => {
+      hovered = false;
+      sync();
+    },
+    { signal }
+  );
+  root.addEventListener(
+    'focusin',
+    () => {
+      focused = true;
+      sync();
+    },
+    { signal }
+  );
+  root.addEventListener(
+    'focusout',
+    (event) => {
+      if (!(event.relatedTarget instanceof Node) || !root.contains(event.relatedTarget)) {
+        focused = false;
+        sync();
+      }
+    },
+    { signal }
+  );
+  motion.addEventListener(
+    'change',
+    () => {
+      if (motion.matches) {
+        paused = true;
+        syncPause();
+      }
+    },
+    { signal }
+  );
+  document.addEventListener('visibilitychange', sync, { signal });
+  const observer =
+    typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver((entries) => {
+          visible = entries.some((entry) => entry.isIntersecting);
+          sync();
+        })
+      : undefined;
   observer?.observe(root);
   syncPause();
   // 普通导航销毁文档；从浏览器前进/后退缓存恢复时重新同步可见性。
-  window.addEventListener('pageshow', sync, {signal});
-  window.addEventListener('pagehide', () => { if (timer !== undefined) clearInterval(timer); timer = undefined; }, {signal});
-  return () => { controller.abort(); observer?.disconnect(); if (timer !== undefined) clearInterval(timer); };
+  window.addEventListener('pageshow', sync, { signal });
+  window.addEventListener(
+    'pagehide',
+    () => {
+      if (timer !== undefined) clearInterval(timer);
+      timer = undefined;
+    },
+    { signal }
+  );
+  return () => {
+    controller.abort();
+    observer?.disconnect();
+    if (timer !== undefined) clearInterval(timer);
+  };
 }

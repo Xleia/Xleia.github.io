@@ -11,5 +11,5 @@ export interface Word {
 // 在此添加个人随想或已核实的引语，不虚构署名和日期。
 export const WORDS: readonly Word[] = [
   { text: SITE.themeMotto, source: '本站主题签名' },
-  { text: SITE.taglineZh, translation: SITE.tagline, source: '原站签名' },
+  { text: SITE.taglineZh, translation: SITE.tagline, source: '原站签名' }
 ];

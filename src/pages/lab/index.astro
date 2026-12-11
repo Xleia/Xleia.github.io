@@ -2,10 +2,23 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
 ---
+
 <BaseLayout title="实验室" description="Xleia 工作台上的交互实验与开发记录。">
-  <PageHeading eyebrow="LAB / 实验" title="实验室" description="记录交互设计、图形渲染和开发实验。" />
+  <PageHeading
+    eyebrow="LAB / 实验"
+    title="实验室"
+    description="记录交互设计、图形渲染和开发实验。"
+  />
   <section class="reading-resource-list" aria-label="实验项目">
-    <a class="reading-card reading-resource" href="/studio/dev/"><div><h2>WebGL 工作室</h2><p>3D 几何、灯光、镜头与交互原型。</p></div><span aria-hidden="true">↗</span></a>
-    <a class="reading-card reading-resource" href="/studio/legacy/"><div><h2>原版互动工作室</h2><p>保留原来的窗边、雨夜和桌面场景。</p></div><span aria-hidden="true">↗</span></a>
+    <a class="reading-card reading-resource" href="/studio/dev/"
+      ><div><h2>WebGL 工作室</h2><p>3D 几何、灯光、镜头与交互原型。</p></div><span
+        aria-hidden="true">↗</span
+      ></a
+    >
+    <a class="reading-card reading-resource" href="/studio/legacy/"
+      ><div><h2>原版互动工作室</h2><p>保留原来的窗边、雨夜和桌面场景。</p></div><span
+        aria-hidden="true">↗</span
+      ></a
+    >
   </section>
 </BaseLayout>

@@ -1,18 +1,53 @@
 ---
 import { type Article } from '../utils/blog';
 import { publicationActivity } from '../utils/publication-activity';
-interface Props { articles: Article[] }
+interface Props {
+  articles: Article[];
+}
 const { articles } = Astro.props;
 const activity = publicationActivity(articles);
 ---
-<section class="profile-activity" aria-labelledby="activity-title" data-publication-activity data-activity-year={activity.year} data-published-count={activity.total}>
+
+<section
+  class="profile-activity"
+  aria-labelledby="activity-title"
+  data-publication-activity
+  data-activity-year={activity.year}
+  data-published-count={activity.total}
+>
   <header><h2 id="activity-title">写作足迹</h2><span>{activity.year} 年</span></header>
   <p>最近有文章发布的年份 · {activity.total} 篇文章 · {activity.activeDays} 个写作日</p>
   <div class="activity-scroll" tabindex="0" aria-label="文章发布热力图，可横向滚动">
-    <div class="activity-grid" role="img" aria-label={`${activity.year} 年共发布 ${activity.total} 篇文章，分布于 ${activity.activeDays} 天`}>
-      {activity.days.map(day => <span class:list={['activity-cell',{'activity-outside':day.outside}]} data-date={day.date} data-count={day.count} data-level={day.outside || !day.count ? 0 : Math.ceil(day.count/activity.max*4)} title={day.outside ? '' : day.date+'：'+day.count+' 篇文章'} aria-hidden="true"></span>)}
+    <div
+      class="activity-grid"
+      role="img"
+      aria-label={`${activity.year} 年共发布 ${activity.total} 篇文章，分布于 ${activity.activeDays} 天`}
+    >
+      {
+        activity.days.map((day) => (
+          <span
+            class:list={['activity-cell', { 'activity-outside': day.outside }]}
+            data-date={day.date}
+            data-count={day.count}
+            data-level={day.outside || !day.count ? 0 : Math.ceil((day.count / activity.max) * 4)}
+            title={day.outside ? '' : day.date + '：' + day.count + ' 篇文章'}
+            aria-hidden="true"
+          />
+        ))
+      }
     </div>
   </div>
-  <div class="activity-legend"><small>文章发布记录，非 GitHub 贡献统计</small><span>少</span>{[0,1,2,3,4].map(level=><i class="activity-cell" data-level={level} aria-hidden="true"></i>)}<span>多</span></div>
-  <a class="profile-github" href="https://github.com/Xleia" target="_blank" rel="noopener noreferrer">查看真实 GitHub 活动 ↗</a>
+  <div class="activity-legend">
+    <small>文章发布记录，非 GitHub 贡献统计</small><span>少</span>{
+      [0, 1, 2, 3, 4].map((level) => (
+        <i class="activity-cell" data-level={level} aria-hidden="true" />
+      ))
+    }<span>多</span>
+  </div>
+  <a
+    class="profile-github"
+    href="https://github.com/Xleia"
+    target="_blank"
+    rel="noopener noreferrer">查看真实 GitHub 活动 ↗</a
+  >
 </section>

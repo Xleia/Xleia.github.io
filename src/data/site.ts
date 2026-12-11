@@ -7,7 +7,7 @@ export const SITE = {
   themeMotto: '用代码、文字与篮球，记录成长的每一个回合。',
   description: 'Xleia 的个人博客，记录开发笔记、学习过程和个人项目。',
   url: 'https://xleia.github.io',
-  github: 'https://github.com/Xleia',
+  github: 'https://github.com/Xleia'
 } as const;
 
 export const NAV_ITEMS = [
@@ -16,10 +16,10 @@ export const NAV_ITEMS = [
   { label: '分类', href: '/categories/' },
   { label: '标签', href: '/tags/' },
   { label: '随想', href: '/words/' },
-  { label: '关于', href: '/about/' },
+  { label: '关于', href: '/about/' }
 ] as const;
 export const ABOUT_ITEMS = [
   { label: '项目', href: '/projects/' },
   { label: '实验室', href: '/lab/' },
-  { label: '原版工作室', href: '/studio/legacy/' },
+  { label: '原版工作室', href: '/studio/legacy/' }
 ] as const;

@@ -4,12 +4,23 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeading from '../../../components/PageHeading.astro';
 import TaxonomyArticles from '../../../components/TaxonomyArticles.astro';
 import type { LegacyGroup } from '../../../data/legacyTaxonomy';
-export async function getStaticPaths(){return getTags(await getPublishedArticles()).map(group=>({params:{slug:group.slug},props:{group}}));}
-const {group}=Astro.props as {group:LegacyGroup};
+export async function getStaticPaths() {
+  return getTags(await getPublishedArticles()).map((group) => ({
+    params: { slug: group.slug },
+    props: { group }
+  }));
+}
+const { group } = Astro.props as { group: LegacyGroup };
 const allArticles = await getPublishedArticles();
-const articles = allArticles.filter(article=>group.paths.includes(getArticlePath(article)));
+const articles = allArticles.filter((article) => group.paths.includes(getArticlePath(article)));
 ---
+
 <BaseLayout title={group.slug} description={`标签：${group.slug}`}>
-  <PageHeading eyebrow="标签" title={'# '+group.slug} description={`共 ${articles.length} 篇文章`} back={{label:'← 全部标签',href:'/tags/'}} />
+  <PageHeading
+    eyebrow="标签"
+    title={'# ' + group.slug}
+    description={`共 ${articles.length} 篇文章`}
+    back={{ label: '← 全部标签', href: '/tags/' }}
+  />
   <TaxonomyArticles articles={articles} allArticles={allArticles} />
 </BaseLayout>

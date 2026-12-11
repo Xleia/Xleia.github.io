@@ -6,7 +6,7 @@ import { PROJECTS, type Project } from '../../data/projects';
 export function getStaticPaths() {
   return PROJECTS.map((project) => ({
     params: { slug: project.slug },
-    props: { project },
+    props: { project }
   }));
 }
 
@@ -18,9 +18,18 @@ const { project } = Astro.props;
 ---
 
 <BaseLayout title={project.name} description={project.summary}>
-  <PageHeading eyebrow={project.category} title={project.name} description={project.summary} back={{label:'← 全部项目',href:'/projects/'}} />
+  <PageHeading
+    eyebrow={project.category}
+    title={project.name}
+    description={project.summary}
+    back={{ label: '← 全部项目', href: '/projects/' }}
+  />
   <article class="reading-project-detail">
-    <header class="reading-project-detail-header"><span class="project-symbol" aria-hidden="true">{project.symbol}</span><p>{project.category}</p></header>
+    <header class="reading-project-detail-header">
+      <span class="project-symbol" aria-hidden="true">{project.symbol}</span><p>
+        {project.category}
+      </p>
+    </header>
     <section class="project-detail-section" aria-labelledby="project-about">
       <h2 id="project-about">项目介绍</h2>
       <p>{project.description}</p>

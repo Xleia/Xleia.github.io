@@ -4,7 +4,22 @@ import { join, relative, sep } from 'node:path';
 
 const siteOrigin = 'https://xleia.github.io';
 const outputDirectory = 'dist';
-const expectedRoutes = ['/', '/projects/', '/projects/koto/', '/projects/train-libre/', '/blog/', '/lab/', '/about/', '/words/', '/studio/', '/studio/room/', '/studio/visual/', '/studio/sketch/', '/studio/dev/', '/404.html'];
+const expectedRoutes = [
+  '/',
+  '/projects/',
+  '/projects/koto/',
+  '/projects/train-libre/',
+  '/blog/',
+  '/lab/',
+  '/about/',
+  '/words/',
+  '/studio/',
+  '/studio/room/',
+  '/studio/visual/',
+  '/studio/sketch/',
+  '/studio/dev/',
+  '/404.html'
+];
 const failures = [];
 
 function filesUnder(directory) {
@@ -34,11 +49,12 @@ if (!existsSync(outputDirectory)) {
 }
 
 // TypeScript/Astro 检查不会编译 GLSL，因此单独验证 WebGL2 阴影采样器的精度声明。
-const studioShaderSource = readFileSync('src/scripts/studio-webgl.ts','utf8');
-if (!/uniform\s+(?:lowp|mediump|highp)\s+sampler2DShadow\s+uShadowMap\s*;/.test(studioShaderSource)) {
+const studioShaderSource = readFileSync('src/scripts/studio-webgl.ts', 'utf8');
+if (
+  !/uniform\s+(?:lowp|mediump|highp)\s+sampler2DShadow\s+uShadowMap\s*;/.test(studioShaderSource)
+) {
   failures.push('Studio WebGL2 shadow sampler must declare explicit precision');
 }
-
 
 // Studio V0.4：模型和纹理必须由本站提供，校验内嵌几何数据的合法性。
 const studioAssets = [
@@ -47,195 +63,274 @@ const studioAssets = [
   'textures/studio/walnut-roughness.svg'
 ];
 for (const asset of studioAssets) {
-  if (!existsSync(join(outputDirectory, asset))) failures.push('Missing Studio asset: '+asset);
+  if (!existsSync(join(outputDirectory, asset))) failures.push('Missing Studio asset: ' + asset);
 }
-const modelPath=join(outputDirectory, studioAssets[0]);
+const modelPath = join(outputDirectory, studioAssets[0]);
 if (existsSync(modelPath)) {
   try {
-    const model=JSON.parse(readFileSync(modelPath,'utf8'));
-    if (model.asset?.version !== '2.0' || model.buffers?.length !== 1 ||
-        !model.buffers[0].uri.startsWith('data:application/octet-stream;base64,')) {
+    const model = JSON.parse(readFileSync(modelPath, 'utf8'));
+    if (
+      model.asset?.version !== '2.0' ||
+      model.buffers?.length !== 1 ||
+      !model.buffers[0].uri.startsWith('data:application/octet-stream;base64,')
+    ) {
       throw new Error('Unsupported or externally referenced model');
     }
-    const raw=Buffer.from(model.buffers[0].uri.split(',')[1],'base64');
-    if(raw.length!==model.buffers[0].byteLength || raw.length>5_000_000)
+    const raw = Buffer.from(model.buffers[0].uri.split(',')[1], 'base64');
+    if (raw.length !== model.buffers[0].byteLength || raw.length > 5_000_000)
       throw new Error('Embedded glTF buffer size mismatch');
-    if(model.meshes?.length!==4 || model.nodes?.length!==4 || model.materials?.length!==3)
+    if (model.meshes?.length !== 4 || model.nodes?.length !== 4 || model.materials?.length !== 3)
       throw new Error('Unexpected glTF mesh inventory');
-    for(const accessor of model.accessors??[]) {
-      const view=model.bufferViews?.[accessor.bufferView];
-      if(!view || view.buffer!==0 || accessor.componentType!==5126 || accessor.type!=='VEC3')
+    for (const accessor of model.accessors ?? []) {
+      const view = model.bufferViews?.[accessor.bufferView];
+      if (!view || view.buffer !== 0 || accessor.componentType !== 5126 || accessor.type !== 'VEC3')
         throw new Error('Unexpected glTF accessor');
-      const stride=view.byteStride??12, base=(view.byteOffset??0)+(accessor.byteOffset??0);
-      const end=base+(accessor.count-1)*stride+12;
-      if(accessor.count<=0||end>raw.length)throw new Error('Out-of-bounds glTF accessor');
+      const stride = view.byteStride ?? 12,
+        base = (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0);
+      const end = base + (accessor.count - 1) * stride + 12;
+      if (accessor.count <= 0 || end > raw.length) throw new Error('Out-of-bounds glTF accessor');
     }
-  } catch(error) {
-    failures.push('Invalid Studio glTF asset: '+String(error));
+  } catch (error) {
+    failures.push('Invalid Studio glTF asset: ' + String(error));
   }
 }
 // V0.5：校验三个独立家具模型的变换范围、节点和材质约束。
 const furnitureAssets = [
-  {file:'models/studio/desk.gltf',minimumNodes:12},
-  {file:'models/studio/bookshelf.gltf',minimumNodes:50},
-  {file:'models/studio/chair.gltf',minimumNodes:15}
+  { file: 'models/studio/desk.gltf', minimumNodes: 12 },
+  { file: 'models/studio/bookshelf.gltf', minimumNodes: 50 },
+  { file: 'models/studio/chair.gltf', minimumNodes: 15 }
 ];
-for (const {file,minimumNodes} of furnitureAssets) {
-  const path=join(outputDirectory,file);
-  if(!existsSync(path)){failures.push('Missing modular furniture asset: '+file);continue;}
+for (const { file, minimumNodes } of furnitureAssets) {
+  const path = join(outputDirectory, file);
+  if (!existsSync(path)) {
+    failures.push('Missing modular furniture asset: ' + file);
+    continue;
+  }
   try {
-    const model=JSON.parse(readFileSync(path,'utf8'));
-    if(model.asset?.version!=='2.0'||model.buffers?.length!==1||model.extensionsRequired?.length)
+    const model = JSON.parse(readFileSync(path, 'utf8'));
+    if (
+      model.asset?.version !== '2.0' ||
+      model.buffers?.length !== 1 ||
+      model.extensionsRequired?.length
+    )
       throw new Error('Unapproved glTF format or extensions');
-    if(!model.buffers[0].uri?.startsWith('data:application/octet-stream;base64,'))
+    if (!model.buffers[0].uri?.startsWith('data:application/octet-stream;base64,'))
       throw new Error('External buffers not approved');
-    const raw=Buffer.from(model.buffers[0].uri.split(',')[1],'base64');
-    if(raw.length!==model.buffers[0].byteLength||raw.length>3_000_000)
+    const raw = Buffer.from(model.buffers[0].uri.split(',')[1], 'base64');
+    if (raw.length !== model.buffers[0].byteLength || raw.length > 3_000_000)
       throw new Error('Unexpected embedded buffer size');
-    if(model.nodes?.length<minimumNodes||model.nodes.length>512||model.meshes?.length>256)
+    if (
+      model.nodes?.length < minimumNodes ||
+      model.nodes.length > 512 ||
+      model.meshes?.length > 256
+    )
       throw new Error('Incorrect furniture node inventory');
-    for(const node of model.nodes){
-      if(node.mesh===undefined||!model.meshes[node.mesh]||node.children?.length)
+    for (const node of model.nodes) {
+      if (node.mesh === undefined || !model.meshes[node.mesh] || node.children?.length)
         throw new Error('Unsupported furniture node structure');
-      if(node.translation?.length!==3||!node.translation.every(Number.isFinite)||
-         node.scale?.length!==3||!node.scale.every(n=>Number.isFinite(n)&&n>0&&n<=50))
+      if (
+        node.translation?.length !== 3 ||
+        !node.translation.every(Number.isFinite) ||
+        node.scale?.length !== 3 ||
+        !node.scale.every((n) => Number.isFinite(n) && n > 0 && n <= 50)
+      )
         throw new Error('Invalid furniture transform');
-      if(node.rotation&&
-         (node.rotation.length!==4||!node.rotation.every(Number.isFinite)))
+      if (node.rotation && (node.rotation.length !== 4 || !node.rotation.every(Number.isFinite)))
         throw new Error('Invalid furniture quaternion');
     }
-    for(const mesh of model.meshes){
-      for(const primitive of mesh.primitives??[]){
-        if((primitive.mode??4)!==4||primitive.indices!==undefined)
+    for (const mesh of model.meshes) {
+      for (const primitive of mesh.primitives ?? []) {
+        if ((primitive.mode ?? 4) !== 4 || primitive.indices !== undefined)
           throw new Error('Unsupported primitive format');
-        for(const id of [primitive.attributes?.POSITION,primitive.attributes?.NORMAL]){
-          const accessor=model.accessors?.[id],view=model.bufferViews?.[accessor?.bufferView];
-          if(!accessor||!view||view.buffer!==0||accessor.componentType!==5126||
-             accessor.type!=='VEC3'||accessor.count<1)
+        for (const id of [primitive.attributes?.POSITION, primitive.attributes?.NORMAL]) {
+          const accessor = model.accessors?.[id],
+            view = model.bufferViews?.[accessor?.bufferView];
+          if (
+            !accessor ||
+            !view ||
+            view.buffer !== 0 ||
+            accessor.componentType !== 5126 ||
+            accessor.type !== 'VEC3' ||
+            accessor.count < 1
+          )
             throw new Error('Invalid furniture accessor');
-          const step=view.byteStride??12,start=(view.byteOffset??0)+(accessor.byteOffset??0);
-          const end=start+(accessor.count-1)*step+12;
-          if(step<12||start<0||end>raw.length||end>(view.byteOffset??0)+view.byteLength)
+          const step = view.byteStride ?? 12,
+            start = (view.byteOffset ?? 0) + (accessor.byteOffset ?? 0);
+          const end = start + (accessor.count - 1) * step + 12;
+          if (
+            step < 12 ||
+            start < 0 ||
+            end > raw.length ||
+            end > (view.byteOffset ?? 0) + view.byteLength
+          )
             throw new Error('Furniture data out of bounds');
         }
       }
     }
-    if(!model.materials?.every(mat=>
-      Number.isInteger(mat.extras?.studioKind)&&
-      mat.extras.studioKind>=0&&mat.extras.studioKind<=4))
+    if (
+      !model.materials?.every(
+        (mat) =>
+          Number.isInteger(mat.extras?.studioKind) &&
+          mat.extras.studioKind >= 0 &&
+          mat.extras.studioKind <= 4
+      )
+    )
       throw new Error('Missing Studio material classification');
-  } catch(error){failures.push('Studio furniture glTF invalid: '+file+' ('+String(error)+')');}
+  } catch (error) {
+    failures.push('Studio furniture glTF invalid: ' + file + ' (' + String(error) + ')');
+  }
 }
 // 源码契约检查只关心关键字与表达式，不依赖 Prettier 的空格和换行。
 function containsContract(source, contract) {
-  const compact = value => value.replace(/\s+/g, '').replace(/"/g, "'");
+  const compact = (value) => value.replace(/\s+/g, '').replace(/"/g, "'");
   return compact(source).includes(compact(contract));
 }
-const sceneSource=readFileSync('src/scripts/studio-webgl.ts','utf8');
-for(const furniture of ['desk','bookshelf','chair']){
-  if(!containsContract(sceneSource, "legacyFurniture('"+furniture+"'"))
-    failures.push('Missing fallback for Studio furniture: '+furniture);
+const sceneSource = readFileSync('src/scripts/studio-webgl.ts', 'utf8');
+for (const furniture of ['desk', 'bookshelf', 'chair']) {
+  if (!containsContract(sceneSource, "legacyFurniture('" + furniture + "'"))
+    failures.push('Missing fallback for Studio furniture: ' + furniture);
 }
-if(!containsContract(sceneSource, 'let shadowDirty=true')||
-   !containsContract(sceneSource, 'shadow&&shadowDirty'))
+if (
+  !containsContract(sceneSource, 'let shadowDirty=true') ||
+  !containsContract(sceneSource, 'shadow&&shadowDirty')
+)
   failures.push('Studio static shadow cache is missing');
 
 // V0.6：校验 PBR 材质属性、顶点布局与画质等级。
-const studioLoaderSource=readFileSync('src/scripts/studio-assets.ts','utf8');
-for(const key of ['metallic: number','roughness: number','metallic,roughness']) {
-  if(!containsContract(studioLoaderSource, key)) failures.push('Studio material-factor attribute missing: '+key);
+const studioLoaderSource = readFileSync('src/scripts/studio-assets.ts', 'utf8');
+for (const key of ['metallic: number', 'roughness: number', 'metallic,roughness']) {
+  if (!containsContract(studioLoaderSource, key))
+    failures.push('Studio material-factor attribute missing: ' + key);
 }
-for(const key of ['layout(location=5) in float aMetallic','layout(location=6) in float aRoughness',
-                  'uniform highp sampler2DShadow uShadowMap','const stride=13*4',
-                  'kind,item.metallic,item.roughness']) {
-  if(!containsContract(studioShaderSource, key)) failures.push('Studio V0.6 shader packing contract missing: '+key);
+for (const key of [
+  'layout(location=5) in float aMetallic',
+  'layout(location=6) in float aRoughness',
+  'uniform highp sampler2DShadow uShadowMap',
+  'const stride=13*4',
+  'kind,item.metallic,item.roughness'
+]) {
+  if (!containsContract(studioShaderSource, key))
+    failures.push('Studio V0.6 shader packing contract missing: ' + key);
 }
-for(const key of ["low:{pixelRatio:1,shadowSize:512}",
-                  "balanced:{pixelRatio:1.5,shadowSize:1024}",
-                  "high:{pixelRatio:1.75,shadowSize:1536}"]) {
-  if(!containsContract(studioShaderSource, key)) failures.push('Studio GPU quality tier missing: '+key);
+for (const key of [
+  'low:{pixelRatio:1,shadowSize:512}',
+  'balanced:{pixelRatio:1.5,shadowSize:1024}',
+  'high:{pixelRatio:1.75,shadowSize:1536}'
+]) {
+  if (!containsContract(studioShaderSource, key))
+    failures.push('Studio GPU quality tier missing: ' + key);
 }
 // V0.7：校验 LOD 模型、本站织物纹理与采样器约定。
-for(const id of ['desk','bookshelf','chair']){
-  const highFile=join(outputDirectory,'models/studio/'+id+'.gltf');
-  const lowFile=join(outputDirectory,'models/studio/'+id+'-low.gltf');
-  if(!existsSync(lowFile)){failures.push('Studio low LOD missing: '+id);continue;}
-  try{
-    const high=JSON.parse(readFileSync(highFile,'utf8'));
-    const low=JSON.parse(readFileSync(lowFile,'utf8'));
-    if(low.nodes.length>=high.nodes.length || low.nodes.length<5)
+for (const id of ['desk', 'bookshelf', 'chair']) {
+  const highFile = join(outputDirectory, 'models/studio/' + id + '.gltf');
+  const lowFile = join(outputDirectory, 'models/studio/' + id + '-low.gltf');
+  if (!existsSync(lowFile)) {
+    failures.push('Studio low LOD missing: ' + id);
+    continue;
+  }
+  try {
+    const high = JSON.parse(readFileSync(highFile, 'utf8'));
+    const low = JSON.parse(readFileSync(lowFile, 'utf8'));
+    if (low.nodes.length >= high.nodes.length || low.nodes.length < 5)
       throw new Error('LOD node count must be reduced');
-    if(low.meshes.length!==high.meshes.length ||
-       low.buffers[0].byteLength!==high.buffers[0].byteLength)
+    if (
+      low.meshes.length !== high.meshes.length ||
+      low.buffers[0].byteLength !== high.buffers[0].byteLength
+    )
       throw new Error('Unexpected LOD buffer structure');
-    for(const node of low.nodes)
-      if(node.mesh===undefined || !low.meshes[node.mesh])
+    for (const node of low.nodes)
+      if (node.mesh === undefined || !low.meshes[node.mesh])
         throw new Error('Invalid LOD mesh index');
-  }catch(error){failures.push('Invalid Studio LOD '+id+': '+String(error));}
+  } catch (error) {
+    failures.push('Invalid Studio LOD ' + id + ': ' + String(error));
+  }
 }
-for(const name of ['fabric-albedo.svg','fabric-roughness.svg']){
-  const path=join(outputDirectory,'textures/studio',name);
-  if(!existsSync(path)){failures.push('Studio fabric texture missing: '+name);continue;}
-  const svg=readFileSync(path,'utf8');
-  if(!svg.includes('xmlns="http://www.w3.org/2000/svg"')||
-     svg.includes('<script')||svg.includes('href="https:')||svg.includes('href="http:'))
-    failures.push('Unsafe fabric texture: '+name);
+for (const name of ['fabric-albedo.svg', 'fabric-roughness.svg']) {
+  const path = join(outputDirectory, 'textures/studio', name);
+  if (!existsSync(path)) {
+    failures.push('Studio fabric texture missing: ' + name);
+    continue;
+  }
+  const svg = readFileSync(path, 'utf8');
+  if (
+    !svg.includes('xmlns="http://www.w3.org/2000/svg"') ||
+    svg.includes('<script') ||
+    svg.includes('href="https:') ||
+    svg.includes('href="http:')
+  )
+    failures.push('Unsafe fabric texture: ' + name);
 }
-for(const contract of [
+for (const contract of [
   "const meshLevels={high:buildLevel('high'),low:buildLevel('low')}",
   'graphics.count=meshLevels[currentLOD].length/13',
-  "const BENCHMARK_MS=5000",
+  'const BENCHMARK_MS=5000',
   'shadowDirty=true',
   'requestAnimationFrame(step)',
   'uniform sampler2D uWalnutAlbedo, uWalnutRoughness, uFabricAlbedo, uFabricRoughness',
   'gl.uniform1i(uniforms.fabricAlbedo,3)'
-]){
-  if(!containsContract(studioShaderSource, contract))
-    failures.push('Missing Studio V0.7 shader/runtime contract: '+contract);
+]) {
+  if (!containsContract(studioShaderSource, contract))
+    failures.push('Missing Studio V0.7 shader/runtime contract: ' + contract);
 }
-const studioUI=readFileSync('src/pages/studio/dev/index.astro','utf8');
-if(!studioUI.includes('data-studio-benchmark') ||
-   !studioUI.includes('data-studio-benchmark-status'))
+const studioUI = readFileSync('src/pages/studio/dev/index.astro', 'utf8');
+if (
+  !studioUI.includes('data-studio-benchmark') ||
+  !studioUI.includes('data-studio-benchmark-status')
+)
   failures.push('Missing Studio V0.7 benchmark controls');
 
 // V0.8：GPU 性能统计按需启动，与 CPU/rAF 计时独立。
-const gpuTimerSource=readFileSync('src/scripts/studio-gpu-timer.ts','utf8');
-for(const contract of ['EXT_disjoint_timer_query_webgl2','GPU_DISJOINT_EXT','QUERY_RESULT_AVAILABLE',
-                       'TIME_ELAPSED_EXT','waiting.length>=8']){
-  if(!containsContract(gpuTimerSource, contract))failures.push('Studio GPU timing safety contract missing: '+contract);
+const gpuTimerSource = readFileSync('src/scripts/studio-gpu-timer.ts', 'utf8');
+for (const contract of [
+  'EXT_disjoint_timer_query_webgl2',
+  'GPU_DISJOINT_EXT',
+  'QUERY_RESULT_AVAILABLE',
+  'TIME_ELAPSED_EXT',
+  'waiting.length>=8'
+]) {
+  if (!containsContract(gpuTimerSource, contract))
+    failures.push('Studio GPU timing safety contract missing: ' + contract);
 }
-for(const contract of ["createStudioGpuTimer(gl)","gpuTimer.start()","gpuTimer.stop()",
-                       'gpuTimer.poll()','gpuTimer.results()','gpuTimer.dispose()',
-                       'modelFetchAndParseMs','gl.drawArrays(gl.TRIANGLES,0,graphics.count)']){
-  if(!containsContract(studioShaderSource, contract))failures.push('Studio V0.8 telemetry missing: '+contract);
+for (const contract of [
+  'createStudioGpuTimer(gl)',
+  'gpuTimer.start()',
+  'gpuTimer.stop()',
+  'gpuTimer.poll()',
+  'gpuTimer.results()',
+  'gpuTimer.dispose()',
+  'modelFetchAndParseMs',
+  'gl.drawArrays(gl.TRIANGLES,0,graphics.count)'
+]) {
+  if (!containsContract(studioShaderSource, contract))
+    failures.push('Studio V0.8 telemetry missing: ' + contract);
 }
-if(!containsContract(studioShaderSource, 'V0.8 冷暖光细节'))
+if (!containsContract(studioShaderSource, 'V0.8 冷暖光细节'))
   failures.push('Studio V0.8 night-scene details missing');
-const chairAsset=join(outputDirectory,'models/studio/chair.gltf');
-if(existsSync(chairAsset)) {
-  const chair=JSON.parse(readFileSync(chairAsset,'utf8'));
-  const fine=chair.meshes?.find(mesh=>mesh.name==='rounded-cushion');
-  const accessor=chair.accessors?.[fine?.primitives?.[0]?.attributes?.POSITION];
-  if(!fine||!accessor||accessor.count<500)
+const chairAsset = join(outputDirectory, 'models/studio/chair.gltf');
+if (existsSync(chairAsset)) {
+  const chair = JSON.parse(readFileSync(chairAsset, 'utf8'));
+  const fine = chair.meshes?.find((mesh) => mesh.name === 'rounded-cushion');
+  const accessor = chair.accessors?.[fine?.primitives?.[0]?.attributes?.POSITION];
+  if (!fine || !accessor || accessor.count < 500)
     failures.push('Studio V0.6 rounded upholstery mesh missing');
-  for(const name of ['Seat cushion','Back cushion']) {
-    const node=chair.nodes?.find(node=>node.name===name);
-    if(!node||chair.meshes[node.mesh]?.name!=='rounded-cushion')
-      failures.push('Studio '+name+' is not using rounded mesh');
+  for (const name of ['Seat cushion', 'Back cushion']) {
+    const node = chair.nodes?.find((node) => node.name === name);
+    if (!node || chair.meshes[node.mesh]?.name !== 'rounded-cushion')
+      failures.push('Studio ' + name + ' is not using rounded mesh');
   }
 }
-
 
 for (const asset of studioAssets.slice(1)) {
-  const name=join(outputDirectory,asset);
-  if(existsSync(name)) {
-    const svg=readFileSync(name,'utf8');
-    if(!svg.includes('xmlns="http://www.w3.org/2000/svg"')||
-       /<script\b|href\s*=\s*["']https?:/i.test(svg))
-      failures.push('Studio texture must remain local and script-free: '+asset);
+  const name = join(outputDirectory, asset);
+  if (existsSync(name)) {
+    const svg = readFileSync(name, 'utf8');
+    if (
+      !svg.includes('xmlns="http://www.w3.org/2000/svg"') ||
+      /<script\b|href\s*=\s*["']https?:/i.test(svg)
+    )
+      failures.push('Studio texture must remain local and script-free: ' + asset);
   }
 }
-
 
 // 历史文件完整性由 verify-legacy.mjs 负责；这里检查对应页面和兼容路径。
 const legacyManifest = JSON.parse(readFileSync('scripts/legacy-manifest.json', 'utf8'));
@@ -255,45 +350,97 @@ const articleUrls = new Set();
 for (const filename of htmlFiles) {
   const html = readFileSync(filename, 'utf8');
   const filenameFromRoot = relative(outputDirectory, filename).split(sep).join('/');
-  const route = filenameFromRoot === 'index.html'
-    ? '/'
-    : filenameFromRoot.endsWith('/index.html')
-      ? '/' + filenameFromRoot.slice(0, -'index.html'.length)
-      : '/' + filenameFromRoot;
+  const route =
+    filenameFromRoot === 'index.html'
+      ? '/'
+      : filenameFromRoot.endsWith('/index.html')
+        ? '/' + filenameFromRoot.slice(0, -'index.html'.length)
+        : '/' + filenameFromRoot;
   const pageUrl = new URL(route, siteOrigin);
 
   if (route === '/') {
     if (!/<html\b[^>]*data-theme="dark"/.test(html)) {
       failures.push('Homepage must default to the dark reading theme');
     }
-    if (html.includes('href="/links/"') || /href="https?:\/\/(?:www\.)?(?:travellings\.cn|foreverblog\.cn)\//i.test(html)) {
+    if (
+      html.includes('href="/links/"') ||
+      /href="https?:\/\/(?:www\.)?(?:travellings\.cn|foreverblog\.cn)\//i.test(html)
+    ) {
       failures.push('Homepage must not surface blogroll or webring links');
     }
-    const homeScreens = [...html.matchAll(/data-home-screen="([^"]+)"/g)].map(match => match[1]);
-    if (homeScreens.join(',') !== 'intro,recent') failures.push('Homepage must contain exactly the intro and recent screens');
-    if ((html.match(/class="landing-feed-item"/g) ?? []).length > 4) failures.push('Homepage must show at most four recent articles');
-    if (!html.includes('id="recent"') || !html.includes('href="#recent"') || !html.includes('data-home-clock') || !html.includes('data-home-words')) failures.push('Missing two-screen homepage controls');
-    if (!existsSync(join(outputDirectory, 'patterns/basketball-doodles.svg'))) failures.push('Missing homepage pattern');
-    for (const href of ['/archives/', '/archives/#blog-search', '/categories/', '/tags/', '/words/', '/about/']) {
+    const homeScreens = [...html.matchAll(/data-home-screen="([^"]+)"/g)].map((match) => match[1]);
+    if (homeScreens.join(',') !== 'intro,recent')
+      failures.push('Homepage must contain exactly the intro and recent screens');
+    if ((html.match(/class="landing-feed-item"/g) ?? []).length > 4)
+      failures.push('Homepage must show at most four recent articles');
+    if (
+      !html.includes('id="recent"') ||
+      !html.includes('href="#recent"') ||
+      !html.includes('data-home-clock') ||
+      !html.includes('data-home-words')
+    )
+      failures.push('Missing two-screen homepage controls');
+    if (!existsSync(join(outputDirectory, 'patterns/basketball-doodles.svg')))
+      failures.push('Missing homepage pattern');
+    for (const href of [
+      '/archives/',
+      '/archives/#blog-search',
+      '/categories/',
+      '/tags/',
+      '/words/',
+      '/about/'
+    ]) {
       if (!html.includes(`href="${href}"`)) failures.push(`Missing homepage entry point: ${href}`);
     }
   }
 
   if (/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(route)) {
-    for (const marker of ['data-reading-article','data-reading-content','data-article-toc','data-reading-progress','data-image-dialog','article-neighbors']) {
-      if (!html.includes(marker)) failures.push('Missing reading UI '+marker+' in '+route);
+    for (const marker of [
+      'data-reading-article',
+      'data-reading-content',
+      'data-article-toc',
+      'data-reading-progress',
+      'data-image-dialog',
+      'article-neighbors'
+    ]) {
+      if (!html.includes(marker)) failures.push('Missing reading UI ' + marker + ' in ' + route);
     }
   }
-  if (route === '/archives/' && (!html.includes('id="blog-search"') || !html.includes('data-archive-entry') || !html.includes('reading-timeline'))) failures.push('Missing archive full-text search UI');
-  if (route === '/blog/' && (html.includes('id="blog-article-list"') || html.includes('reading-library'))) failures.push('Old article library must only redirect');
-  if (route === '/' && (html.includes('class="nav-more"') || html.includes('href="/blog/"') || html.includes('href="/projects/"') || html.includes('href="/lab/"') || html.includes('href="/studio/legacy/"'))) failures.push('Homepage navigation must be simplified');
-  if (route === '/about/') for (const href of ['/projects/', '/lab/', '/studio/legacy/']) if (!html.includes('href="'+href+'"')) failures.push('Missing About destination '+href);
-  if (route === '/about/' && !html.includes('href="/licenses/stalux-MIT.txt"')) failures.push('Missing published third-party license');
+  if (
+    route === '/archives/' &&
+    (!html.includes('id="blog-search"') ||
+      !html.includes('data-archive-entry') ||
+      !html.includes('reading-timeline'))
+  )
+    failures.push('Missing archive full-text search UI');
+  if (
+    route === '/blog/' &&
+    (html.includes('id="blog-article-list"') || html.includes('reading-library'))
+  )
+    failures.push('Old article library must only redirect');
+  if (
+    route === '/' &&
+    (html.includes('class="nav-more"') ||
+      html.includes('href="/blog/"') ||
+      html.includes('href="/projects/"') ||
+      html.includes('href="/lab/"') ||
+      html.includes('href="/studio/legacy/"'))
+  )
+    failures.push('Homepage navigation must be simplified');
+  if (route === '/about/')
+    for (const href of ['/projects/', '/lab/', '/studio/legacy/'])
+      if (!html.includes('href="' + href + '"')) failures.push('Missing About destination ' + href);
+  if (route === '/about/' && !html.includes('href="/licenses/stalux-MIT.txt"'))
+    failures.push('Missing published third-party license');
   if (route === '/tags/' && !html.includes('data-tag-cloud')) failures.push('Missing tag cloud');
-  if (route === '/words/' && (!html.includes('reading-words') || !html.includes('随想'))) failures.push('Missing one-liner page');
-  if (route === '/about/' && !html.includes('data-publication-activity')) failures.push('Missing real publication activity');
-  if (route === '/projects/' && !html.includes('reading-project-card')) failures.push('Missing new project grid');
-  if (route === '/archives/' && !html.includes('reading-timeline')) failures.push('Missing archive timeline');
+  if (route === '/words/' && (!html.includes('reading-words') || !html.includes('随想')))
+    failures.push('Missing one-liner page');
+  if (route === '/about/' && !html.includes('data-publication-activity'))
+    failures.push('Missing real publication activity');
+  if (route === '/projects/' && !html.includes('reading-project-card'))
+    failures.push('Missing new project grid');
+  if (route === '/archives/' && !html.includes('reading-timeline'))
+    failures.push('Missing archive timeline');
   if (route === '/studio/legacy/' && !html.includes('href="/">返回博客首页</a>')) {
     failures.push('Legacy Studio is missing its return link to the blog');
   }
@@ -304,12 +451,19 @@ for (const filename of htmlFiles) {
     const approvedProjectExternalLinks = new Set(['https://github.com/Xleia']);
     for (const match of html.matchAll(/\bhref="([^"]+)"/g)) {
       let target;
-      try { target = new URL(match[1].replaceAll('&amp;', '&'), pageUrl); }
-      catch { continue; } // 非法 URL 由下方通用链接检查报告。
-      if ((target.protocol === 'https:' || target.protocol === 'http:') &&
-          target.origin !== siteOrigin &&
-          !approvedProjectExternalLinks.has(target.href)) {
-        failures.push(`Unapproved external URL on project detail page ${route}; review publication safety first.`);
+      try {
+        target = new URL(match[1].replaceAll('&amp;', '&'), pageUrl);
+      } catch {
+        continue;
+      } // 非法 URL 由下方通用链接检查报告。
+      if (
+        (target.protocol === 'https:' || target.protocol === 'http:') &&
+        target.origin !== siteOrigin &&
+        !approvedProjectExternalLinks.has(target.href)
+      ) {
+        failures.push(
+          `Unapproved external URL on project detail page ${route}; review publication safety first.`
+        );
       }
     }
   }
@@ -318,12 +472,27 @@ for (const filename of htmlFiles) {
   if (!html.includes('<meta name="description"')) failures.push(`Missing description: ${route}`);
 
   const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
-  const canonicalAliases = { ...legacyAliases, '/studio/': '/', '/studio/room/': '/', '/studio/visual/': '/', '/studio/sketch/': '/' };
+  const canonicalAliases = {
+    ...legacyAliases,
+    '/studio/': '/',
+    '/studio/room/': '/',
+    '/studio/visual/': '/',
+    '/studio/sketch/': '/'
+  };
   const expectedCanonical = new URL(canonicalAliases[route] ?? route, siteOrigin).href;
-  if (!Object.hasOwn(canonicalAliases, route) && !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)) indexableUrls.add(pageUrl.href);
+  if (
+    !Object.hasOwn(canonicalAliases, route) &&
+    !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)
+  )
+    indexableUrls.add(pageUrl.href);
   if (/^\/\d{4}\/\d{2}\/\d{2}\/[^/]+\/$/.test(route)) articleUrls.add(pageUrl.href);
   if (Object.hasOwn(legacyAliases, route)) {
-    if (!html.includes('http-equiv="refresh"') || !html.includes('noindex, follow') || !html.includes(expectedCanonical)) failures.push('Invalid legacy redirect: ' + route);
+    if (
+      !html.includes('http-equiv="refresh"') ||
+      !html.includes('noindex, follow') ||
+      !html.includes(expectedCanonical)
+    )
+      failures.push('Invalid legacy redirect: ' + route);
   }
   if (!canonicalMatch || canonicalMatch[1] !== expectedCanonical) {
     failures.push(`Unexpected canonical in ${route}: ${canonicalMatch?.[1] ?? 'missing'}`);
@@ -333,8 +502,12 @@ for (const filename of htmlFiles) {
     const rawLink = match[1];
     if (rawLink.startsWith('#') || /^(?:mailto:|tel:|data:|javascript:)/i.test(rawLink)) continue;
     let target;
-    try { target = new URL(rawLink.replaceAll('&amp;', '&'), pageUrl); }
-    catch { failures.push(`Invalid URL in ${route}: ${rawLink}`); continue; }
+    try {
+      target = new URL(rawLink.replaceAll('&amp;', '&'), pageUrl);
+    } catch {
+      failures.push(`Invalid URL in ${route}: ${rawLink}`);
+      continue;
+    }
     if (target.origin !== siteOrigin) continue;
     const targetFile = outputPath(target.pathname);
     if (!targetFile || !existsSync(targetFile)) {
@@ -345,50 +518,80 @@ for (const filename of htmlFiles) {
 
 // 对照实际生成的 HTML 页面，校验 Sitemap、RSS、搜索索引和旧 XML 的 URL 集合。
 function readArtifact(path) {
-  if (!existsSync(join(outputDirectory,path))) {
-    failures.push('Missing discovery artifact: '+path);
+  if (!existsSync(join(outputDirectory, path))) {
+    failures.push('Missing discovery artifact: ' + path);
     return '';
   }
-  return readFileSync(join(outputDirectory,path),'utf8');
+  return readFileSync(join(outputDirectory, path), 'utf8');
 }
 function unescapeXml(text) {
-  return text.replace(/&(?:amp|lt|gt|quot|apos);/g, token => ({
-    '&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",
-  })[token]);
+  return text.replace(
+    /&(?:amp|lt|gt|quot|apos);/g,
+    (token) =>
+      ({
+        '&amp;': '&',
+        '&lt;': '<',
+        '&gt;': '>',
+        '&quot;': '"',
+        '&apos;': "'"
+      })[token]
+  );
 }
 function valuesOf(xml, pattern) {
-  return [...xml.matchAll(pattern)].map(match => unescapeXml(match[1]));
+  return [...xml.matchAll(pattern)].map((match) => unescapeXml(match[1]));
 }
 function sameInventory(label, actual, expected) {
   const values = new Set(actual);
-  if (values.size !== actual.length) failures.push(label+' contains duplicate URLs');
-  for (const url of expected) if (!values.has(url)) failures.push(label+' missing '+url);
-  for (const url of values) if (!expected.has(url)) failures.push(label+' unexpected '+url);
+  if (values.size !== actual.length) failures.push(label + ' contains duplicate URLs');
+  for (const url of expected) if (!values.has(url)) failures.push(label + ' missing ' + url);
+  for (const url of values) if (!expected.has(url)) failures.push(label + ' unexpected ' + url);
 }
 const sitemap = readArtifact('sitemap.xml');
-if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) failures.push('Invalid sitemap root');
+if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'))
+  failures.push('Invalid sitemap root');
 sameInventory('Sitemap', valuesOf(sitemap, /<loc>([^<]+)<\/loc>/g), indexableUrls);
 const rss = readArtifact('rss.xml');
-if (!rss.includes('<rss version="2.0"') || !rss.includes('rel="self"')) failures.push('Invalid RSS root or self-link');
+if (!rss.includes('<rss version="2.0"') || !rss.includes('rel="self"'))
+  failures.push('Invalid RSS root or self-link');
 sameInventory('RSS', valuesOf(rss, /<guid isPermaLink="true">([^<]+)<\/guid>/g), articleUrls);
 try {
   const records = JSON.parse(readArtifact('search-index.json'));
   if (!Array.isArray(records)) throw new Error('Expected an array');
   for (const record of records) {
-    if (!record || typeof record.path !== 'string' || typeof record.title !== 'string' ||
-        typeof record.text !== 'string' || !record.text.trim()) throw new Error('Invalid search record');
+    if (
+      !record ||
+      typeof record.path !== 'string' ||
+      typeof record.title !== 'string' ||
+      typeof record.text !== 'string' ||
+      !record.text.trim()
+    )
+      throw new Error('Invalid search record');
   }
-  sameInventory('Search index', records.map(record => new URL(record.path,siteOrigin).href),articleUrls);
-} catch(error) { failures.push('Invalid search index: '+String(error)); }
+  sameInventory(
+    'Search index',
+    records.map((record) => new URL(record.path, siteOrigin).href),
+    articleUrls
+  );
+} catch (error) {
+  failures.push('Invalid search index: ' + String(error));
+}
 const legacySearch = readArtifact('local-search.xml');
 const legacySearchAlias = readArtifact('xml/local-search.xml');
-if (legacySearch !== legacySearchAlias || !legacySearch.includes('<search>')) failures.push('Invalid legacy search feed');
-sameInventory('Legacy search', valuesOf(legacySearch, /<url>([^<]+)<\/url>/g).map(path => new URL(path,siteOrigin).href), articleUrls);
-if (!readArtifact('robots.txt').includes('Sitemap: '+siteOrigin+'/sitemap.xml')) failures.push('Missing robots sitemap directive');
+if (legacySearch !== legacySearchAlias || !legacySearch.includes('<search>'))
+  failures.push('Invalid legacy search feed');
+sameInventory(
+  'Legacy search',
+  valuesOf(legacySearch, /<url>([^<]+)<\/url>/g).map((path) => new URL(path, siteOrigin).href),
+  articleUrls
+);
+if (!readArtifact('robots.txt').includes('Sitemap: ' + siteOrigin + '/sitemap.xml'))
+  failures.push('Missing robots sitemap directive');
 
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log(`Static site verified: ${htmlFiles.length} HTML pages, ${expectedRoutes.length} required routes, canonical URLs and local links.`);
+  console.log(
+    `Static site verified: ${htmlFiles.length} HTML pages, ${expectedRoutes.length} required routes, canonical URLs and local links.`
+  );
 }

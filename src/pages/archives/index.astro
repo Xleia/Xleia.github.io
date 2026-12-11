@@ -7,15 +7,42 @@ import ArchiveTimeline from '../../components/ArchiveTimeline.astro';
 const articles = await getPublishedArticles();
 const categories = getCategories(articles);
 ---
+
 <BaseLayout title="文章" description="Xleia 的全部文章，按时间浏览与全文搜索。">
-  <PageHeading eyebrow="ARCHIVE / 时间轴" title="文章归档" description={`共计 ${articles.length} 篇文章，按发布时间浏览`} />
+  <PageHeading
+    eyebrow="ARCHIVE / 时间轴"
+    title="文章归档"
+    description={`共计 ${articles.length} 篇文章，按发布时间浏览`}
+  />
   <section class="archive-search-panel" aria-label="文章搜索">
     <div class="archive-controls reading-search" role="search" aria-label="筛选文章">
       <label class="reading-search-keyword">
         <span>全文搜索</span>
-        <span class="reading-input-wrap"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="blog-search" type="search" placeholder="搜索标题、正文、分类或标签" autocomplete="off" /></span>
+        <span class="reading-input-wrap"
+          ><svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+            ><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg
+          ><input
+            id="blog-search"
+            type="search"
+            placeholder="搜索标题、正文、分类或标签"
+            autocomplete="off"
+          /></span
+        >
       </label>
-      <label><span>分类</span><select id="blog-category"><option value="">全部分类</option>{categories.map(category => <option value={category.slug}>{category.slug}</option>)}</select></label>
+      <label
+        ><span>分类</span><select id="blog-category"
+          ><option value="">全部分类</option>{
+            categories.map((category) => <option value={category.slug}>{category.slug}</option>)
+          }</select
+        ></label
+      >
     </div>
     <p id="blog-search-status" class="reading-search-status" role="status" aria-live="polite"></p>
     <p id="blog-count" class="archive-count" aria-live="polite">共 {articles.length} 篇文章</p>
@@ -30,7 +57,9 @@ const categories = getCategories(articles);
   const category = document.querySelector<HTMLSelectElement>('#blog-category');
   const count = document.querySelector<HTMLElement>('#blog-count');
   const status = document.querySelector<HTMLElement>('#blog-search-status');
-  const entries = Array.from(document.querySelectorAll<HTMLElement>('.reading-timeline [data-archive-entry]'));
+  const entries = Array.from(
+    document.querySelectorAll<HTMLElement>('.reading-timeline [data-archive-entry]')
+  );
   const empty = document.querySelector<HTMLElement>('#blog-empty');
   let index: Map<string, string> | undefined;
   let loading: Promise<void> | undefined;
@@ -44,15 +73,16 @@ const categories = getCategories(articles);
       const metadata = entry.dataset.search ?? '';
       const body = index?.get(entry.dataset.path ?? '') ?? '';
       const topics: string[] = JSON.parse(entry.dataset.categories ?? '[]');
-      const matches = matchesSearch(metadata + ' ' + body, query)
-        && (!selectedCategory || topics.includes(selectedCategory));
+      const matches =
+        matchesSearch(metadata + ' ' + body, query) &&
+        (!selectedCategory || topics.includes(selectedCategory));
       entry.hidden = !matches;
       if (matches) visible++;
     }
-    document.querySelectorAll<HTMLElement>('.reading-timeline .timeline-month').forEach(month => {
+    document.querySelectorAll<HTMLElement>('.reading-timeline .timeline-month').forEach((month) => {
       month.hidden = !month.querySelector('[data-archive-entry]:not([hidden])');
     });
-    document.querySelectorAll<HTMLElement>('.reading-timeline .timeline-year').forEach(year => {
+    document.querySelectorAll<HTMLElement>('.reading-timeline .timeline-year').forEach((year) => {
       const matching = year.querySelectorAll('[data-archive-entry]:not([hidden])').length;
       year.hidden = matching === 0;
       const total = year.querySelector<HTMLElement>('[data-year-count]');
@@ -67,21 +97,30 @@ const categories = getCategories(articles);
     if (index || loading) return;
     if (status) status.textContent = '正在加载正文索引，当前先按标题、分类和标签筛选…';
     loading = fetch('/search-index.json', { credentials: 'same-origin' })
-      .then(response => {
+      .then((response) => {
         if (!response.ok) throw new Error('Search index unavailable');
         return response.json() as Promise<SearchRecord[]>;
       })
-      .then(records => {
-        if (!Array.isArray(records) || records.some(record => typeof record.path !== 'string' || typeof record.text !== 'string')) {
+      .then((records) => {
+        if (
+          !Array.isArray(records) ||
+          records.some(
+            (record) => typeof record.path !== 'string' || typeof record.text !== 'string'
+          )
+        ) {
           throw new Error('Invalid search index');
         }
-        index = new Map(records.map(record => [record.path, record.text]));
+        index = new Map(records.map((record) => [record.path, record.text]));
         if (status) status.textContent = '全文搜索已启用。';
       })
       .catch(() => {
-        if (status) status.textContent = '正文索引加载失败，仍可搜索标题、分类及标签；再次输入可重试。';
+        if (status)
+          status.textContent = '正文索引加载失败，仍可搜索标题、分类及标签；再次输入可重试。';
       })
-      .finally(() => { loading = undefined; applyFilter(); });
+      .finally(() => {
+        loading = undefined;
+        applyFilter();
+      });
   }
 
   function onInput() {

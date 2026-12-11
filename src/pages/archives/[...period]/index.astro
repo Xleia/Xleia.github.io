@@ -6,16 +6,30 @@ import { getPublishedArticles, articleDate, type Article } from '../../../utils/
 import { archivePeriods, archivePath } from '../../../utils/archive';
 export async function getStaticPaths() {
   const articles = await getPublishedArticles();
-  return archivePeriods(articles).map(period => ({
+  return archivePeriods(articles).map((period) => ({
     params: { period },
-    props: { period, articles: articles.filter(article => articleDate(article).startsWith(period.replace('/', '-'))) },
+    props: {
+      period,
+      articles: articles.filter((article) =>
+        articleDate(article).startsWith(period.replace('/', '-'))
+      )
+    }
   }));
 }
-interface Props { period: string; articles: Article[] }
+interface Props {
+  period: string;
+  articles: Article[];
+}
 const { period, articles } = Astro.props;
 const label = period.replace('/', ' 年 ') + (period.includes('/') ? ' 月' : ' 年');
 ---
-<BaseLayout title={label+'归档'} description={label+'的技术文章归档'}>
-  <PageHeading eyebrow="ARCHIVE" title={label+'归档'} description={`共 ${articles.length} 篇文章`} back={{ label:'← 全部归档',href:'/archives/' }} />
+
+<BaseLayout title={label + '归档'} description={label + '的技术文章归档'}>
+  <PageHeading
+    eyebrow="ARCHIVE"
+    title={label + '归档'}
+    description={`共 ${articles.length} 篇文章`}
+    back={{ label: '← 全部归档', href: '/archives/' }}
+  />
   <ArchiveTimeline articles={articles} />
 </BaseLayout>

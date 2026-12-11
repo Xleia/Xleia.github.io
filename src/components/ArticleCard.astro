@@ -2,9 +2,14 @@
 // 分类和标签详情使用的文章摘要卡片：展示日期、主题、摘要及相关分类标签，并链接到原文章。
 import { articleDate, getArticlePath, groupPath, type Article } from '../utils/blog';
 import { articleSummary } from '../utils/discovery';
-interface Props { article: Article; categories?: string[]; tags?: string[] }
+interface Props {
+  article: Article;
+  categories?: string[];
+  tags?: string[];
+}
 const { article, categories = [], tags = [] } = Astro.props;
 ---
+
 <article class="reading-card post-preview">
   <div class="post-preview-meta">
     <time datetime={articleDate(article)}>{articleDate(article)}</time>
@@ -14,9 +19,25 @@ const { article, categories = [], tags = [] } = Astro.props;
   <p class="post-preview-description">{articleSummary(article)}</p>
   <footer class="post-preview-footer">
     <div class="reading-chip-list">
-      {categories.map(category => <a class="reading-chip category-chip" href={groupPath('categories', category)}>{category}</a>)}
-      {tags.slice(0,4).map(tag => <a class="reading-chip" href={groupPath('tags', tag)}>#{tag}</a>)}
+      {
+        categories.map((category) => (
+          <a class="reading-chip category-chip" href={groupPath('categories', category)}>
+            {category}
+          </a>
+        ))
+      }
+      {
+        tags.slice(0, 4).map((tag) => (
+          <a class="reading-chip" href={groupPath('tags', tag)}>
+            #{tag}
+          </a>
+        ))
+      }
     </div>
-    <a class="post-preview-more" href={getArticlePath(article)} aria-label={'阅读全文：'+article.data.title}>阅读全文 <span aria-hidden="true">↗</span></a>
+    <a
+      class="post-preview-more"
+      href={getArticlePath(article)}
+      aria-label={'阅读全文：' + article.data.title}>阅读全文 <span aria-hidden="true">↗</span></a
+    >
   </footer>
 </article>

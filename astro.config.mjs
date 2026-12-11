@@ -7,5 +7,5 @@ export default defineConfig({
   site: 'https://xleia.github.io',
   output: 'static',
   trailingSlash: 'always',
-  integrations: [react()],
+  integrations: [react()]
 });

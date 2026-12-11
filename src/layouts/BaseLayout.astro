@@ -14,7 +14,13 @@ interface Props {
   home?: boolean;
 }
 
-const { title, description = SITE.description, canonicalPath, noindex = false, home = false } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  canonicalPath,
+  noindex = false,
+  home = false
+} = Astro.props;
 const pageTitle = home ? SITE.name : `${title} · ${SITE.name}`;
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toString();
 ---
@@ -47,8 +53,7 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toSt
         } catch {
           // 隐私模式或受限浏览器可能禁止访问本地存储，此时使用默认深色主题。
         }
-        document.documentElement.dataset.theme =
-          saved === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
       })();
     </script>
   </head>
