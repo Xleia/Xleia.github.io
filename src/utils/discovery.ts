@@ -1,7 +1,7 @@
 // 静态发现能力：为文章摘要、全文搜索、RSS 与旧版 XML 搜索提供通用数据和编码方法。
 import { SITE } from '../data/site';
-import { getPublishedArticles, getArticlePath, getCategories, getTags, type Article } from './blog';
-import { normalizeSearch } from './search';
+import { getPublishedArticles, getArticlePath, getCategories, getTags, articleDate, type Article } from './blog';
+import { normalizeSearch, type SearchRecord } from './search';
 
 export const absoluteUrl = (path: string) => new URL(path, SITE.url).href;
 
@@ -37,7 +37,7 @@ export function articleSummary(article: Article): string {
 }
 
 /** 仅索引已发布文章，收集标题、正文、分类、标签和摘要，并统一字符格式。 */
-export async function getSearchRecords() {
+export async function getSearchRecords(): Promise<SearchRecord[]> {
   const articles = await getPublishedArticles();
   const categories = getCategories(articles);
   const tags = getTags(articles);
@@ -48,6 +48,8 @@ export async function getSearchRecords() {
     return {
       path,
       title: article.data.title,
+      date: articleDate(article),
+      summary: articleSummary(article),
       text: normalizeSearch(
         [
           article.data.title,

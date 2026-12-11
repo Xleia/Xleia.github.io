@@ -384,7 +384,6 @@ for (const filename of htmlFiles) {
       failures.push('Missing homepage pattern');
     for (const href of [
       '/archives/',
-      '/archives/#blog-search',
       '/categories/',
       '/tags/',
       '/words/',
@@ -406,13 +405,29 @@ for (const filename of htmlFiles) {
       if (!html.includes(marker)) failures.push('Missing reading UI ' + marker + ' in ' + route);
     }
   }
+  // 搜索弹窗必须随公共布局提供；归档页仅显示时间轴，不再包含内联搜索表单。
+  if (html.includes('id="site-header"')) {
+    for (const marker of [
+      'data-search-open',
+      'data-site-search',
+      'data-search-input',
+      'data-search-results',
+      'data-theme-toggle',
+      'theme-icon-sun',
+      'theme-icon-moon'
+    ]) {
+      if (!html.includes(marker)) failures.push('Missing global header/search UI: ' + route + ' ' + marker);
+    }
+  }
   if (
     route === '/archives/' &&
-    (!html.includes('id="blog-search"') ||
-      !html.includes('data-archive-entry') ||
-      !html.includes('reading-timeline'))
+    (!html.includes('reading-timeline') ||
+      html.includes('class="archive-search-panel"') ||
+      html.includes('id="blog-search"') ||
+      html.includes('id="blog-category"') ||
+      html.includes('data-archive-entry'))
   )
-    failures.push('Missing archive full-text search UI');
+    failures.push('Archive must show the timeline without inline search controls');
   if (
     route === '/blog/' &&
     (html.includes('id="blog-article-list"') || html.includes('reading-library'))
@@ -562,6 +577,8 @@ try {
       !record ||
       typeof record.path !== 'string' ||
       typeof record.title !== 'string' ||
+      typeof record.date !== 'string' ||
+      typeof record.summary !== 'string' ||
       typeof record.text !== 'string' ||
       !record.text.trim()
     )

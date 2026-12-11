@@ -45,7 +45,7 @@ draft: false
 
 ## 博客功能
 
-全部文章及全文搜索：/archives/（/blog/ 保留兼容跳转）；RSS：/rss.xml；Sitemap：/sitemap.xml。保留旧文章 URL、归档、分类和标签；旧分页跳转至完整列表。所有发现索引仅包含已发布文章。
+全部文章：/archives/（/blog/ 保留兼容跳转）；全文搜索：任意普通页面的顶部搜索按钮（Ctrl/Command + K）；RSS：/rss.xml；Sitemap：/sitemap.xml。保留旧文章 URL、归档、分类和标签；旧分页跳转至完整列表。所有发现索引仅包含已发布文章。
 
 ## 部署与回滚
 

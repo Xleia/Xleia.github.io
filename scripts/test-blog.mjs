@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { matchesSearch } from '../src/utils/search.ts';
+import { matchesSearch, searchArticles, isSearchRecord } from '../src/utils/search.ts';
 const dir = 'src/content/blog/__p0_regression';
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 function run(...args) {
@@ -10,10 +10,10 @@ function run(...args) {
   assert.equal(result.status, 0, args.join(' ') + ' failed');
 }
 // 先执行独立的时钟测试，确保后台暂停与恢复正常。
-const clockTest = spawnSync(process.execPath, ['--test', 'scripts/test-visible-clock.mjs'], {
+const clockTest = spawnSync(process.execPath, ['--test', 'scripts/test-visible-clock.mjs', 'scripts/test-site-search.mjs'], {
   stdio: 'inherit'
 });
-assert.equal(clockTest.status, 0, 'Visible clock test failed');
+assert.equal(clockTest.status, 0, 'Clock or site search test failed');
 if (existsSync(dir)) throw new Error('Regression fixture directory already exists: ' + dir);
 mkdirSync(dir);
 try {
@@ -71,6 +71,8 @@ try {
   const records = JSON.parse(readFileSync('dist/search-index.json', 'utf8'));
   const record = records.find((entry) => entry.path === url);
   assert(record, 'Published article missing from index');
+  assert(records.every(isSearchRecord), 'Invalid search result display metadata');
+  assert(searchArticles(records, 'P1BodyOnlyNeedle 全文搜索专用标识').some((item) => item.path === url), 'Global search missed body-only article');
   assert(!matchesSearch(record.title, 'P1BodyOnlyNeedle'), 'Body-only keyword is in title');
   assert(
     matchesSearch(record.text, 'P1BodyOnlyNeedle 全文搜索专用标识'),
@@ -121,10 +123,13 @@ try {
     readFileSync('dist/blog/index.html', 'utf8').includes('https://xleia.github.io/archives/'),
     'Old article page redirect missing'
   );
-  assert(
-    readFileSync('dist/archives/index.html', 'utf8').includes('data-archive-entry'),
-    'Archive search metadata missing'
-  );
+  const archive = readFileSync('dist/archives/index.html', 'utf8');
+  assert(archive.includes('reading-timeline'), 'Archive timeline missing');
+  assert(!archive.includes('class="archive-search-panel"'), 'Old inline search still visible');
+  for (const page of ['index.html', 'archives/index.html', 'categories/index.html', 'tags/index.html', 'words/index.html', 'about/index.html', '2027/01/02/p0-regression-published/index.html']) {
+    const html = readFileSync('dist/' + page, 'utf8');
+    assert(html.includes('data-search-open') && html.includes('data-site-search'), 'Global search missing from ' + page);
+  }
   assert(
     readFileSync('dist/tags/index.html', 'utf8').includes('data-tag-cloud'),
     'Missing tag cloud'
