@@ -1,0 +1,11 @@
+# 构建产物、依赖、历史基准和第三方/静态资源不参与格式化
+node_modules/
+dist/
+.astro/
+public/
+src/content/blog/
+src/data/legacyTaxonomy.ts
+scripts/legacy-manifest.json
+package-lock.json
+licenses/
+.github/workflows/format-once.yml
