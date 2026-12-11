@@ -30,3 +30,7 @@
 - 时钟、代码及键盘快捷键使用 JetBrains Mono Variable；中文代码注释回退到 Noto Sans SC Variable。
 - 三个 Fontsource 可变字体均固定为 5.3.0，由 Astro/Vite 打包为本站 WOFF2 资源，按 Unicode 范围加载，不依赖外部字体 CDN。`tokens.css` 统一维护 `--font-ui` 和 `--font-mono`，`BaseLayout.astro` 负责导入字体。
 - 对应 SIL OFL 1.1 许可证随站点发布在 `/licenses/`。原版独立 Studio 场景保留既有字体样式。
+
+## 公共页脚与返回顶部
+
+所有使用 BaseLayout 的博客页面统一为居中的版权文字，不再展示 GitHub、RSS、Sitemap 等页脚链接（原 URL、订阅能力和 SEO 文件仍然保留）。返回顶部作为独立右下角圆形箭头，单屏不显示；长页滚动一屏后显示，若可滚动距离较短，则超过可滚动范围的一半后显示，回到首屏自动隐藏。支持深浅主题、移动安全区域及减少动态效果偏好。原版全屏交互工作室及历史跳转页保持独立布局。

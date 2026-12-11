@@ -428,6 +428,19 @@ for (const filename of htmlFiles) {
   }
   // 搜索弹窗必须随公共布局提供；归档页仅显示时间轴，不再包含内联搜索表单。
   if (html.includes('id="site-header"')) {
+    // 普通博客页面共享精简版权页脚；返回顶部初始隐藏，不再出现在页脚导航中。
+    const footer = html.match(/<footer\b[^>]*data-site-footer[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? '';
+    if (!footer || !footer.includes('class="container footer-inner"') || !footer.includes('<small>©') || /<a\b|<nav\b|返回顶部/.test(footer)) {
+      failures.push('Footer must contain centered copyright only: ' + route);
+    }
+    const backToTop = html.match(/<button\b[^>]*data-back-to-top[^>]*>/g) ?? [];
+    if (
+      backToTop.length !== 1 ||
+      !/\bhidden(?:\s|=|>)/.test(backToTop[0]) ||
+      !backToTop[0].includes('aria-label="返回顶部"')
+    ) {
+      failures.push('Missing initially hidden floating back-to-top button: ' + route);
+    }
     for (const marker of [
       'data-search-open',
       'data-site-search',

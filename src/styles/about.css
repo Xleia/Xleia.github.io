@@ -291,9 +291,6 @@ body[data-room='about'] main.site-main {
   body[data-room='about'] main.site-main {
     padding-bottom: 0.65rem;
   }
-  body[data-room='about'] .site-footer {
-    padding-block: 0.8rem;
-  }
   .about-card {
     padding-block: 1rem;
   }

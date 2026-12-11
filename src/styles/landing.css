@@ -175,25 +175,9 @@ body[data-room='home'] {
   text-decoration: underline;
 }
 
-/* 无第二屏，公共页脚保持轻量并参与单屏布局。 */
-body[data-room='home'] .site-header,
-body[data-room='home'] .site-footer {
+/* 公共页脚统一由 footer.css 管理，首页仅保留导航背景规则。 */
+body[data-room='home'] .site-header {
   flex-shrink: 0;
-}
-body[data-room='home'] .site-footer {
-  padding-block: 0.65rem;
-  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
-}
-body[data-room='home'] .footer-inner {
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.45rem 1.25rem;
-  text-align: center;
-}
-body[data-room='home'] .footer-links {
-  flex-wrap: wrap;
-  justify-content: center;
 }
 body[data-room='home'] .site-header:not(.is-scrolled) {
   background: transparent;
@@ -285,9 +269,6 @@ body[data-room='home'] .site-header.is-scrolled {
   }
   .landing-main::before {
     background-size: 460px auto;
-  }
-  body[data-room='home'] .footer-inner {
-    flex-direction: column;
   }
 }
 @media (max-height: 620px) {

@@ -9,7 +9,7 @@ function run(...args) {
   const result = spawnSync(npm, args, { stdio: 'inherit', shell: process.platform === 'win32' });
   assert.equal(result.status, 0, args.join(' ') + ' failed');
 }
-// 先执行客户端逻辑专项测试，覆盖时钟、搜索、头像菜单及首页打字机。
+// 先执行客户端逻辑专项测试，覆盖时钟、搜索、头像菜单、首页打字机及返回顶部。
 const clientTest = spawnSync(
   process.execPath,
   [
@@ -17,7 +17,8 @@ const clientTest = spawnSync(
     'scripts/test-visible-clock.mjs',
     'scripts/test-site-search.mjs',
     'scripts/test-avatar-orbit.mjs',
-    'scripts/test-home-words.mjs'
+    'scripts/test-home-words.mjs',
+    'scripts/test-back-to-top.mjs'
   ],
   { stdio: 'inherit' }
 );

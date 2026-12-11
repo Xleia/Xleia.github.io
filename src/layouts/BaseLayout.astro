@@ -2,6 +2,7 @@
 // 公共页面骨架：统一页面元数据、Canonical、RSS、导航、页脚与深浅色主题。
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import BackToTop from '../components/BackToTop.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import { SITE } from '../data/site';
 // 方案 B 的可变字体由 Vite 本地打包，浏览器按 Unicode 子集请求所需字形。
@@ -69,6 +70,7 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toSt
       <slot />
     </main>
     <SiteFooter />
+    <BackToTop />
     <SearchDialog />
   </body>
 </html>
