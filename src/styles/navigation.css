@@ -7,22 +7,28 @@
   align-items: center;
   gap: 0.4rem;
 }
+
 .site-header .nav-icon {
   flex: 0 0 auto;
 }
+
 .site-footer .footer-top-icon {
   display: none;
 }
+
 @media (max-width: 1100px) and (min-width: 961px) {
   .header-inner {
     gap: 0.6rem;
   }
+
   .site-brand {
     font-size: 0.9rem;
   }
+
   .nav-list {
     gap: 0.15rem;
   }
+
   .site-header .nav-list a,
   .nav-more summary {
     padding-inline: 0.4rem;
@@ -34,10 +40,12 @@
   position: relative;
   border-radius: 0.35rem;
 }
+
 .site-header .nav-list a[aria-current='page'] {
   color: var(--color-accent);
   background: transparent;
 }
+
 .site-header .nav-list a[aria-current='page']::after {
   position: absolute;
   content: '';
@@ -49,67 +57,84 @@
   background: var(--color-accent);
   border-radius: 2px;
 }
+
 .site-header:not(.site-header--overlay):not(.is-scrolled) {
   background: transparent;
   border-bottom-color: transparent;
   box-shadow: none;
   backdrop-filter: none;
 }
+
 .site-header:not(.site-header--overlay).is-scrolled {
   background: color-mix(in srgb, var(--color-surface) 94%, transparent);
   box-shadow: none;
 }
+
 @media (min-width: 1101px) {
   .site-header .header-inner {
     display: flex;
     justify-content: center;
     gap: clamp(0.12rem, 0.55vw, 0.65rem);
   }
+
   .site-header .site-brand {
     display: none;
   }
+
   .site-header .desktop-nav {
     display: block;
   }
+
   .site-header .header-actions {
     gap: clamp(0.12rem, 0.55vw, 0.65rem);
   }
+
   .site-header .nav-list {
     gap: clamp(0.12rem, 0.55vw, 0.65rem);
   }
+
   .site-header .nav-list a,
   .site-header .nav-more summary {
     padding-inline: 0.45rem;
   }
 }
+
 @media (max-width: 1100px) {
   body .site-header .header-inner {
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
   }
+
   body .site-header .site-brand {
     display: inline-flex;
   }
+
   body .site-header .desktop-nav {
     display: none;
   }
+
   body .site-header .mobile-menu {
     display: block;
     position: relative;
   }
+
   body .site-header .mobile-menu-trigger {
     list-style: none;
   }
+
   body .site-header .mobile-menu-trigger::-webkit-details-marker {
     display: none;
   }
+
   body .site-header .menu-icon::before {
     content: '☰';
   }
+
   body .site-header .mobile-menu[open] .menu-icon::before {
     content: '✕';
   }
+
   body .site-header .mobile-nav {
     position: absolute;
     right: 0;
@@ -134,9 +159,9 @@
   gap: 0.4rem;
   min-height: 44px;
   min-width: 44px;
-  width: auto;
-  height: auto;
-  padding: 0.55rem 0.45rem;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   color: var(--color-muted);
   font: inherit;
   font-size: 0.9rem;
@@ -150,23 +175,89 @@
   box-shadow: none;
   cursor: pointer;
 }
+
 .site-header .header-actions .header-action:hover,
 .site-header .header-actions .header-action:focus-visible {
   color: var(--color-accent);
   background: color-mix(in srgb, var(--color-accent) 7%, transparent);
 }
+
 .site-header .header-action svg {
   flex-shrink: 0;
 }
-.theme-icon-moon,
-:root[data-theme='light'] .theme-icon-sun {
+
+/* 默认隐藏两个主题图标 */
+.theme-toggle .theme-icon {
   display: none;
 }
-:root[data-theme='light'] .theme-icon-moon {
+
+/* 默认显示当前主题对应的图标 */
+:root[data-theme='light'] .theme-toggle .theme-icon-sun,
+:root[data-theme='dark'] .theme-toggle .theme-icon-moon {
   display: block;
 }
-@media (max-width: 1100px) {
-  .site-header .header-action-label {
+
+/* 鼠标悬停时，预览即将切换的主题 */
+@media (hover: hover) and (pointer: fine) {
+  /* 隐藏当前主题图标 */
+  :root[data-theme='light'] .theme-toggle:hover .theme-icon-sun,
+  :root[data-theme='dark'] .theme-toggle:hover .theme-icon-moon {
     display: none;
   }
+
+  /* 显示另一种主题图标 */
+  :root[data-theme='light'] .theme-toggle:hover .theme-icon-moon,
+  :root[data-theme='dark'] .theme-toggle:hover .theme-icon-sun {
+    display: block;
+  }
+}
+
+/* 搜索和主题切换按钮仅显示图标 */
+.site-header .header-action-label {
+  display: none;
+}
+
+/* 导航项及功能按钮统一交互样式 */
+.site-header .nav-list a,
+.site-header .header-actions .header-action {
+  position: relative;
+  background: transparent;
+  transition: color 0.25s ease;
+}
+
+/* 鼠标悬停时仅改变文字和图标颜色 */
+.site-header .nav-list a:hover,
+.site-header .nav-list a:focus-visible,
+.site-header .header-actions .header-action:hover,
+.site-header .header-actions .header-action:focus-visible {
+  color: var(--color-accent);
+  background: transparent;
+}
+
+/* 默认隐藏下划线 */
+.site-header .nav-list a::after,
+.site-header .header-actions .header-action::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: translateX(-50%) scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* 悬停、键盘聚焦及当前页面时展开下划线 */
+.site-header .nav-list a:hover::after,
+.site-header .nav-list a:focus-visible::after,
+.site-header .nav-list a[aria-current='page']::after,
+.site-header .header-actions .header-action:hover::after,
+.site-header .header-actions .header-action:focus-visible::after {
+  transform: translateX(-50%) scaleX(1);
+  opacity: 1;
 }
