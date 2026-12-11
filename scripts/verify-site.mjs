@@ -442,16 +442,29 @@ for (const filename of htmlFiles) {
       html.includes('href="/studio/legacy/"'))
   )
     failures.push('Homepage navigation must be simplified');
-  if (route === '/about/')
-    for (const href of ['/projects/', '/lab/', '/studio/legacy/'])
-      if (!html.includes('href="' + href + '"')) failures.push('Missing About destination ' + href);
-  if (route === '/about/' && !html.includes('href="/licenses/stalux-MIT.txt"'))
-    failures.push('Missing published third-party license');
+  // 关于页的项目入口仅在头像环形菜单中展示，保留实际页面及第三方许可文件。
+  if (route === '/about/') {
+    const orbit = html.match(/<nav\b[^>]*data-orbit-links[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+    for (const href of ['/projects/', '/lab/', '/studio/legacy/']) {
+      if (!orbit.includes('href="' + href + '"')) failures.push('Missing avatar orbit destination ' + href);
+    }
+    for (const marker of ['data-avatar-orbit', 'data-orbit-toggle', 'data-orbit-links', 'aria-expanded']) {
+      if (!html.includes(marker)) failures.push('Missing avatar orbit control ' + marker);
+    }
+    if (/data-publication-activity|class="about-links"|写作足迹|关于这个博客/.test(html)) {
+      failures.push('Removed About sections must not be rendered');
+    }
+    const licensePath = join(outputDirectory, 'licenses/stalux-MIT.txt');
+    if (
+      !existsSync(licensePath) ||
+      readFileSync(licensePath, 'utf8') !== readFileSync('licenses/stalux-MIT.txt', 'utf8')
+    ) {
+      failures.push('Missing or changed published third-party license');
+    }
+  }
   if (route === '/tags/' && !html.includes('data-tag-cloud')) failures.push('Missing tag cloud');
   if (route === '/words/' && (!html.includes('reading-words') || !html.includes('随想')))
     failures.push('Missing one-liner page');
-  if (route === '/about/' && !html.includes('data-publication-activity'))
-    failures.push('Missing real publication activity');
   if (route === '/projects/' && !html.includes('reading-project-card'))
     failures.push('Missing new project grid');
   if (route === '/archives/' && !html.includes('reading-timeline'))

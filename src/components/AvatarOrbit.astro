@@ -1,0 +1,36 @@
+---
+// 头像环形菜单：复用关于页的次级导航配置，不复制项目地址。
+import { ABOUT_ITEMS } from '../data/site';
+import NavIcon from './NavIcon.astro';
+---
+
+<div class="avatar-orbit" data-avatar-orbit>
+  <div class="avatar-orbit-track" aria-hidden="true"></div>
+  <button
+    type="button"
+    class="avatar-orbit-toggle"
+    data-orbit-toggle
+    aria-label="个人项目与探索"
+    aria-controls="about-orbit-links"
+    aria-expanded="true"
+    disabled
+  >
+    <img src="/img/me.jpg" width="150" height="150" alt="Xleia 的头像" />
+  </button>
+  <nav id="about-orbit-links" class="avatar-orbit-links" data-orbit-links aria-label="个人项目与探索">
+    {
+      ABOUT_ITEMS.map((item) => (
+        <a class="avatar-orbit-item" href={item.href}>
+          <span class="avatar-orbit-icon"><NavIcon href={item.href} /></span>
+          <span class="avatar-orbit-label">{item.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<script>
+  import { mountAvatarOrbit } from '../scripts/avatar-orbit';
+
+  document.querySelectorAll<HTMLElement>('[data-avatar-orbit]').forEach(mountAvatarOrbit);
+</script>

@@ -1,0 +1,183 @@
+/* 关于页只保留个人介绍；头像周围的入口采用统一主题色，不再使用整块列表卡片。 */
+body[data-room='about'] .reading-page-heading {
+  margin-bottom: 0.5rem;
+}
+.about-profile {
+  width: min(100%, 44rem);
+  margin-inline: auto;
+  text-align: center;
+}
+.avatar-orbit {
+  position: relative;
+  width: min(100%, 21rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+/* 圆形轨道与三个等距入口；头像大小随容器缩放，兼顾窄屏。 */
+.avatar-orbit-track {
+  position: absolute;
+  inset: 17.5%;
+  border: 1px dashed color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.avatar-orbit-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(43%, 150px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.avatar-orbit-toggle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 10%, transparent);
+  transition: box-shadow 0.28s ease;
+}
+.avatar-orbit[data-orbit-open='true'] .avatar-orbit-toggle img {
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+.avatar-orbit-links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.avatar-orbit-item {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 4rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  transition:
+    transform 0.28s ease,
+    opacity 0.25s ease,
+    color 0.2s ease,
+    visibility 0.28s;
+}
+.avatar-orbit-item:nth-child(1) {
+  top: 17.5%;
+  left: 50%;
+  --orbit-offset-x: 0px;
+  --orbit-offset-y: 20px;
+}
+.avatar-orbit-item:nth-child(2) {
+  top: 66.25%;
+  left: 21.85%;
+  --orbit-offset-x: 17px;
+  --orbit-offset-y: -10px;
+}
+.avatar-orbit-item:nth-child(3) {
+  top: 66.25%;
+  left: 78.15%;
+  --orbit-offset-x: -17px;
+  --orbit-offset-y: -10px;
+}
+.avatar-orbit-icon {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.avatar-orbit-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.avatar-orbit-label {
+  font-size: 0.78rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.avatar-orbit-item:hover,
+.avatar-orbit-item:focus-visible {
+  color: var(--color-accent);
+}
+.avatar-orbit-item:hover .avatar-orbit-icon,
+.avatar-orbit-item:focus-visible .avatar-orbit-icon {
+  border-color: var(--color-accent);
+}
+
+/* 关闭时从轨道向头像收拢，同时禁止点击；JS 的 inert 属性禁止 Tab 进入隐藏链接。 */
+.avatar-orbit[data-orbit-ready][data-orbit-open='false'] .avatar-orbit-track {
+  opacity: 0;
+}
+.avatar-orbit[data-orbit-ready][data-orbit-open='false'] .avatar-orbit-item {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(
+      calc(-50% + var(--orbit-offset-x)),
+      calc(-50% + var(--orbit-offset-y))
+    )
+    scale(0.8);
+}
+.about-profile-name {
+  margin: -0.75rem 0 0.6rem;
+  font-size: clamp(1.65rem, 4vw, 2.1rem);
+  letter-spacing: 0.02em;
+}
+.about-profile-domain {
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+}
+.about-profile-intro {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.about-profile-motto {
+  margin: 0.65rem 0 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.about-profile-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.about-profile-github:hover,
+.about-profile-github:focus-visible {
+  color: var(--color-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-orbit-item,
+  .avatar-orbit-track,
+  .avatar-orbit-toggle img,
+  .avatar-orbit-icon {
+    transition: none;
+  }
+}

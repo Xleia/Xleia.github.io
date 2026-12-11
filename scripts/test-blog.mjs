@@ -1,4 +1,4 @@
-// 完整发布回归：创建临时新文章和草稿，验证发布、搜索、归档、标签、SEO、随想及统计，最后清理测试产物。
+// 完整发布回归：创建临时新文章和草稿，验证发布、搜索、归档、标签、SEO、随想与头像菜单，最后清理测试产物。
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -9,11 +9,13 @@ function run(...args) {
   const result = spawnSync(npm, args, { stdio: 'inherit', shell: process.platform === 'win32' });
   assert.equal(result.status, 0, args.join(' ') + ' failed');
 }
-// 先执行独立的时钟测试，确保后台暂停与恢复正常。
-const clockTest = spawnSync(process.execPath, ['--test', 'scripts/test-visible-clock.mjs', 'scripts/test-site-search.mjs'], {
-  stdio: 'inherit'
-});
-assert.equal(clockTest.status, 0, 'Clock or site search test failed');
+// 先执行客户端逻辑专项测试，覆盖时钟、搜索及头像菜单。
+const clientTest = spawnSync(
+  process.execPath,
+  ['--test', 'scripts/test-visible-clock.mjs', 'scripts/test-site-search.mjs', 'scripts/test-avatar-orbit.mjs'],
+  { stdio: 'inherit' }
+);
+assert.equal(clientTest.status, 0, 'Client interaction test failed');
 if (existsSync(dir)) throw new Error('Regression fixture directory already exists: ' + dir);
 mkdirSync(dir);
 try {
@@ -106,15 +108,15 @@ try {
     'Month missing from sitemap'
   );
   const about = readFileSync('dist/about/index.html', 'utf8');
-  assert(
-    about.includes('data-activity-year="2027"'),
-    'About activity year is not derived from published posts'
-  );
-  assert(about.includes('data-published-count="1"'), 'Draft included in publication activity');
-  assert(
-    about.includes('data-date="2027-01-02" data-count="1"'),
-    'Incorrect publication-day count'
-  );
+  assert(about.includes('data-avatar-orbit'), 'Avatar orbit missing');
+  assert(about.includes('data-orbit-toggle'), 'Avatar button missing');
+  assert(!about.includes('data-publication-activity'), 'Removed publication activity remains visible');
+  assert(!about.includes('class="about-links"'), 'Removed About resource cards remain visible');
+  assert(!about.includes('关于这个博客'), 'Removed blog description remains visible');
+  const orbit = about.match(/<nav\b[^>]*data-orbit-links[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+  for (const href of ['/projects/', '/lab/', '/studio/legacy/']) {
+    assert(orbit.includes('href="' + href + '"'), 'Avatar orbit destination missing: ' + href);
+  }
   assert(
     !readFileSync('dist/sitemap.xml', 'utf8').includes('<loc>https://xleia.github.io/blog/</loc>'),
     'Old article page remains indexed'
@@ -150,7 +152,7 @@ try {
     home.includes('data-word-next') && home.includes('data-word-pause'),
     'Missing home rotation controls'
   );
-  console.log('Court theme tag cloud, one-liners and real publication activity verified.');
+  console.log('Court theme tag cloud, one-liners and avatar orbit verified.');
   console.log('P1 full-text search, dynamic archive/taxonomy, XML and draft regression passed.');
   console.log('Published article, future year, taxonomy and draft regression passed.');
 } finally {
