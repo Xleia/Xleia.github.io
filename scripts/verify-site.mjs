@@ -266,7 +266,7 @@ for (const filename of htmlFiles) {
     const homeScreens = [...html.matchAll(/data-home-screen="([^"]+)"/g)].map(match => match[1]);
     if (homeScreens.join(',') !== 'intro,recent') failures.push('Homepage must contain exactly the intro and recent screens');
     if ((html.match(/class="landing-feed-item"/g) ?? []).length > 4) failures.push('Homepage must show at most four recent articles');
-    if (!html.includes('id="recent"') || !html.includes('href="#recent"') || !html.includes('data-home-clock')) failures.push('Missing two-screen homepage controls');
+    if (!html.includes('id="recent"') || !html.includes('href="#recent"') || !html.includes('data-home-clock') || !html.includes('data-home-words')) failures.push('Missing two-screen homepage controls');
     if (!existsSync(join(outputDirectory, 'patterns/basketball-doodles.svg'))) failures.push('Missing homepage pattern');
     for (const href of ['/archives/', '/archives/#blog-search', '/categories/', '/tags/', '/words/', '/about/']) {
       if (!html.includes(`href="${href}"`)) failures.push(`Missing homepage entry point: ${href}`);
@@ -284,7 +284,7 @@ for (const filename of htmlFiles) {
   if (route === '/about/') for (const href of ['/projects/', '/lab/', '/studio/legacy/']) if (!html.includes('href="'+href+'"')) failures.push('Missing About destination '+href);
   if (route === '/about/' && !html.includes('href="/licenses/stalux-MIT.txt"')) failures.push('Missing published third-party license');
   if (route === '/tags/' && !html.includes('data-tag-cloud')) failures.push('Missing tag cloud');
-  if (route === '/words/' && !html.includes('reading-words')) failures.push('Missing one-liner page');
+  if (route === '/words/' && (!html.includes('reading-words') || !html.includes('随想'))) failures.push('Missing one-liner page');
   if (route === '/about/' && !html.includes('data-publication-activity')) failures.push('Missing real publication activity');
   if (route === '/projects/' && !html.includes('reading-project-card')) failures.push('Missing new project grid');
   if (route === '/archives/' && !html.includes('reading-timeline')) failures.push('Missing archive timeline');

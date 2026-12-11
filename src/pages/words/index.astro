@@ -4,9 +4,9 @@ import PageHeading from '../../components/PageHeading.astro';
 import { WORDS } from '../../data/words';
 const words = [...WORDS].sort((a,b)=>(b.date ?? '').localeCompare(a.date ?? ''));
 ---
-<BaseLayout title="一言" description="Xleia 的随想、短句与个人记录。">
-  <PageHeading eyebrow="WORDS / 随想" title="一言" description={`记录只言片语与生活随想（共 ${words.length} 条）`} />
-  <section class="reading-words" aria-label="一言记录">
+<BaseLayout title="随想" description="Xleia 的随想、短句与个人记录。">
+  <PageHeading eyebrow="WORDS / 随想" title="随想" description={`记录只言片语与生活随想（共 ${words.length} 条）`} />
+  <section class="reading-words" aria-label="随想记录">
     {words.map(word => <article class="reading-card word-card">
       <span class="word-quote" aria-hidden="true">”</span>
       <blockquote><p>{word.text}</p>{word.translation && <p class="word-translation">{word.translation}</p>}</blockquote>

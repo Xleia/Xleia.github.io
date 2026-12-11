@@ -52,7 +52,13 @@ try {
   assert(readFileSync('dist/blog/index.html','utf8').includes('https://xleia.github.io/archives/'), 'Old article page redirect missing');
   assert(readFileSync('dist/archives/index.html','utf8').includes('data-archive-entry'), 'Archive search metadata missing');
   assert(readFileSync('dist/tags/index.html','utf8').includes('data-tag-cloud'), 'Missing tag cloud');
-  assert(readFileSync('dist/sitemap.xml','utf8').includes('/words/'), 'One-liner page missing from sitemap');
+  assert(readFileSync('dist/sitemap.xml','utf8').includes('/words/'), 'Words page missing from sitemap');
+  const home = readFileSync('dist/index.html','utf8');
+  const words = readFileSync('dist/words/index.html','utf8');
+  for (const text of ['今日任务：熬夜','用代码、文字与篮球，记录成长的每一个回合。']) {
+    assert(home.includes(text) && words.includes(text), 'Home words do not match words page: '+text);
+  }
+  assert(home.includes('data-word-next') && home.includes('data-word-pause'), 'Missing home rotation controls');
   console.log('Court theme tag cloud, one-liners and real publication activity verified.');
   console.log('P1 full-text search, dynamic archive/taxonomy, XML and draft regression passed.');
   console.log('Published article, future year, taxonomy and draft regression passed.');

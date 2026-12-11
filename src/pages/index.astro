@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeWords from '../components/HomeWords.astro';
 import { articleDate, getArticlePath, getPublishedArticles } from '../utils/blog';
 import { SITE } from '../data/site';
 import '../styles/landing.css';
@@ -17,7 +18,7 @@ const recent = articles.slice(0, 4);
         <span>Xleia</span>
       </a>
       <div class="landing-message">
-        <p class="landing-motto">{SITE.themeMotto}</p>
+        <HomeWords />
         <p class="landing-intro">记录开发笔记、学习过程和个人项目。</p>
       </div>
       <div class="landing-clock" data-home-clock hidden aria-label="本地日期和时间">
@@ -32,7 +33,7 @@ const recent = articles.slice(0, 4);
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5a15 15 0 0 1 15 15M4 12a8 8 0 0 1 8 8"/><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none"/></svg>
         </a>
       </div>
-      <a class="landing-all-link" href="/blog/">查看所有文章 <span aria-hidden="true">↗</span></a>
+      <a class="landing-all-link" href="/archives/">查看所有文章 <span aria-hidden="true">↗</span></a>
     </div>
     <a class="landing-scroll" href="#recent" aria-label="向下滚动查看最新文章">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -43,7 +44,7 @@ const recent = articles.slice(0, 4);
     <div class="landing-recent-inner">
       <div class="landing-section-heading">
         <h2 id="recent-heading">最新文章</h2>
-        <a class="landing-text-link" href="/blog/">全部 {articles.length} 篇 <span aria-hidden="true">↗</span></a>
+        <a class="landing-text-link" href="/archives/">全部 {articles.length} 篇 <span aria-hidden="true">↗</span></a>
       </div>
       {recent.length ? (
         <ol class="landing-feed" aria-label="按发布日期排序">
@@ -57,7 +58,6 @@ const recent = articles.slice(0, 4);
           ))}
         </ol>
       ) : <p class="landing-empty">暂时没有已发布的文章。</p>}
-      <a class="landing-text-link landing-archive" href="/archives/">浏览历史归档 <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

@@ -20,3 +20,5 @@
 - 参考 HomeLayout.astro、styles/rules/common.ts、styles/shortcuts.ts、styles/base.css、navs.astro、author.astro、footer.astro 和 BackToTop.astro；适配本项目现有 Astro 页面与路由。
 - src/scripts/visible-clock.ts 从上游 MIT 实现移植，增加无 IntersectionObserver 时的兼容处理。许可全文见 licenses/stalux-MIT.txt。
 - 上游背景 README 指向 NeuroNexul/telegram-patterns，未独立核实背景素材授权，故不复制其背景图、字体、头像、博客内容或其他站点资料。不引入 Stalux 整体主题包、额外 npm 依赖、Swup、Orama、天气、统计与第三方服务。
+
+首页签名区域与 /words/ 共用 WORDS 数据源；默认 6 秒轮播，可手动暂停和切换。第二屏的全部文章链接统一指向 /archives/。
