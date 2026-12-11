@@ -1,3 +1,4 @@
+/* WebGL 工作室预览：工具栏、场景、热点、状态信息与 2D 兜底布局。 */
 /* Isolated prototype styles: no changes to existing homepage. */
 .studio-intro { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1.8rem; }
 .studio-intro h1 { margin:.15rem 0 .75rem; font-weight:790; letter-spacing:-.06em; }

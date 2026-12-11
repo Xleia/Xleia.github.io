@@ -1,3 +1,4 @@
+/* 正文阅读布局：文章主体、目录、阅读进度、代码块、图片预览和相邻文章导航。 */
 .article-reading-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(12rem,16rem); gap:clamp(1rem,3vw,2.4rem); align-items:start; }
 body:not([data-room='home']) .reading-post.post { width:100%; min-width:0; max-width:none; margin:0; background:var(--color-surface); box-shadow:none; border-radius:.9rem; padding:clamp(1.25rem,3vw,2.5rem); }
 .reading-post .breadcrumb { margin-bottom:1.5rem; font-size:.82rem; }

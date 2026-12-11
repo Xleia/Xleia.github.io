@@ -1,5 +1,5 @@
-/* Inner pages only: restrained glass surfaces, readable typography and consistent rhythm.
-   Home's two-screen composition and CSS remain separate. */
+/* 内页统一视觉：文章归档、搜索、分类、标签云、关于、项目、一言与响应式适配。 */
+/* 仅影响内页：使用克制的半透明内容区域、易读排版和统一间距；首页样式单独维护。 */
 body:not([data-room='home']) {
   isolation: isolate;
 }
@@ -97,7 +97,7 @@ body:not([data-room='home']) .site-header { box-shadow: none; }
 }
 @media (prefers-reduced-motion:reduce) { .reading-card { transition:none; } }
 
-/* Secondary pages share the same restrained court-inspired design. */
+/* 次级页面统一采用球场主题。 */
 .reading-page-heading { position:relative; padding-right: min(9vw,6rem); }
 .reading-page-heading::after {
   content:''; position:absolute; right:0; bottom:1.1rem; width:clamp(2.4rem,6vw,4.2rem); aspect-ratio:1;
@@ -149,7 +149,7 @@ body:not([data-room='home']) .project-card:hover { transform:none; box-shadow:no
 .reading-availability { padding:1.2rem; margin:2rem 0; }
 .reading-availability p { color:var(--color-muted); margin:.6rem 0 0; }
 
-/* Court theme, matched to the approved design sheet. */
+/* 根据确认的篮球主题设计稿调整内页。 */
 .reading-page-heading {
   text-align:center; padding:0; border:0; margin:0 0 clamp(2.1rem,5vw,3.4rem);
 }
@@ -193,7 +193,7 @@ body:not([data-room='home']) .project-card:hover { transform:none; box-shadow:no
 @media (max-width:440px) { .reading-category-grid { grid-template-columns:minmax(0,1fr); } .taxonomy-card { min-height:8rem; } }
 @media (prefers-reduced-motion:reduce) { .cloud-tag { transition:none; } .cloud-tag:hover,.cloud-tag:focus-visible { transform:none; } }
 
-/* One-liners and author page: narrow glass panels, real publishing activity. */
+/* 随想与关于页：窄幅半透明卡片与真实发布热力图。 */
 .reading-words { width:min(100%,48rem); margin-inline:auto; display:grid; gap:1rem; }
 .word-card { position:relative; padding:clamp(1.25rem,3.5vw,2rem); border-left:2px solid var(--color-accent); background:color-mix(in srgb,var(--color-surface) 90%,transparent); }
 .word-quote { position:absolute; top:.6rem; right:1.15rem; font-family:Georgia,serif; font-size:3.3rem; line-height:1; color:var(--color-accent); opacity:.75; }
@@ -232,7 +232,7 @@ body:not([data-room='home']) .project-card:hover { transform:none; box-shadow:no
 .about-links p { font-size:.9rem; color:var(--color-muted); line-height:1.85; }
 @media(max-width:500px){ .about-identity { align-items:flex-start; gap:1rem; } .word-meta { flex-direction:column; } .activity-legend small { flex-basis:100%; } }
 
-/* Unified article archive/search, no separate library route. */
+/* 文章归档与全文搜索合并为一个入口。 */
 .archive-search-panel { width:min(100%,51rem); margin:0 auto 2rem; }
 .archive-search-panel .archive-count { margin:.35rem 0; }
 #blog-search { scroll-margin-top: 1rem; }

@@ -1,3 +1,4 @@
+/* 个人项目展示和详情页的基础样式。 */
 /* P2-1: reusable project and home-page presentation */
 .home-section {
   margin-top: clamp(3rem, 7vw, 5.5rem);

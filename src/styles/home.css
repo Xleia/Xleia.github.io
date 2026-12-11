@@ -1,3 +1,4 @@
+/* 原有首页和通用展示区域的基础样式；新版双屏布局由 landing.css 实现。 */
 /* P2-2: editorial homepage, using the shared P1 design tokens. */
 .home-hero {
   display: grid;

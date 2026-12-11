@@ -1,4 +1,5 @@
-/* Two-screen homepage. Keep content in normal flow to avoid clipping on small displays. */
+/* 首页双屏布局、篮球背景、个人信息、实时日期与时钟、最新文章及随想轮播。 */
+/* 使用正常文档流实现双屏布局，小屏或字体放大时避免内容被截断。 */
 body[data-room='home'] {
   --landing-header-height: 4.6rem;
   min-height: 200vh;
@@ -196,7 +197,7 @@ body[data-room='home'] .site-header.is-scrolled { background: color-mix(in srgb,
   .landing-main, .landing-main * { scroll-behavior: auto; }
 }
 
-/* Basketball accent, retaining the approved two-screen structure. */
+/* 篮球主题装饰，保持双屏布局。 */
 .landing-hero h1::after {
   content: ''; display: block; width: clamp(3.7rem,12vw,7.4rem); height: 4px; margin: .8rem auto 0;
   border-top: 3px solid var(--color-accent); border-radius: 50%; transform: rotate(-3deg); opacity: .85;
@@ -208,7 +209,7 @@ body[data-room='home'] .site-header.is-scrolled { background: color-mix(in srgb,
 .landing-motto { text-shadow: 0 2px 8px var(--color-shadow); }
 .landing-entry { padding-block: .9rem; }
 
-/* Quotes share the words collection; reserve the largest line count to prevent jumping. */
+/* 随想切换时预留最长句子的高度，避免布局跳动。 */
 .landing-message { width:100%; }
 .home-words { margin:0 auto .45rem; max-width:42rem; }
 .home-words-stage { display:grid; align-items:center; grid-template-columns:minmax(0,1fr); }

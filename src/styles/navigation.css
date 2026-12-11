@@ -1,4 +1,5 @@
-/* Icon links use the existing color tokens, without extra icon runtime. */
+/* 主导航图标与激活状态、滚动背景及移动端菜单布局。 */
+/* 图标链接使用既有颜色 Token，不引入额外图标运行时。 */
 .site-header .nav-list a,
 .site-header .mobile-nav a,
 .site-header .nav-more-content a {
@@ -15,7 +16,7 @@
   .site-header .nav-list a, .nav-more summary { padding-inline: .4rem; }
 }
 
-/* Same centered icon navigation on all blog routes, with mobile menu at narrow widths. */
+/* 全站统一居中图标导航，窄屏时切换为移动端菜单。 */
 .site-header .nav-list a { position:relative; border-radius:.35rem; }
 .site-header .nav-list a[aria-current='page'] { color:var(--color-accent); background:transparent; }
 .site-header .nav-list a[aria-current='page']::after { position:absolute; content:''; height:2px; width:1.5rem; left:50%; bottom:.05rem; transform:translateX(-50%); background:var(--color-accent); border-radius:2px; }

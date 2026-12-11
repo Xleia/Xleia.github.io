@@ -1,3 +1,4 @@
+/* 归档及标签相关的基础样式，保留兼容规则。 */
 .archive-board{padding:clamp(1.5rem,4vw,3.2rem);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:var(--shadow-card)}
 .archive-year+.archive-year{margin-top:3rem}
 .archive-year h2{font-size:1.45rem;margin:0}.archive-year h2 a{color:var(--color-text)}.archive-year h2 a:hover{color:var(--color-accent)}

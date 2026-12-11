@@ -1,3 +1,4 @@
+/* 全站基础样式：重置、字体、容器、导航、页脚、通用组件和响应式规则。 */
 @import './tokens.css';
 @import './projects.css';
 @import './home.css';
