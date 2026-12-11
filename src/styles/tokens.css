@@ -13,6 +13,14 @@
   --color-focus: #f3b286;
   --color-shadow: rgb(16 18 19 / 12%);
 
+  /* 全站内容卡片统一透明度：25% 底色、75% 透明，文字颜色不受影响。 */
+  --card-surface-opacity: 25%;
+  --color-card-surface: color-mix(
+    in srgb,
+    var(--color-surface) var(--card-surface-opacity),
+    transparent
+  );
+
   /* 英文优先 IBM Plex Sans，中文使用 Noto Sans SC；代码和时钟使用等宽字体。 */
   --font-ui:
     'IBM Plex Sans Variable', 'Noto Sans SC Variable', 'Noto Sans CJK SC', 'Microsoft YaHei',

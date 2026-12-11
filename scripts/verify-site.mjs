@@ -54,6 +54,10 @@ const builtCss = builtFiles
   .filter((file) => file.endsWith('.css'))
   .map((file) => readFileSync(file, 'utf8'))
   .join('\n');
+// 公共透明卡片的颜色变量必须随站点打包，避免内页退回不透明背景。
+if (!builtCss.includes('--card-surface-opacity:') || !builtCss.includes('var(--color-card-surface)'))
+  failures.push('Missing shared translucent card styling');
+
 const fontFamilies = [
   ['ibm-plex-sans', 'IBM Plex Sans Variable'],
   ['noto-sans-sc', 'Noto Sans SC Variable'],

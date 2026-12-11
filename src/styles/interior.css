@@ -86,18 +86,17 @@ body:not([data-room='home']) .page-intro h1 {
 }
 .reading-card {
   min-width: 0;
-  background: color-mix(in srgb, var(--color-surface) 93%, transparent);
+  background: var(--color-card-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.85rem;
   box-shadow: none;
   transition:
     border-color 0.18s,
-    background 0.18s,
     transform 0.18s;
 }
+/* 悬停只突出边框，避免内容卡片突然变为不透明。 */
 .reading-card:hover {
   border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
-  background: var(--color-surface);
 }
 .post-preview {
   height: 100%;
@@ -680,7 +679,6 @@ body:not([data-room='home']) .project-card:hover {
   padding: 1.4rem;
   isolation: isolate;
   overflow: hidden;
-  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
 }
 .taxonomy-card-icon {
   width: 2.6rem;
@@ -797,7 +795,6 @@ body:not([data-room='home']) .project-card:hover {
   position: relative;
   padding: clamp(1.25rem, 3.5vw, 2rem);
   border-left: 2px solid var(--color-accent);
-  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
 }
 .word-quote {
   position: absolute;
