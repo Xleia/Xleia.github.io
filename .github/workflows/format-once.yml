@@ -27,8 +27,12 @@ jobs:
           F="$RUNNER_TEMP/blog-format/node_modules"
           P=("$F/.bin/prettier" --plugin "$F/prettier-plugin-astro/dist/index.js")
           FILES=("src/**/*.{astro,ts,tsx,js,jsx,css,json}" "scripts/**/*.{mjs,js,ts,json}" "astro.config.mjs" "package.json" "tsconfig.json" ".github/workflows/*.{yml,yaml}")
-          "${P[@]}" --write "${FILES[@]}"
-          "${P[@]}" --check "${FILES[@]}"
+          # Astro 内嵌模板可能需要第二次排版，最多四次收敛。
+          for pass in 1 2 3 4; do
+            "${P[@]}" --write "${FILES[@]}"
+            if "${P[@]}" --check "${FILES[@]}"; then break; fi
+            if [ "$pass" = 4 ]; then exit 1; fi
+          done
       - name: 输出已格式化文件供审阅（不自动写入仓库）
         shell: bash
         run: |
