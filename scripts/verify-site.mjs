@@ -476,7 +476,7 @@ for (const filename of htmlFiles) {
     }
   }
   if (route === '/tags/' && !html.includes('data-tag-cloud')) failures.push('Missing tag cloud');
-  if (route === '/words/' && (!html.includes('reading-words') || !html.includes('随想')))
+  if (route === '/words/' && (!html.includes('reading-words') || !html.includes('随笔')))
     failures.push('Missing one-liner page');
   if (route === '/projects/' && !html.includes('reading-project-card'))
     failures.push('Missing new project grid');

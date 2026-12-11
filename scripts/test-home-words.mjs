@@ -37,3 +37,10 @@ test('单句完成后静止，组合字符不会被拆开', () => {
   assert.equal(frames.next().done, true);
   assert.equal(createWordFrames(['', '  ']).next().done, true);
 });
+
+test('首页随笔采用较舒缓的输入、停留及删除节奏', () => {
+  assert(TYPE_INTERVAL >= 140);
+  assert(ERASE_INTERVAL >= 75);
+  assert(HOLD_INTERVAL >= 7000);
+  assert(NEXT_INTERVAL >= 500);
+});

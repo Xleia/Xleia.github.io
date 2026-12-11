@@ -1,8 +1,9 @@
-// 随想打字机：逐字出现、完整停留、逐字删除，然后循环显示下一句。
-export const TYPE_INTERVAL = 85;
-export const ERASE_INTERVAL = 35;
-export const HOLD_INTERVAL = 3200;
-export const NEXT_INTERVAL = 250;
+// 随笔打字机：逐字出现、完整停留、逐字删除，然后循环显示下一句。
+// 统一配置动画节奏：输入及删除更舒缓，完整句子保留足够阅读时间。
+export const TYPE_INTERVAL = 145;
+export const ERASE_INTERVAL = 80;
+export const HOLD_INTERVAL = 7000;
+export const NEXT_INTERVAL = 500;
 
 export interface WordFrame {
   text: string;
@@ -117,7 +118,7 @@ export function mountWordRotation(root: HTMLElement) {
     }, delay);
   }
 
-  // 不增加可见按钮：点击随想文字本身即可暂停/继续，键盘可正常激活按钮。
+  // 不增加可见按钮：点击随笔文字本身即可暂停/继续，键盘可正常激活按钮。
   toggle.addEventListener(
     'click',
     () => {

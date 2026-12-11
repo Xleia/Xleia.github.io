@@ -1,4 +1,4 @@
-// 完整发布回归：创建临时新文章和草稿，验证发布、搜索、归档、标签、SEO、随想与头像菜单，最后清理测试产物。
+// 完整发布回归：创建临时新文章和草稿，验证发布、搜索、归档、标签、SEO、随笔与头像菜单，最后清理测试产物。
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';

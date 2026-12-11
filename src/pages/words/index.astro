@@ -5,13 +5,13 @@ import { WORDS } from '../../data/words';
 const words = [...WORDS].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 ---
 
-<BaseLayout title="随想" description="Xleia 的随想、短句与个人记录。">
+<BaseLayout title="随笔" description="Xleia 的随笔、短句与个人记录。">
   <PageHeading
-    eyebrow="WORDS / 随想"
-    title="随想"
-    description={`记录只言片语与生活随想（共 ${words.length} 条）`}
+    eyebrow="NOTES / 随笔"
+    title="随笔"
+    description={`记录只言片语与生活感悟（共 ${words.length} 条）`}
   />
-  <section class="reading-words" aria-label="随想记录">
+  <section class="reading-words" aria-label="随笔记录">
     {
       words.map((word) => (
         <article class="reading-card word-card">

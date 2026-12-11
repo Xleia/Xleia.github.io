@@ -786,7 +786,7 @@ body:not([data-room='home']) .project-card:hover {
   }
 }
 
-/* 随想页面使用窄幅半透明引用卡片。 */
+/* 随笔页面使用窄幅半透明引用卡片。 */
 .reading-words {
   width: min(100%, 48rem);
   margin-inline: auto;
