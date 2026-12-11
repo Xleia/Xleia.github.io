@@ -1,9 +1,7 @@
-/* 首页双屏布局、篮球背景、个人信息、实时日期与时钟、最新文章及随想轮播。 */
-/* 使用正常文档流实现双屏布局，小屏或字体放大时避免内容被截断。 */
+/* 单屏首页：导航、个人信息和精简页脚共享视口；短屏时自然滚动，不裁切内容。 */
 body[data-room='home'] {
-  --landing-header-height: 4.6rem;
-  min-height: 200vh;
-  min-height: 200svh;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .landing-main.container {
@@ -38,12 +36,10 @@ body[data-room='home'] {
 }
 
 .landing-hero {
-  position: relative;
+  flex: 1 0 auto;
   display: grid;
   place-items: center;
-  min-height: calc(100vh - var(--landing-header-height) - 1px);
-  min-height: calc(100svh - var(--landing-header-height) - 1px);
-  padding: clamp(2rem, 6vh, 4.5rem) 1.25rem clamp(3.8rem, 8vh, 5rem);
+  padding: clamp(1.25rem, 3.5vh, 2.5rem) 1.25rem;
   text-align: center;
 }
 
@@ -51,13 +47,11 @@ body[data-room='home'] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(100%, 46rem);
-  min-height: min(68vh, 42rem);
-  min-height: min(68svh, 42rem);
-  justify-content: space-between;
-  gap: clamp(0.8rem, 2vh, 1.5rem);
+  width: min(100%, 54rem);
+  gap: clamp(0.8rem, 3vh, 1.65rem);
 }
 
+/* 保持原有站名字体、字重、字号和篮球橙装饰。 */
 .landing-hero h1 {
   margin: 0 0 clamp(0.5rem, 2vh, 1.3rem);
   font-size: clamp(2.15rem, 4.5vw, 3.75rem);
@@ -67,37 +61,44 @@ body[data-room='home'] {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+.landing-hero h1::after {
+  content: '';
+  display: block;
+  width: clamp(3.7rem, 12vw, 7.4rem);
+  height: 4px;
+  margin: 0.8rem auto 0;
+  border-top: 3px solid var(--color-accent);
+  border-radius: 50%;
+  transform: rotate(-3deg);
+  opacity: 0.85;
+}
 
 .landing-identity {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.9rem, 3vw, 1.45rem);
-  color: var(--color-text);
+  border-radius: 50%;
   text-decoration: none;
-  font-weight: 620;
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
-  letter-spacing: 0.025em;
 }
-
 .landing-avatar {
   display: block;
-  width: clamp(4rem, 12vw, 6.25rem);
+  width: clamp(5rem, 12vw, 7rem);
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--color-accent);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 10%, transparent);
+  transition: box-shadow 0.25s ease;
+}
+.landing-identity:hover .landing-avatar,
+.landing-identity:focus-visible .landing-avatar {
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 16%, transparent);
 }
 
 .landing-message {
+  width: 100%;
   margin: 0;
-}
-.landing-motto {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.18rem, 3vw, 1.65rem);
-  font-weight: 550;
 }
 .landing-intro {
   margin: 0;
@@ -125,230 +126,6 @@ body[data-room='home'] {
   line-height: 1.35;
 }
 
-.landing-social {
-  display: flex;
-  gap: 0.85rem;
-  align-items: center;
-}
-.landing-social a,
-.landing-scroll {
-  display: grid;
-  place-items: center;
-  width: 2.8rem;
-  height: 2.8rem;
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-  border-radius: 50%;
-  text-decoration: none;
-}
-.landing-social a:hover,
-.landing-scroll:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
-  background: var(--color-surface-alt);
-}
-
-.landing-all-link,
-.landing-text-link {
-  color: var(--color-accent);
-  font-weight: 550;
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-.landing-all-link:hover,
-.landing-text-link:hover {
-  text-decoration: underline;
-}
-.landing-all-link {
-  padding: 0.35rem 0.5rem;
-}
-.landing-scroll {
-  position: absolute;
-  left: 50%;
-  bottom: 1.15rem;
-  transform: translateX(-50%);
-  width: 2.45rem;
-  height: 2.45rem;
-}
-
-.landing-recent {
-  flex: 1 0 auto;
-  min-height: 25rem;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  padding: clamp(2.5rem, 7vh, 5rem) 1.25rem;
-}
-
-.landing-recent-inner {
-  width: min(100%, 38rem);
-}
-.landing-section-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
-}
-.landing-section-heading h2 {
-  margin: 0;
-  font-size: clamp(1.2rem, 3vw, 1.45rem);
-}
-.landing-section-heading .landing-text-link {
-  flex: 0 0 auto;
-}
-.landing-feed {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--color-border);
-}
-.landing-feed-item {
-  border-bottom: 1px solid var(--color-border);
-}
-.landing-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.25rem;
-  align-items: center;
-  padding: 0.8rem 0.2rem;
-  color: var(--color-text);
-  text-decoration: none;
-}
-.landing-entry:hover {
-  color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-surface) 75%, transparent);
-}
-.landing-entry-title {
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.landing-entry time {
-  font-size: 0.84rem;
-  color: var(--color-muted);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-.landing-empty {
-  color: var(--color-muted);
-}
-.landing-archive {
-  display: inline-block;
-  margin-top: 1.05rem;
-}
-
-body[data-room='home'] .site-footer {
-  flex-shrink: 0;
-  min-height: 10rem;
-  display: grid;
-  align-content: center;
-  padding-block: clamp(1.4rem, 4vh, 2.5rem);
-  background: color-mix(in srgb, var(--color-bg) 74%, var(--color-surface));
-}
-body[data-room='home'] .footer-inner {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
-  text-align: center;
-}
-body[data-room='home'] .footer-links {
-  flex-wrap: wrap;
-  justify-content: center;
-}
-body[data-room='home'] .footer-top {
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-}
-body[data-room='home'] .footer-top:hover {
-  border-color: var(--color-accent);
-  background: var(--color-surface);
-}
-body[data-room='home'] .footer-top span {
-  display: none;
-}
-body[data-room='home'] .footer-top-icon {
-  display: block;
-}
-body[data-room='home'] .footer-top {
-  flex-basis: auto;
-}
-body[data-room='home'] .site-header:not(.is-scrolled) {
-  background: transparent;
-  border-bottom-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-body[data-room='home'] .site-header.is-scrolled {
-  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
-}
-
-
-@media (max-width: 640px) {
-  body[data-room='home'] {
-    --landing-header-height: 4.2rem;
-  }
-  .landing-hero {
-    padding-inline: 1rem;
-  }
-  .landing-main::before {
-    background-size: 460px auto;
-  }
-  .landing-recent {
-    padding-inline: 1rem;
-    min-height: 22rem;
-  }
-  .landing-entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-    padding: 0.85rem 0.1rem;
-  }
-  .landing-entry time {
-    justify-self: start;
-  }
-}
-
-@media (max-height: 620px) {
-  .landing-hero-content {
-    gap: 0.7rem;
-    min-height: 0;
-  }
-  .landing-hero h1 {
-    margin-bottom: 0.3rem;
-  }
-  .landing-avatar {
-    max-width: 4rem;
-  }
-  .landing-hero {
-    padding-block: 1.5rem 3.7rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .landing-main,
-  .landing-main * {
-    scroll-behavior: auto;
-  }
-}
-
-/* 篮球主题装饰，保持双屏布局。 */
-.landing-hero h1::after {
-  content: '';
-  display: block;
-  width: clamp(3.7rem, 12vw, 7.4rem);
-  height: 4px;
-  margin: 0.8rem auto 0;
-  border-top: 3px solid var(--color-accent);
-  border-radius: 50%;
-  transform: rotate(-3deg);
-  opacity: 0.85;
-}
 .landing-clock-time {
   display: flex;
   align-items: center;
@@ -362,20 +139,74 @@ body[data-room='home'] .site-header.is-scrolled {
   background: var(--color-accent);
   opacity: 0.78;
 }
-.landing-motto {
-  text-shadow: 0 2px 8px var(--color-shadow);
+
+.landing-social {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
 }
-.landing-entry {
-  padding-block: 0.9rem;
+.landing-social a {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  border-radius: 50%;
+  text-decoration: none;
+}
+.landing-social a:hover,
+.landing-social a:focus-visible {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  background: transparent;
+}
+.landing-all-link {
+  padding: 0.3rem 0.5rem;
+  color: var(--color-accent);
+  font-weight: 550;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.landing-all-link:hover {
+  text-decoration: underline;
 }
 
-/* 随想切换时预留最长句子的高度，避免布局跳动。 */
-.landing-message {
-  width: 100%;
+/* 无第二屏，公共页脚保持轻量并参与单屏布局。 */
+body[data-room='home'] .site-header,
+body[data-room='home'] .site-footer {
+  flex-shrink: 0;
 }
+body[data-room='home'] .site-footer {
+  padding-block: 0.65rem;
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+}
+body[data-room='home'] .footer-inner {
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1.25rem;
+  text-align: center;
+}
+body[data-room='home'] .footer-links {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+body[data-room='home'] .site-header:not(.is-scrolled) {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body[data-room='home'] .site-header.is-scrolled {
+  background: color-mix(in srgb, var(--color-surface) 94%, transparent);
+}
+
+/* 打字机与预留文字共用网格单元，长短句切换不会让时钟和头像跳动。 */
 .home-words {
-  margin: 0 auto 0.45rem;
-  max-width: 42rem;
+  max-width: 48rem;
+  margin: 0 auto 0.35rem;
 }
 .home-words-stage {
   display: grid;
@@ -383,11 +214,11 @@ body[data-room='home'] .site-header.is-scrolled {
   grid-template-columns: minmax(0, 1fr);
 }
 .home-words-stage > * {
-  grid-area: 1/1;
+  grid-area: 1 / 1;
+  margin: 0;
   font-size: clamp(1.18rem, 3vw, 1.65rem);
   font-weight: 550;
   line-height: 1.5;
-  margin: 0;
   overflow-wrap: anywhere;
 }
 .home-words-reserve {
@@ -397,32 +228,86 @@ body[data-room='home'] .site-header.is-scrolled {
   user-select: none;
 }
 .home-words-reserve span {
-  grid-area: 1/1;
+  grid-area: 1 / 1;
 }
-.home-words-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0.35rem 0 0.2rem;
-  color: var(--color-muted);
-  font-size: 0.72rem;
-  min-height: 1.6rem;
+.landing-motto {
+  text-shadow: 0 2px 8px var(--color-shadow);
 }
-.home-words-controls a,
-.home-words-controls button {
-  color: var(--color-muted);
-  background: transparent;
+.home-word-toggle {
+  display: block;
+  width: 100%;
+  min-height: 1.5em;
+  padding: 0;
   border: 0;
+  background: transparent;
+  color: inherit;
   font: inherit;
-  padding: 0.2rem 0.3rem;
-  text-decoration: none;
+  line-height: inherit;
+  text-align: center;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
-.home-words-controls a:hover,
-.home-words-controls button:hover {
-  color: var(--color-accent);
+.home-word-toggle:disabled {
+  opacity: 1;
+  cursor: default;
+}
+/* 预留光标宽度，只有运行时才显示篮球橙色光标。 */
+.home-words-reserve span::after,
+.home-word-toggle [data-word-current]::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 0.15em;
+  vertical-align: -0.09em;
+  background: var(--color-accent);
+  opacity: 0;
+}
+.home-words[data-word-animating='true'] [data-word-current]::after {
+  animation: word-caret 1s step-end infinite;
+}
+@keyframes word-caret {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 .home-words [hidden] {
   display: none !important;
+}
+@media (max-width: 640px) {
+  .landing-hero {
+    padding-inline: 1rem;
+  }
+  .landing-main::before {
+    background-size: 460px auto;
+  }
+  body[data-room='home'] .footer-inner {
+    flex-direction: column;
+  }
+}
+@media (max-height: 620px) {
+  .landing-hero {
+    padding-block: 0.9rem;
+  }
+  .landing-hero-content {
+    gap: 0.65rem;
+  }
+  .landing-hero h1 {
+    margin-bottom: 0.3rem;
+  }
+  .landing-avatar {
+    max-width: 4.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-avatar {
+    transition: none;
+  }
+  .home-word-toggle [data-word-current]::after {
+    animation: none;
+    opacity: 0;
+  }
 }

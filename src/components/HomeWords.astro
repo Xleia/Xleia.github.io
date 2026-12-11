@@ -1,5 +1,5 @@
 ---
-// 首页随想组件：与随想页面共享 WORDS，去重并预留最长文本的高度，避免切换时布局跳动。
+// 首页随想：共用随想页数据；预留最长句子高度，避免逐字出现时推动其他内容。
 import { WORDS } from '../data/words';
 const sentences = [...new Set(WORDS.map((word) => word.text.trim()).filter(Boolean))];
 ---
@@ -13,43 +13,31 @@ const sentences = [...new Set(WORDS.map((word) => word.text.trim()).filter(Boole
             <span>{sentence}</span>
           ))}
         </div>
-        <p class="landing-motto" data-word-current>
-          {sentences[0]}
+        <p class="landing-motto">
+          <button
+            type="button"
+            class="home-word-toggle"
+            data-word-toggle
+            aria-label={sentences[0] + '；点击暂停或继续轮播'}
+            aria-pressed="false"
+            title="点击文字暂停或继续"
+            disabled
+          >
+            <span data-word-current aria-hidden="true">{sentences[0]}</span>
+          </button>
         </p>
       </div>
-      <div class="home-words-controls">
-        <a href="/words/" aria-label="查看全部随想" title="查看全部随想">
-          随想 ↗
-        </a>
-        {sentences.length > 1 && (
-          <>
-            <button type="button" data-word-next hidden aria-label="下一句随想" title="下一句随想">
-              下一句
-            </button>
-            <button
-              type="button"
-              data-word-pause
-              hidden
-              aria-pressed="false"
-              aria-label="暂停自动轮播"
-            >
-              暂停
-            </button>
-          </>
-        )}
-      </div>
-      {sentences.length > 1 && (
-        <ul hidden data-word-items>
-          {sentences.map((sentence) => (
-            <li>{sentence}</li>
-          ))}
-        </ul>
-      )}
+      <ul hidden data-word-items>
+        {sentences.map((sentence) => (
+          <li>{sentence}</li>
+        ))}
+      </ul>
     </div>
   )
 }
 <script>
   import { mountWordRotation } from '../scripts/home-words';
+
   const root = document.querySelector<HTMLElement>('[data-home-words]');
   if (root) mountWordRotation(root);
 </script>

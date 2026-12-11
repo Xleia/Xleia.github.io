@@ -369,17 +369,16 @@ for (const filename of htmlFiles) {
       failures.push('Homepage must not surface blogroll or webring links');
     }
     const homeScreens = [...html.matchAll(/data-home-screen="([^"]+)"/g)].map((match) => match[1]);
-    if (homeScreens.join(',') !== 'intro,recent')
-      failures.push('Homepage must contain exactly the intro and recent screens');
-    if ((html.match(/class="landing-feed-item"/g) ?? []).length > 4)
-      failures.push('Homepage must show at most four recent articles');
-    if (
-      !html.includes('id="recent"') ||
-      !html.includes('href="#recent"') ||
-      !html.includes('data-home-clock') ||
-      !html.includes('data-home-words')
-    )
-      failures.push('Missing two-screen homepage controls');
+    if (homeScreens.join(',') !== 'intro')
+      failures.push('Homepage must contain exactly one intro screen');
+    if (/landing-feed-item|id="recent"|href="#recent"|home-words-controls|data-word-next|data-word-pause/.test(html))
+      failures.push('Homepage must not contain the recent feed or visible rotation controls');
+    const identity = html.match(/<a\b[^>]*class="landing-identity"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
+    if (!identity.includes('src="/img/me.jpg"') || /<span\b/.test(identity))
+      failures.push('Homepage must show the profile avatar without a visible name');
+    for (const marker of ['data-home-clock', 'data-home-words', 'data-word-current', 'data-word-toggle']) {
+      if (!html.includes(marker)) failures.push('Missing one-screen homepage control ' + marker);
+    }
     if (!existsSync(join(outputDirectory, 'patterns/basketball-doodles.svg')))
       failures.push('Missing homepage pattern');
     for (const href of [

@@ -9,10 +9,16 @@ function run(...args) {
   const result = spawnSync(npm, args, { stdio: 'inherit', shell: process.platform === 'win32' });
   assert.equal(result.status, 0, args.join(' ') + ' failed');
 }
-// 先执行客户端逻辑专项测试，覆盖时钟、搜索及头像菜单。
+// 先执行客户端逻辑专项测试，覆盖时钟、搜索、头像菜单及首页打字机。
 const clientTest = spawnSync(
   process.execPath,
-  ['--test', 'scripts/test-visible-clock.mjs', 'scripts/test-site-search.mjs', 'scripts/test-avatar-orbit.mjs'],
+  [
+    '--test',
+    'scripts/test-visible-clock.mjs',
+    'scripts/test-site-search.mjs',
+    'scripts/test-avatar-orbit.mjs',
+    'scripts/test-home-words.mjs'
+  ],
   { stdio: 'inherit' }
 );
 assert.equal(clientTest.status, 0, 'Client interaction test failed');
@@ -34,7 +40,6 @@ try {
   const url = '/2027/01/02/p0-regression-published/';
   assert(existsSync('dist' + url + 'index.html'));
   for (const page of [
-    'index.html',
     'archives/index.html',
     'categories/P0Regression/index.html',
     'tags/P0RegressionTag/index.html',
@@ -157,9 +162,12 @@ try {
       'Home words do not match words page: ' + text
     );
   }
+  assert(home.includes('data-word-toggle'), 'Missing accessible typing pause control');
+  assert(!/home-words-controls|data-word-next|data-word-pause/.test(home), 'Old rotation controls remain');
+  assert(!home.includes(url), 'Homepage must not list recent articles');
   assert(
-    home.includes('data-word-next') && home.includes('data-word-pause'),
-    'Missing home rotation controls'
+    [...home.matchAll(/data-home-screen="([^"]+)"/g)].map((match) => match[1]).join(',') === 'intro',
+    'Homepage must have one screen'
   );
   console.log('Court theme tag cloud, one-liners and avatar orbit verified.');
   console.log('P1 full-text search, dynamic archive/taxonomy, XML and draft regression passed.');
