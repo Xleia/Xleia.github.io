@@ -9,6 +9,7 @@
 </button>
 
 <script>
+  // 修改根元素主题属性并保存偏好；同步无障碍标签，存储不可用时仍能切换。
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
   if (toggle) {
@@ -29,7 +30,7 @@
       try {
         window.localStorage.setItem('xleia-theme', nextTheme);
       } catch {
-        // Private browsing or disabled storage: the current page can still switch.
+        // 隐私模式或本地存储不可用时，仅保留当前页面的主题切换。
       }
       refreshLabel();
     });

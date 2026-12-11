@@ -1,4 +1,5 @@
 ---
+// 首页随想组件：与随想页面共享 WORDS，去重并预留最长文本的高度，避免切换时布局跳动。
 import { WORDS } from '../data/words';
 const sentences = [...new Set(WORDS.map(word=>word.text.trim()).filter(Boolean))];
 ---

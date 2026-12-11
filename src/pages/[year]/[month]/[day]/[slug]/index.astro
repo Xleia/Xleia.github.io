@@ -1,10 +1,12 @@
 ---
+// 文章详情：按永久链接静态生成正文，补充分类、标签、阅读时间、相邻文章和目录。
 import { render, type CollectionEntry } from 'astro:content';
 import { getPublishedArticles, getArticlePath, articleDate, getCategories, getTags, groupPath } from '../../../../../utils/blog';
 import BaseLayout from '../../../../../layouts/BaseLayout.astro';
 import ArticleToc from '../../../../../components/ArticleToc.astro';
 import '../../../../../styles/article-reading.css';
 
+// 路由统一从文章公共服务取得，保留历史地址并自动支持新年份。
 export async function getStaticPaths() {
   const articles = await getPublishedArticles();
   return articles.map((article) => {
@@ -25,11 +27,13 @@ const { article } = Astro.props;
 const { Content, headings } = await render(article);
 const articles = await getPublishedArticles();
 const path = getArticlePath(article);
+// 文章按发布日期倒序排列，据此定位较新和较早的相邻文章。
 const current = articles.findIndex(item=>getArticlePath(item)===path);
 const newer = current>0 ? articles[current-1] : undefined;
 const older = current>=0 ? articles[current+1] : undefined;
 const categories = getCategories(articles).filter(group=>group.paths.includes(path));
 const tags = getTags(articles).filter(group=>group.paths.includes(path));
+// 根据中文字符与其他词汇数量粗略估算阅读分钟数，不作为精确阅读统计。
 const raw = article.body ?? '';
 const han = raw.match(/\p{Script=Han}/gu)?.length ?? 0;
 const words = raw.replace(/\p{Script=Han}/gu,' ').match(/[\p{L}\p{N}]+/gu)?.length ?? 0;

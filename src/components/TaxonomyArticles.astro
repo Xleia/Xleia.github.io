@@ -1,4 +1,5 @@
 ---
+// 分类/标签详情的文章集合组件：统一读取实际分类关系，并复用摘要卡片渲染。
 import { getArticlePath, getCategories, getTags, type Article } from '../utils/blog';
 import ArticleCard from './ArticleCard.astro';
 interface Props { articles: Article[]; allArticles: Article[] }

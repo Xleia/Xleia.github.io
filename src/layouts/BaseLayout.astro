@@ -1,4 +1,5 @@
 ---
+// 公共页面骨架：统一页面元数据、Canonical、RSS、导航、页脚与深浅色主题。
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { SITE } from '../data/site';
@@ -37,14 +38,14 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toSt
     <link rel="alternate" type="application/rss+xml" title="Xleia RSS" href="/rss.xml" />
     <title>{pageTitle}</title>
 
-    <!-- Apply the saved reading theme before the page paints. No React hydration required. -->
+    <!-- 绘制页面前读取保存的主题设置，避免闪烁；不需要 React hydration。 -->
     <script is:inline>
       (() => {
         let saved;
         try {
           saved = localStorage.getItem('xleia-theme');
         } catch {
-          // Storage can be blocked in private or restricted browser contexts.
+          // 隐私模式或受限浏览器可能禁止访问本地存储，此时使用默认深色主题。
         }
         document.documentElement.dataset.theme =
           saved === 'light' ? 'light' : 'dark';

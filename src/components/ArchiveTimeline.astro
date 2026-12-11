@@ -1,8 +1,10 @@
 ---
+// 通用文章时间轴：按年、月分组并保留永久链接；主归档页可额外输出搜索所需的元数据。
 import { articleDate, getArticlePath, getCategories, getTags, type Article } from '../utils/blog';
 import { archivePath } from '../utils/archive';
 interface Props { articles: Article[]; searchable?: boolean }
 const { articles, searchable = false } = Astro.props;
+// 年/月子归档只负责浏览；只有支持搜索的主归档需要构建分类和标签映射。
 const categories = searchable ? getCategories(articles) : [];
 const tags = searchable ? getTags(articles) : [];
 const membership = (article: Article, groups: typeof categories) => groups.filter(group => group.paths.includes(getArticlePath(article))).map(group=>group.slug);

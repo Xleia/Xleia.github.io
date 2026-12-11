@@ -1,4 +1,5 @@
 ---
+// 全部文章的唯一入口：以年月时间轴展示文章，并在同一页面进行全文搜索和分类筛选。
 import { getPublishedArticles, getCategories } from '../../utils/blog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
@@ -34,6 +35,7 @@ const categories = getCategories(articles);
   let index: Map<string, string> | undefined;
   let loading: Promise<void> | undefined;
 
+  // 先匹配页面现有元数据，索引加载完成后加入正文；同时隐藏无匹配的年月分组。
   function applyFilter() {
     const query = search?.value.trim() ?? '';
     const selectedCategory = category?.value ?? '';
@@ -60,6 +62,7 @@ const categories = getCategories(articles);
     if (empty) empty.hidden = visible !== 0;
   }
 
+  // 用户实际输入关键词后才加载静态 JSON，避免首次打开归档就下载全文索引。
   function loadIndex() {
     if (index || loading) return;
     if (status) status.textContent = '正在加载正文索引，当前先按标题、分类和标签筛选…';
