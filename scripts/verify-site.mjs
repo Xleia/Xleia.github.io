@@ -48,6 +48,28 @@ if (!existsSync(outputDirectory)) {
   throw new Error('dist/ not found. Run npm run build first.');
 }
 
+// 校验方案 B 字体确实随静态站点本地发布，并保留三份原始字体许可。
+const builtFiles = filesUnder(outputDirectory);
+const builtCss = builtFiles
+  .filter((file) => file.endsWith('.css'))
+  .map((file) => readFileSync(file, 'utf8'))
+  .join('\n');
+const fontFamilies = [
+  ['ibm-plex-sans', 'IBM Plex Sans Variable'],
+  ['noto-sans-sc', 'Noto Sans SC Variable'],
+  ['jetbrains-mono', 'JetBrains Mono Variable']
+];
+for (const [name, family] of fontFamilies) {
+  if (!builtCss.includes(family)) failures.push('Missing bundled font family: ' + family);
+  if (!builtFiles.some((file) => file.endsWith('.woff2') && file.includes(name)))
+    failures.push('Missing local WOFF2 font: ' + name);
+  const license = join(outputDirectory, 'licenses', name + '-OFL.txt');
+  if (!existsSync(license) || !readFileSync(license, 'utf8').includes('SIL OPEN FONT LICENSE'))
+    failures.push('Missing font license: ' + name);
+}
+if (/fonts\.(?:googleapis|gstatic)\.com/i.test(builtCss))
+  failures.push('Fonts must be served locally');
+
 // TypeScript/Astro 检查不会编译 GLSL，因此单独验证 WebGL2 阴影采样器的精度声明。
 const studioShaderSource = readFileSync('src/scripts/studio-webgl.ts', 'utf8');
 if (

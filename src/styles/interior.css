@@ -608,7 +608,7 @@ body:not([data-room='home']) .project-card:hover {
   font-size: 0.73rem;
 }
 .reading-page-heading h1 {
-  font-family: Georgia, 'Noto Serif SC', 'Noto Serif CJK SC', 'Songti SC', SimSun, serif;
+  font-family: var(--font-ui);
   font-weight: 650;
   letter-spacing: 0.03em;
   font-size: clamp(2rem, 4vw, 2.65rem);

@@ -22,3 +22,11 @@
 ## 导航精简
 
 主导航为首页、文章（原归档）、分类、标签、随笔、关于。搜索从顶部打开全站 dialog（兼容旧 /archives/#blog-search 锚点）；/blog/ 不再展示独立文章卡片列表，仅保留重定向。次级站点入口收纳在关于页头像的环形菜单中：悬停展开、触屏点击、键盘操作及 Escape 关闭；无 JavaScript 时直接显示三个链接。保留项目页面及第三方许可文件。首页从 WORDS 数据源逐字输入、停留、删除并循环显示随笔；移除可见操作栏，点击文字可暂停/继续。头像统一使用 me.jpg，昵称不展示，保留原站名字体。
+
+## 字体方案 B
+
+- 首页站名保留原衬线字体与排版。
+- 普通博客页面的英文与界面优先使用 IBM Plex Sans Variable，中文回退到 Noto Sans SC Variable。内页标题也统一使用该字体栈。
+- 时钟、代码及键盘快捷键使用 JetBrains Mono Variable；中文代码注释回退到 Noto Sans SC Variable。
+- 三个 Fontsource 可变字体均固定为 5.3.0，由 Astro/Vite 打包为本站 WOFF2 资源，按 Unicode 范围加载，不依赖外部字体 CDN。`tokens.css` 统一维护 `--font-ui` 和 `--font-mono`，`BaseLayout.astro` 负责导入字体。
+- 对应 SIL OFL 1.1 许可证随站点发布在 `/licenses/`。原版独立 Studio 场景保留既有字体样式。

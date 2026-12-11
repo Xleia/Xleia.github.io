@@ -40,3 +40,7 @@
 ## 个人介绍维护
 
 关于页的介绍正文使用 `src/content/about.md`。直接编辑 Markdown 即可更新段落、标题、图片等内容，无需修改 Astro 模板。该文件不在 `src/content/blog/` 文章集合中，不计入文章数量、归档、RSS 或全文搜索。站点签名与 GitHub 地址继续由 `src/data/site.ts` 维护，项目等入口仍通过头像环形菜单访问。
+
+## 字体维护
+
+全站普通博客页面采用方案 B：IBM Plex Sans（英文）、Noto Sans SC（中文）、JetBrains Mono（时钟和代码）。Fontsource 依赖固定为 5.3.0，执行 `npm ci` 安装。字体由公共布局本地打包；保留原站名字体。统一字体变量在 `src/styles/tokens.css`，每个字体的 OFL 许可原文保留在 `public/licenses/`。

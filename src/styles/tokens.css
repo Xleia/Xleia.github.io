@@ -13,6 +13,14 @@
   --color-focus: #f3b286;
   --color-shadow: rgb(16 18 19 / 12%);
 
+  /* 英文优先 IBM Plex Sans，中文使用 Noto Sans SC；代码和时钟使用等宽字体。 */
+  --font-ui:
+    'IBM Plex Sans Variable', 'Noto Sans SC Variable', 'Noto Sans CJK SC', 'Microsoft YaHei',
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'Noto Sans SC Variable', 'Noto Sans CJK SC', Consolas,
+    'Microsoft YaHei', monospace;
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;

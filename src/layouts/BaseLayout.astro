@@ -4,6 +4,10 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SearchDialog from '../components/SearchDialog.astro';
 import { SITE } from '../data/site';
+// 方案 B 的可变字体由 Vite 本地打包，浏览器按 Unicode 子集请求所需字形。
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource-variable/noto-sans-sc';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import '../styles/interior.css';
 
