@@ -388,7 +388,12 @@ for (const filename of htmlFiles) {
       : filenameFromRoot.endsWith('/index.html')
         ? '/' + filenameFromRoot.slice(0, -'index.html'.length)
         : '/' + filenameFromRoot;
-  const pageUrl = new URL(route, siteOrigin);
+  // 分类和标签使用与 groupPath 一致的逐段编码（包括 & 等保留字符）。
+  const taxonomyRoute = route.match(/^\/(categories|tags)\/([^/]+)\/$/);
+  const encodedRoute = taxonomyRoute
+    ? '/' + taxonomyRoute[1] + '/' + encodeURIComponent(taxonomyRoute[2]) + '/'
+    : route;
+  const pageUrl = new URL(encodedRoute, siteOrigin);
   const isArticleRoute =
     /^\/\d{4}\/\d{2}\/\d{2}\/(?:[^/]+\/)+$/.test(route) &&
     !Object.hasOwn(legacyAliases, route);
@@ -604,7 +609,7 @@ for (const filename of htmlFiles) {
     '/studio/visual/': '/',
     '/studio/sketch/': '/'
   };
-  const expectedCanonical = new URL(canonicalAliases[route] ?? route, siteOrigin).href;
+  const expectedCanonical = new URL(canonicalAliases[route] ?? encodedRoute, siteOrigin).href;
   if (
     !Object.hasOwn(canonicalAliases, route) &&
     !/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)

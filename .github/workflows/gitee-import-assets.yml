@@ -1,4 +1,5 @@
 name: Restore verified Gitee archive assets
+# 验收修正：分类保留字符编码与 Sitemap 一致。
 on:
   push:
     branches: [import/gitee-2023-notion]
