@@ -1,0 +1,1403 @@
+{
+  "source": "Notion archive + Gitee master ZIP (2026-11-20 offline backup)",
+  "imageSha256Inventory": "5f3e82355a8174767cb107831f454c6f5fc4290f8d7db7764772a075577a48c9",
+  "imageCount": 237,
+  "imageReferences": 238,
+  "routes": [
+    "/2023/07/24/SpringCloud学习笔记（二）微服务进阶/",
+    "/2023/07/25/Nacos服务注册临时实例转为非临时实例（非临时实例转为临时实例）报错/",
+    "/2023/07/28/刷题/算法/",
+    "/2023/07/31/git推送代码到远程仓库文件大小超过限制/",
+    "/2023/08/01/SpringCloud学习笔记（三）微服务应用/",
+    "/2023/08/02/2023最新国内maven仓库镜像地址/",
+    "/2023/08/07/Redisson框架出现NOAUTH-Authentication-required/",
+    "/2023/08/08/SpringCloud学习笔记（四）消息队列/",
+    "/2023/08/11/Elasticsearch学习笔记/",
+    "/2023/08/12/Docker容器学习笔记/",
+    "/2023/08/18/No-spring.config.import-property-has-been-defined报错/",
+    "/2023/08/18/使用MybatisPlus自动配置无法实例化报错/",
+    "/2023/08/22/模板引擎--FreeMarker/",
+    "/2023/08/23/Linux修改IP地址详细步骤/",
+    "/2023/08/23/分布式文件存储系统--MinIo/",
+    "/2023/08/24/MultipartFile上传文件超过大小--Maximum-upload-size-exceeded/"
+  ],
+  "articles": [
+    {
+      "route": "/2023/07/24/SpringCloud学习笔记（二）微服务进阶/",
+      "title": "SpringCloud学习笔记（二）微服务进阶",
+      "file": "src/content/blog/gitee-2023/2023-07-24-01.md",
+      "images": [
+        "/img/gitee-2023/mdImg/springcloud/24.png",
+        "/img/gitee-2023/mdImg/springcloud/25.png",
+        "/img/gitee-2023/mdImg/springcloud/26.png",
+        "/img/gitee-2023/mdImg/springcloud/27.png",
+        "/img/gitee-2023/mdImg/springcloud/28.png",
+        "/img/gitee-2023/mdImg/springcloud/29.png",
+        "/img/gitee-2023/mdImg/springcloud/30.png",
+        "/img/gitee-2023/mdImg/springcloud/31.png",
+        "/img/gitee-2023/mdImg/springcloud/32.png",
+        "/img/gitee-2023/mdImg/springcloud/33.png",
+        "/img/gitee-2023/mdImg/springcloud/34.png",
+        "/img/gitee-2023/mdImg/springcloud/35.png",
+        "/img/gitee-2023/mdImg/springcloud/36.png",
+        "/img/gitee-2023/mdImg/springcloud/37.png",
+        "/img/gitee-2023/mdImg/springcloud/38.png",
+        "/img/gitee-2023/mdImg/springcloud/39.png",
+        "/img/gitee-2023/mdImg/springcloud/40.png",
+        "/img/gitee-2023/mdImg/springcloud/41.png",
+        "/img/gitee-2023/mdImg/springcloud/42.png",
+        "/img/gitee-2023/mdImg/springcloud/43.png",
+        "/img/gitee-2023/mdImg/springcloud/44.png",
+        "/img/gitee-2023/mdImg/springcloud/45.png",
+        "/img/gitee-2023/mdImg/springcloud/46.png",
+        "/img/gitee-2023/mdImg/springcloud/47.png",
+        "/img/gitee-2023/mdImg/springcloud/48.png",
+        "/img/gitee-2023/mdImg/springcloud/49.png",
+        "/img/gitee-2023/mdImg/springcloud/50.png",
+        "/img/gitee-2023/mdImg/springcloud/51.png",
+        "/img/gitee-2023/mdImg/springcloud/52.png",
+        "/img/gitee-2023/mdImg/springcloud/53.png",
+        "/img/gitee-2023/mdImg/springcloud/54.png",
+        "/img/gitee-2023/mdImg/springcloud/55.png",
+        "/img/gitee-2023/mdImg/springcloud/56.png",
+        "/img/gitee-2023/mdImg/springcloud/57.png",
+        "/img/gitee-2023/mdImg/springcloud/58.png",
+        "/img/gitee-2023/mdImg/springcloud/59.png",
+        "/img/gitee-2023/mdImg/springcloud/60.png",
+        "/img/gitee-2023/mdImg/springcloud/61.png",
+        "/img/gitee-2023/mdImg/springcloud/62.png",
+        "/img/gitee-2023/mdImg/springcloud/63.png",
+        "/img/gitee-2023/mdImg/springcloud/64.png",
+        "/img/gitee-2023/mdImg/springcloud/65.png",
+        "/img/gitee-2023/mdImg/springcloud/66.png",
+        "/img/gitee-2023/mdImg/springcloud/67.png",
+        "/img/gitee-2023/mdImg/springcloud/68.png",
+        "/img/gitee-2023/mdImg/springcloud/69.png",
+        "/img/gitee-2023/mdImg/springcloud/70.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/07/25/Nacos服务注册临时实例转为非临时实例（非临时实例转为临时实例）报错/",
+      "title": "Nacos服务注册临时实例转为非临时实例（非临时实例转为临时实例）报错",
+      "file": "src/content/blog/gitee-2023/2023-07-25-02.md",
+      "images": [],
+      "table": false
+    },
+    {
+      "route": "/2023/07/28/刷题/算法/",
+      "title": "刷题本",
+      "file": "src/content/blog/gitee-2023/2023-07-28-03.md",
+      "images": [
+        "/img/gitee-2023/mdImg/others/1.png",
+        "/img/gitee-2023/mdImg/others/2.png",
+        "/img/gitee-2023/mdImg/others/3.png",
+        "/img/gitee-2023/mdImg/others/3.png",
+        "/img/gitee-2023/mdImg/others/4.png",
+        "/img/gitee-2023/mdImg/others/5.png",
+        "/img/gitee-2023/mdImg/others/6.png",
+        "/img/gitee-2023/mdImg/others/7.png",
+        "/img/gitee-2023/mdImg/others/8.png",
+        "/img/gitee-2023/mdImg/others/9.png",
+        "/img/gitee-2023/mdImg/others/10.png",
+        "/img/gitee-2023/mdImg/others/11.png",
+        "/img/gitee-2023/mdImg/others/12.png",
+        "/img/gitee-2023/mdImg/others/13.png",
+        "/img/gitee-2023/mdImg/others/14.png",
+        "/img/gitee-2023/mdImg/others/15.png",
+        "/img/gitee-2023/mdImg/others/16.png",
+        "/img/gitee-2023/mdImg/others/17.png",
+        "/img/gitee-2023/mdImg/others/18.png",
+        "/img/gitee-2023/mdImg/others/19.png",
+        "/img/gitee-2023/mdImg/others/20.png",
+        "/img/gitee-2023/mdImg/others/21.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/07/31/git推送代码到远程仓库文件大小超过限制/",
+      "title": "git推送代码到远程仓库文件大小超过限制",
+      "file": "src/content/blog/gitee-2023/2023-07-31-04.md",
+      "images": [],
+      "table": false
+    },
+    {
+      "route": "/2023/08/01/SpringCloud学习笔记（三）微服务应用/",
+      "title": "SpringCloud学习笔记（三）微服务应用",
+      "file": "src/content/blog/gitee-2023/2023-08-01-05.md",
+      "images": [
+        "/img/gitee-2023/mdImg/springcloud/71.png",
+        "/img/gitee-2023/mdImg/springcloud/72.png",
+        "/img/gitee-2023/mdImg/springcloud/73.png",
+        "/img/gitee-2023/mdImg/springcloud/74.png",
+        "/img/gitee-2023/mdImg/springcloud/75.png",
+        "/img/gitee-2023/mdImg/springcloud/76.png",
+        "/img/gitee-2023/mdImg/springcloud/77.png",
+        "/img/gitee-2023/mdImg/springcloud/78.png",
+        "/img/gitee-2023/mdImg/springcloud/79.png",
+        "/img/gitee-2023/mdImg/springcloud/80.png",
+        "/img/gitee-2023/mdImg/springcloud/81.png",
+        "/img/gitee-2023/mdImg/springcloud/82.png",
+        "/img/gitee-2023/mdImg/springcloud/83.png",
+        "/img/gitee-2023/mdImg/springcloud/84.png",
+        "/img/gitee-2023/mdImg/springcloud/85.png",
+        "/img/gitee-2023/mdImg/springcloud/86.png",
+        "/img/gitee-2023/mdImg/springcloud/87.png",
+        "/img/gitee-2023/mdImg/springcloud/88.png",
+        "/img/gitee-2023/mdImg/springcloud/89.png",
+        "/img/gitee-2023/mdImg/springcloud/90.png",
+        "/img/gitee-2023/mdImg/springcloud/91.png",
+        "/img/gitee-2023/mdImg/springcloud/92.png",
+        "/img/gitee-2023/mdImg/springcloud/93.png",
+        "/img/gitee-2023/mdImg/springcloud/94.png",
+        "/img/gitee-2023/mdImg/springcloud/95.png",
+        "/img/gitee-2023/mdImg/springcloud/96.png",
+        "/img/gitee-2023/mdImg/springcloud/97.png",
+        "/img/gitee-2023/mdImg/springcloud/98.png",
+        "/img/gitee-2023/mdImg/springcloud/99.png",
+        "/img/gitee-2023/mdImg/springcloud/100.png",
+        "/img/gitee-2023/mdImg/springcloud/101.png",
+        "/img/gitee-2023/mdImg/springcloud/102.png",
+        "/img/gitee-2023/mdImg/springcloud/103.png",
+        "/img/gitee-2023/mdImg/springcloud/104.png",
+        "/img/gitee-2023/mdImg/springcloud/105.png",
+        "/img/gitee-2023/mdImg/springcloud/106.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/02/2023最新国内maven仓库镜像地址/",
+      "title": "2023最新国内maven仓库镜像地址",
+      "file": "src/content/blog/gitee-2023/2023-08-02-06.md",
+      "images": [],
+      "table": false
+    },
+    {
+      "route": "/2023/08/07/Redisson框架出现NOAUTH-Authentication-required/",
+      "title": "Redisson框架出现NOAUTH Authentication required...",
+      "file": "src/content/blog/gitee-2023/2023-08-07-07.md",
+      "images": [
+        "/img/gitee-2023/mdImg/bug/1.png",
+        "/img/gitee-2023/mdImg/bug/2.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/08/SpringCloud学习笔记（四）消息队列/",
+      "title": "SpringCloud学习笔记（四）消息队列",
+      "file": "src/content/blog/gitee-2023/2023-08-08-08.md",
+      "images": [
+        "/img/gitee-2023/mdImg/messageQueue/1.png",
+        "/img/gitee-2023/mdImg/messageQueue/2.png",
+        "/img/gitee-2023/mdImg/messageQueue/3.png",
+        "/img/gitee-2023/mdImg/messageQueue/4.png",
+        "/img/gitee-2023/mdImg/messageQueue/5.png",
+        "/img/gitee-2023/mdImg/messageQueue/6.png",
+        "/img/gitee-2023/mdImg/messageQueue/7.png",
+        "/img/gitee-2023/mdImg/messageQueue/8.png",
+        "/img/gitee-2023/mdImg/messageQueue/9.png",
+        "/img/gitee-2023/mdImg/messageQueue/10.png",
+        "/img/gitee-2023/mdImg/messageQueue/11.png",
+        "/img/gitee-2023/mdImg/messageQueue/12.png",
+        "/img/gitee-2023/mdImg/messageQueue/13.png",
+        "/img/gitee-2023/mdImg/messageQueue/14.png",
+        "/img/gitee-2023/mdImg/messageQueue/15.png",
+        "/img/gitee-2023/mdImg/messageQueue/16.png",
+        "/img/gitee-2023/mdImg/messageQueue/17.png",
+        "/img/gitee-2023/mdImg/messageQueue/18.png",
+        "/img/gitee-2023/mdImg/messageQueue/19.png",
+        "/img/gitee-2023/mdImg/messageQueue/20.png",
+        "/img/gitee-2023/mdImg/messageQueue/21.png",
+        "/img/gitee-2023/mdImg/messageQueue/22.png",
+        "/img/gitee-2023/mdImg/messageQueue/23.png",
+        "/img/gitee-2023/mdImg/messageQueue/24.png",
+        "/img/gitee-2023/mdImg/messageQueue/25.png",
+        "/img/gitee-2023/mdImg/messageQueue/26.png",
+        "/img/gitee-2023/mdImg/messageQueue/27.png",
+        "/img/gitee-2023/mdImg/messageQueue/28.png",
+        "/img/gitee-2023/mdImg/messageQueue/29.png",
+        "/img/gitee-2023/mdImg/messageQueue/30.png",
+        "/img/gitee-2023/mdImg/messageQueue/31.png",
+        "/img/gitee-2023/mdImg/messageQueue/32.png",
+        "/img/gitee-2023/mdImg/messageQueue/33.png",
+        "/img/gitee-2023/mdImg/messageQueue/34.png",
+        "/img/gitee-2023/mdImg/messageQueue/35.png",
+        "/img/gitee-2023/mdImg/messageQueue/36.png",
+        "/img/gitee-2023/mdImg/messageQueue/37.png",
+        "/img/gitee-2023/mdImg/messageQueue/38.png",
+        "/img/gitee-2023/mdImg/messageQueue/39.png",
+        "/img/gitee-2023/mdImg/messageQueue/40.png",
+        "/img/gitee-2023/mdImg/messageQueue/41.png",
+        "/img/gitee-2023/mdImg/messageQueue/42.png",
+        "/img/gitee-2023/mdImg/messageQueue/43.png",
+        "/img/gitee-2023/mdImg/messageQueue/44.png",
+        "/img/gitee-2023/mdImg/messageQueue/45.png",
+        "/img/gitee-2023/mdImg/messageQueue/46.png",
+        "/img/gitee-2023/mdImg/messageQueue/47.png",
+        "/img/gitee-2023/mdImg/messageQueue/48.png",
+        "/img/gitee-2023/mdImg/messageQueue/49.png"
+      ],
+      "table": true
+    },
+    {
+      "route": "/2023/08/11/Elasticsearch学习笔记/",
+      "title": "Elasticsearch学习笔记",
+      "file": "src/content/blog/gitee-2023/2023-08-11-09.md",
+      "images": [
+        "/img/gitee-2023/mdImg/elasticsearch/1.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/12/Docker容器学习笔记/",
+      "title": "Docker容器技术",
+      "file": "src/content/blog/gitee-2023/2023-08-12-10.md",
+      "images": [
+        "/img/gitee-2023/mdImg/Docker/1.png",
+        "/img/gitee-2023/mdImg/Docker/2.png",
+        "/img/gitee-2023/mdImg/Docker/3.png",
+        "/img/gitee-2023/mdImg/Docker/52.png",
+        "/img/gitee-2023/mdImg/Docker/4.png",
+        "/img/gitee-2023/mdImg/Docker/5.png",
+        "/img/gitee-2023/mdImg/Docker/6.png",
+        "/img/gitee-2023/mdImg/Docker/7.png",
+        "/img/gitee-2023/mdImg/Docker/8.png",
+        "/img/gitee-2023/mdImg/Docker/9.png",
+        "/img/gitee-2023/mdImg/Docker/10.png",
+        "/img/gitee-2023/mdImg/Docker/11.png",
+        "/img/gitee-2023/mdImg/Docker/12.png",
+        "/img/gitee-2023/mdImg/Docker/13.png",
+        "/img/gitee-2023/mdImg/Docker/14.png",
+        "/img/gitee-2023/mdImg/Docker/15.png",
+        "/img/gitee-2023/mdImg/Docker/16.png",
+        "/img/gitee-2023/mdImg/Docker/17.png",
+        "/img/gitee-2023/mdImg/Docker/18.png",
+        "/img/gitee-2023/mdImg/Docker/19.png",
+        "/img/gitee-2023/mdImg/Docker/20.png",
+        "/img/gitee-2023/mdImg/Docker/21.png",
+        "/img/gitee-2023/mdImg/Docker/22.png",
+        "/img/gitee-2023/mdImg/Docker/24.png",
+        "/img/gitee-2023/mdImg/Docker/23.png",
+        "/img/gitee-2023/mdImg/Docker/25.png",
+        "/img/gitee-2023/mdImg/Docker/26.png",
+        "/img/gitee-2023/mdImg/Docker/27.png",
+        "/img/gitee-2023/mdImg/Docker/28.png",
+        "/img/gitee-2023/mdImg/Docker/29.png",
+        "/img/gitee-2023/mdImg/Docker/30.png",
+        "/img/gitee-2023/mdImg/Docker/31.png",
+        "/img/gitee-2023/mdImg/Docker/32.png",
+        "/img/gitee-2023/mdImg/Docker/33.png",
+        "/img/gitee-2023/mdImg/Docker/34.png",
+        "/img/gitee-2023/mdImg/Docker/35.png",
+        "/img/gitee-2023/mdImg/Docker/36.png",
+        "/img/gitee-2023/mdImg/Docker/37.png",
+        "/img/gitee-2023/mdImg/Docker/38.png",
+        "/img/gitee-2023/mdImg/Docker/39.png",
+        "/img/gitee-2023/mdImg/Docker/40.png",
+        "/img/gitee-2023/mdImg/Docker/41.png",
+        "/img/gitee-2023/mdImg/Docker/42.png",
+        "/img/gitee-2023/mdImg/Docker/43.png",
+        "/img/gitee-2023/mdImg/Docker/44.png",
+        "/img/gitee-2023/mdImg/Docker/45.png",
+        "/img/gitee-2023/mdImg/Docker/46.png",
+        "/img/gitee-2023/mdImg/Docker/47.png",
+        "/img/gitee-2023/mdImg/Docker/48.png",
+        "/img/gitee-2023/mdImg/Docker/49.png",
+        "/img/gitee-2023/mdImg/Docker/50.png",
+        "/img/gitee-2023/mdImg/Docker/51.png",
+        "/img/gitee-2023/mdImg/Docker/53.png",
+        "/img/gitee-2023/mdImg/Docker/54.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/18/No-spring.config.import-property-has-been-defined报错/",
+      "title": "No spring.config.import property has been defined报错",
+      "file": "src/content/blog/gitee-2023/2023-08-18-11.md",
+      "images": [
+        "/img/gitee-2023/mdImg/bug/4.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/18/使用MybatisPlus自动配置无法实例化报错/",
+      "title": "使用MybatisPlus自动配置无法实例化报错",
+      "file": "src/content/blog/gitee-2023/2023-08-18-12.md",
+      "images": [
+        "/img/gitee-2023/mdImg/bug/3.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/22/模板引擎--FreeMarker/",
+      "title": "模板引擎--FreeMarker",
+      "file": "src/content/blog/gitee-2023/2023-08-22-13.md",
+      "images": [
+        "/img/gitee-2023/mdImg/freemarker/1.png",
+        "/img/gitee-2023/mdImg/freemarker/2.png",
+        "/img/gitee-2023/mdImg/freemarker/3.png",
+        "/img/gitee-2023/mdImg/freemarker/4.png",
+        "/img/gitee-2023/mdImg/freemarker/5.png",
+        "/img/gitee-2023/mdImg/freemarker/6.png",
+        "/img/gitee-2023/mdImg/freemarker/7.png",
+        "/img/gitee-2023/mdImg/freemarker/8.png",
+        "/img/gitee-2023/mdImg/freemarker/9.png",
+        "/img/gitee-2023/mdImg/freemarker/10.png",
+        "/img/gitee-2023/mdImg/freemarker/11.png",
+        "/img/gitee-2023/mdImg/freemarker/12.png",
+        "/img/gitee-2023/mdImg/freemarker/13.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/23/Linux修改IP地址详细步骤/",
+      "title": "CentOS7修改IP地址步骤",
+      "file": "src/content/blog/gitee-2023/2023-08-23-14.md",
+      "images": [
+        "/img/gitee-2023/mdImg/linux/1.png",
+        "/img/gitee-2023/mdImg/linux/2.png",
+        "/img/gitee-2023/mdImg/linux/3.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/23/分布式文件存储系统--MinIo/",
+      "title": "分布式文件存储系统--MinIo",
+      "file": "src/content/blog/gitee-2023/2023-08-23-15.md",
+      "images": [
+        "/img/gitee-2023/mdImg/minio/1.png",
+        "/img/gitee-2023/mdImg/minio/2.png",
+        "/img/gitee-2023/mdImg/minio/3.png",
+        "/img/gitee-2023/mdImg/minio/4.png",
+        "/img/gitee-2023/mdImg/minio/5.png",
+        "/img/gitee-2023/mdImg/minio/6.png",
+        "/img/gitee-2023/mdImg/minio/7.png"
+      ],
+      "table": false
+    },
+    {
+      "route": "/2023/08/24/MultipartFile上传文件超过大小--Maximum-upload-size-exceeded/",
+      "title": "MultipartFile上传文件超过大小--Maximum upload size exceeded",
+      "file": "src/content/blog/gitee-2023/2023-08-24-16.md",
+      "images": [
+        "/img/gitee-2023/mdImg/bug/5.png",
+        "/img/gitee-2023/mdImg/bug/6.png"
+      ],
+      "table": false
+    }
+  ],
+  "files": [
+    {
+      "path": "src/content/blog/gitee-2023/2023-07-24-01.md",
+      "sha": "4625e66cc40f8157888cbd46c5cc2adb60f0b4a3"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-07-25-02.md",
+      "sha": "d4ce88b5052cdc4b340a1436b085538c7030a7b4"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-07-28-03.md",
+      "sha": "3ef39fb12cc27c77598a7e8d4e0ce8ba7c477fd3"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-07-31-04.md",
+      "sha": "c60d7b83b01b934dd99fb94e2ea985e9197a5190"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-01-05.md",
+      "sha": "9d1365852b24cc29a50f3fd1cbf7a661e5e90cf2"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-02-06.md",
+      "sha": "bed5a4506c74c7fde2c01ec8e71cd6011763c066"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-07-07.md",
+      "sha": "fa4853eb33026035d58ae6e8509464e46442e1a6"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-08-08.md",
+      "sha": "027225b21dc1c1a592aa1f9907f3d34d9b1d3489"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-11-09.md",
+      "sha": "b06b835b4d0712ee1a5f0962e0521d33024d8f71"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-12-10.md",
+      "sha": "96d36aadc1f3cf9e544c4dd7e281b560d6e916df"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-18-11.md",
+      "sha": "2f5d1944da58c04616bcc8f8da41e024c3828ab8"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-18-12.md",
+      "sha": "04dc669833ddca9f597066784875c3e535a1b757"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-22-13.md",
+      "sha": "f94efbd5d0ee9aa1ee84263df9f64d0e10badcc9"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-23-14.md",
+      "sha": "9c15fc43d507597013c0859e8ac61fe660493a68"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-23-15.md",
+      "sha": "c200f540829b2ff12f9f494e8f2af0f27508b0ab"
+    },
+    {
+      "path": "src/content/blog/gitee-2023/2023-08-24-16.md",
+      "sha": "c085f0091ce1ef14cc63e4d204c26c6bef8ad11a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/1.png",
+      "sha": "99218680ba299b0b0f1c3561e3882bd755cf62e9"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/10.png",
+      "sha": "9c7365a0074acdcb3889cea9fc926983b2ea7489"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/11.png",
+      "sha": "ae22f29c6a7c40a66ae142d6d5b42517b456fe7d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/12.png",
+      "sha": "ac28065e3ce1643e839dc1edcd5e0c876cab4454"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/13.png",
+      "sha": "cf5637a579e8b3d38c3efe5c98f17b66881c156b"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/14.png",
+      "sha": "c4322b0d82442c097870f975d44789b3d19bbe09"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/15.png",
+      "sha": "20147c2e97add0ec1798f9b9e5255ed1e9c33311"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/16.png",
+      "sha": "0c345a40ad893105e96f4f4bc4a9aa57f11ef19e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/17.png",
+      "sha": "12819fb5b8e909da91940e78bbc73a5b5b4eb262"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/18.png",
+      "sha": "eb3f1be2625dd6874b4ceaf51b6605c99ad81ac4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/19.png",
+      "sha": "c5c4f497e1d9247e5c506099f94b5420f892fcb8"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/2.png",
+      "sha": "15e514144395099e78c3ff08501881b4038d5676"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/20.png",
+      "sha": "7548d0af3b02db8077da9d560294ca59018f99b3"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/21.png",
+      "sha": "314c78a8506597ebaa6008d667d62292ed5b8f2c"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/22.png",
+      "sha": "c9461240dbdea90828fa9a0db3e36ac36c5cfb21"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/23.png",
+      "sha": "fb01d8acfdb0d177ff56bebea5d49922d1d5ca33"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/24.png",
+      "sha": "8989a6189874244c7bd5dda53b92056abad03262"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/25.png",
+      "sha": "467279563bee38522308248c9a31be477d46e082"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/26.png",
+      "sha": "660a3f3badbd436594b023b26ca34160987ad960"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/27.png",
+      "sha": "6408c2c818617075493fe7111f051176ff94249a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/28.png",
+      "sha": "f26050b2f448a31c45bdc2df73d91ee247c185c7"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/29.png",
+      "sha": "28d0ba5c8ec1b86d52bfe40bce5c4c185902141e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/3.png",
+      "sha": "8bb66d2cd78769e26b6a401813898648a33cff76"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/30.png",
+      "sha": "3563de9aecef59cad765b69c8a3d73337617992c"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/31.png",
+      "sha": "8df40bab6803133b28cac6c646a293a5a5f8a31a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/32.png",
+      "sha": "9e0cd64d951be054a80b32b302d8f2fbeb2bf673"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/33.png",
+      "sha": "a1be950a814dd47dc1782c81b6653c31d8623401"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/34.png",
+      "sha": "8fe92a0c521cf59b634682c44feb47ea11311643"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/35.png",
+      "sha": "21797a709873cecc3325997a4a42dffab49e087a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/36.png",
+      "sha": "9d83f8207b5fd2dfdc2149f3aafe57cbcb0a4677"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/37.png",
+      "sha": "8f9734acee6868118bbeca624eefe6a2bf451547"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/38.png",
+      "sha": "f7fb1f3e5813f71bc7b4a5e69cefeae8edb51537"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/39.png",
+      "sha": "a53d797659b2943754ca80af105ab7df38964391"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/4.png",
+      "sha": "87ab7f1915a6189895f45e8a3afde44c467989d4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/40.png",
+      "sha": "77b3b66c7de686e8e5d2816098ef25d4f891039c"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/41.png",
+      "sha": "ade382253e32f6e94e35b7c336b12d6415d55cf9"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/42.png",
+      "sha": "790a0b41411219a84cc87d7a9ad81646297fa566"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/43.png",
+      "sha": "9f8469d5d63d1945ebb3f1c1c1ef5bb8915f4df4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/44.png",
+      "sha": "a0c38e1c6d6e87aab0dabcc77984de05b3d52ee5"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/45.png",
+      "sha": "1104e9e0949c719f7847a5036cb41c5ec63d7cd3"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/46.png",
+      "sha": "dc6201c8ad55607406477df06dc555d3facec566"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/47.png",
+      "sha": "5e5d63a026db69da47c63394989e2c7b1507855d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/48.png",
+      "sha": "7193e98ee8626952f9a787baa1ad39e371dc5346"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/49.png",
+      "sha": "37d19b7bcf3d6c606850f429426d2e8c46426896"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/5.png",
+      "sha": "311142f202146fc66c2fd47a500d029c27282a02"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/50.png",
+      "sha": "dbf5c846b2e0e9b544df4d84f4952ca2aa9a608e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/51.png",
+      "sha": "7e1434744191cc7aa0fe4ae7fdce4229f439b97e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/52.png",
+      "sha": "151d172cf7cebb611ac62b572767c2f03a9a9c9f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/53.png",
+      "sha": "f9a44799e22025a91320c290833764b575be51bb"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/54.png",
+      "sha": "2e1e56f8e23a32de968f529f1dec4901c0c37ef2"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/6.png",
+      "sha": "1f8a568362002e8bdd6702119689d9631cdfa71f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/7.png",
+      "sha": "3d25855b1779618dbd384830d3694211caa9c9c7"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/8.png",
+      "sha": "171bfcbef6664b4b27d23e3339959a1367827e5d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/Docker/9.png",
+      "sha": "8d44a7752b9edd0f416a7c4e91094f379399d939"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/bug/1.png",
+      "sha": "5d74dde9e290c2c21f77030db643e93d8096aa1e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/bug/2.png",
+      "sha": "189d28abbabaaacadfd97d1129df2a32ab8bbaf8"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/bug/3.png",
+      "sha": "cd5ece21566cea81a1dbe85163b017f0f6739675"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/bug/4.png",
+      "sha": "2d2df16f6bc23b77ba7d9c0d400a78ece6b68e15"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/bug/5.png",
+      "sha": "0ed9f2b12bcd34377763b479f4f8e23f4a1a8fc4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/bug/6.png",
+      "sha": "deb28c8a16addecefb72fd59cac936c39afe6619"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/elasticsearch/1.png",
+      "sha": "6659ed8c71ffc782e85293a074da9f0f80631b51"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/1.png",
+      "sha": "fd1473c45102fa738366aa5d6b426230ef01418f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/10.png",
+      "sha": "97e173fc68289ed44faa31a78b5cfecc92dbd2ab"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/11.png",
+      "sha": "4bb866b2c5627e0cb2a7cf7fb0c101b40777aca4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/12.png",
+      "sha": "4ba7073deffded9b910423255868c52e35c5f9aa"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/13.png",
+      "sha": "6dbf5d69bd0284a4048340d5acfe04a44d11baef"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/2.png",
+      "sha": "0924917dac5ef8e42b7dc02d84780c7559b6425d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/3.png",
+      "sha": "9e637ea454091b3944fa49ca227b90302e1fb91c"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/4.png",
+      "sha": "8066131572899e41dd71a9d9e734b4bb85e6ac0b"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/5.png",
+      "sha": "f0f31e473ddfff81eb4c4b33327d53ff1021c71f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/6.png",
+      "sha": "c5f271ea298773299396a88e18276be3db463baf"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/7.png",
+      "sha": "584fa104608b5e767fbf0d057eec871e8638b524"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/8.png",
+      "sha": "1f8352364993fa210d1421df69c08bf53ac6142d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/freemarker/9.png",
+      "sha": "0666957311efb5c36d845afe78f87ac92ef3bfe9"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/linux/1.png",
+      "sha": "457b92c6f6c21b681fb3022e050526b28a7dd6ea"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/linux/2.png",
+      "sha": "01269b2bf2ba94c55fdeeccaebaa5c9bb928bbc4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/linux/3.png",
+      "sha": "053abd023f9b6f68116d14f20d37ff731854a003"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/1.png",
+      "sha": "53671c1f276dc50ea30146705ca82f2e5abb91b7"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/10.png",
+      "sha": "97c0f2a3dc048329ad8f12e5ef78ad430d31490c"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/11.png",
+      "sha": "a20cf4eee3706b9520ebe6065e8c1ab63f802345"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/12.png",
+      "sha": "cfea20c72f2f0ef198411d7bf227dcc89a5a67ad"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/13.png",
+      "sha": "38557167b35c75525c5c774d82b298d1e4186b33"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/14.png",
+      "sha": "ea81ee9c19a3ebe31d0b61ac38799bc8a4ad0eeb"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/15.png",
+      "sha": "1a9f7eaf35fdf911b199c471ef36e26629739585"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/16.png",
+      "sha": "60727fb802960d8273cae4544f924e85e78adfa9"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/17.png",
+      "sha": "11d021250bde20bc1617bb6862acb51a4a13c7d4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/18.png",
+      "sha": "796766bd6c5af3b8946dd898e251fe3ce61c8c81"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/19.png",
+      "sha": "236faccbc7b939ae76a3011b5afabd31aae2a557"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/2.png",
+      "sha": "d98332473fb585194fdebf599aa0db1dfb52e100"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/20.png",
+      "sha": "e078cf2d3a4c13d427a22b60aaab2f4da4f08736"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/21.png",
+      "sha": "666df342424a4b43253331fadea373673c8f3c6f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/22.png",
+      "sha": "f964ad57e6295ca7697ae98513b2f7776676facf"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/23.png",
+      "sha": "8cee3f14ab06d7732aeaf6f41c6ca387b7db8fcc"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/24.png",
+      "sha": "26282014575c5e7931abbaa09a2aef8434f9ee71"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/25.png",
+      "sha": "b64725875dec2adb723871214dee00108fb5c081"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/26.png",
+      "sha": "4052bd70c49f0a44b0eaeb86fc3634cb50ea647e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/27.png",
+      "sha": "ef37157bf2dee52a835bd0dd7db667890b2bc5a7"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/28.png",
+      "sha": "93fcba1d8ca2a86f29d6ce7e220b003fe1c54faf"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/29.png",
+      "sha": "026cf3abcdc92520cde560473d899de7efb6bb8c"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/3.png",
+      "sha": "d1fc3093a92b32a720a5ef515837345764d6e16b"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/30.png",
+      "sha": "d95fc061d264e3dc658004927d925413a3ad02ab"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/31.png",
+      "sha": "9837185205fd0cf9d4394d2cc6a316531ba77056"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/32.png",
+      "sha": "dba9dfde456abe530d0f548506c364e38d0267c0"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/33.png",
+      "sha": "b6bcd88d9a00662fdb152c1aca512c8775f9d15f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/34.png",
+      "sha": "033a098acbbd1c11bdf7882103f80f91bfc3c310"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/35.png",
+      "sha": "9c7d72c8070483e0416e030150dd9ecf895f9b87"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/36.png",
+      "sha": "32edf29f81f8df0c44f8755cb8d1a2f467ec31fb"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/37.png",
+      "sha": "20a0d10c16f309ce591b7fa2ce33d605e9ea03c9"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/38.png",
+      "sha": "b958478a287e20e6c1e1daf07d5549c3ffffc7dd"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/39.png",
+      "sha": "5e6780b2479c88e83d0053617fa4138889398c74"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/4.png",
+      "sha": "b3b62b10f6199d5b1a6badb02349d43e7dd3563d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/40.png",
+      "sha": "9b51b847bf5222268144f6652d81591acef5b656"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/41.png",
+      "sha": "c725855eb5d03c1902a006416be6703619e6dca5"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/42.png",
+      "sha": "1cbc2fd5a1d283f96fd6ccd925c484fbdf658d7f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/43.png",
+      "sha": "0257844e66193e24e62b45970009a1cfe1a6f0a0"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/44.png",
+      "sha": "cd6309e9187fb0b940794c645ef21a7d13e8054d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/45.png",
+      "sha": "a4f80d6c634405441abf9193109f8915579116b5"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/46.png",
+      "sha": "f2ebca1ae470b31519b442fa778a0bcd0381171e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/47.png",
+      "sha": "abfd6b1643d33a70a7aef762a21669b7afc3d72b"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/48.png",
+      "sha": "089c9864af280aee529af726cdf774271cecdd0d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/49.png",
+      "sha": "592cc7129d97237e73b37217f8109ee58bdd8a06"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/5.png",
+      "sha": "979a3f72ad3a83a42c2735f274603375a7506bd5"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/6.png",
+      "sha": "d25424e7451365fb2e6df123e0a6640058bab21a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/7.png",
+      "sha": "110c76ea3943114470d05719679f5bb40df4ae39"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/8.png",
+      "sha": "2c29e368aa6e36c86dfcc10a43d33d21aa6edc0a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/messageQueue/9.png",
+      "sha": "4d534d8c895e423f7a1d29390a7781ca977d3ba8"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/minio/1.png",
+      "sha": "f5e6daeb23039efc586330bf06aa0e6593e14a2d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/minio/2.png",
+      "sha": "bdab71db3af46d522a2a010abf5d615671124642"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/minio/3.png",
+      "sha": "febfab91c13d7b7a8ab6ad971c1e71a1f6ef3148"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/minio/4.png",
+      "sha": "0327dbfab54fd42c0c9678b01b5ab562a7fec217"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/minio/5.png",
+      "sha": "6eaee3b55d874f18c6753f6bdf0cd01993aaba49"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/minio/6.png",
+      "sha": "d0df4e5240f08ee4b78bd886e319dd7abb7cffe2"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/minio/7.png",
+      "sha": "676a4a1ea5d696628d08b2deac7ba0c9abf9642a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/1.png",
+      "sha": "336c2b786a1f367131e29a343636f32848a70f63"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/10.png",
+      "sha": "2bed175d8b807e9094253c9b670e206bc47b7007"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/11.png",
+      "sha": "554ff79d989a800160831f31e6ea6633cd1e4e12"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/12.png",
+      "sha": "adbf60e7ba7348fac47410a58e8974f9b8b109a1"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/13.png",
+      "sha": "f7995de07fb379df90264d6cec709f6fb7968bfd"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/14.png",
+      "sha": "3407d88e528dc90659f5dfc85ae6355f5d3f0ab8"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/15.png",
+      "sha": "3376085f3b85c1fc66fc75b42df1734ba0bcf8d6"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/16.png",
+      "sha": "c944c4ab1b57b967565f2c71d88374cf8ed90d8f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/17.png",
+      "sha": "0ed84ac54b190ac251cbc99b77b38be099f705be"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/18.png",
+      "sha": "feca9dfadd7fa74349d0d2e86618ea5abdbff272"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/19.png",
+      "sha": "5c5a0215019e3cd023d05f65311c170f415a1c76"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/2.png",
+      "sha": "676f48248889e4ecd04e8376afc1c8402f394e17"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/20.png",
+      "sha": "730e2986c0a4368459b6a2a9b589f588c95cc28e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/21.png",
+      "sha": "fb5e4e8ad518103add11a7c8aeabab845fff9d6e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/3.png",
+      "sha": "7682583fcd75846dd1790f1cf6de000d67d74c4b"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/4.png",
+      "sha": "0139ef3d37fc868a90d7256b3bad8a9f71ef1c8b"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/5.png",
+      "sha": "2bfd9d1a25bcdcea4536ab4aacd65b2c46da5598"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/6.png",
+      "sha": "34810f0323b8a1a8fbb4338e89234a227313dcdb"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/7.png",
+      "sha": "d11dc838baebe716bb8b53f068f22e9da154f4da"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/8.png",
+      "sha": "9c28d8bfccec49c6956f09abc5b1638b10bc4e4d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/others/9.png",
+      "sha": "9d7dd7a0a7c52510dfc3fe1b428d0cdc5f12d4ae"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/100.png",
+      "sha": "646fc63f24ea0073e23b5ec288b7cd52f729e876"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/101.png",
+      "sha": "6c869031eeef5a19be48c3267d628601fea9016a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/102.png",
+      "sha": "e1ab6eb35c678248af607bea529d930fb58e78a8"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/103.png",
+      "sha": "e64e326bac54eaadba658684c5611a3ec5db3f03"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/104.png",
+      "sha": "e38352a984e4280a67dda1b25712fe20dab8f496"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/105.png",
+      "sha": "e7314ee585a95f5f7d6553c499e544e4cf6e2e23"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/106.png",
+      "sha": "6d60f06db07e43f86999a68c2ecc6250d8da8aef"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/24.png",
+      "sha": "5a53a461924cc4ac996327c6fcd5b369a1887369"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/25.png",
+      "sha": "833670ab41f181755f76f150ba8dbbd590b89b7a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/26.png",
+      "sha": "bad96142cf84f6a68df3a8462aef6f280df9ccc3"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/27.png",
+      "sha": "0190ae228c77af2b3dfc0af495db21ce1d946c2d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/28.png",
+      "sha": "6506fed614b810f5371a17d598564d8d81812764"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/29.png",
+      "sha": "f73bbb6d3286b1ddb59331f560ec2c891ad824bf"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/30.png",
+      "sha": "3e28b5317ff084e8e9531e75741567af951541b2"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/31.png",
+      "sha": "293cd829a7d64239e877f1ad3aadd4afe32cc623"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/32.png",
+      "sha": "18a9d20e12e45079a15f64f1cd4f3c9c975c5887"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/33.png",
+      "sha": "9e96c5f604b2aa0cc6f2b47697a5f15da23161b5"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/34.png",
+      "sha": "ee03a5433d6b511a666c196e63ca752eee18c3fc"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/35.png",
+      "sha": "d7f4f39411a6d5bcb2d9270edc51332cf5765ac2"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/36.png",
+      "sha": "2011c63abb3e381accf26011ef5b7d590a69bf7a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/37.png",
+      "sha": "28b6dd07e8b7e0adf57cc5ccdf01f3915bf23956"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/38.png",
+      "sha": "16844520dbf007cc979416ca0cc11bdb6b6c9672"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/39.png",
+      "sha": "0789a5644cecd6537eb405d67ae0deea5a2d4e7f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/40.png",
+      "sha": "fb97db6c2028c8428678191766e375d8d05e02ff"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/41.png",
+      "sha": "ccc5a97e92dba839f09e597004c7ad531fd3efa3"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/42.png",
+      "sha": "c42e9b118fb097359bdcae418d2b391f31ac82a0"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/43.png",
+      "sha": "17b43cfe5f59415d28b0874052f407353a99fd3e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/44.png",
+      "sha": "b9f1f79c0c548b3c90ce088651750f1774ad7732"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/45.png",
+      "sha": "11993b96abc469ec0bd9138c7c4f31fe2e51b6a8"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/46.png",
+      "sha": "d2758cb4ff7297549d80dfd9819cc718d3dc494e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/47.png",
+      "sha": "0d43a3b1aaae92b7c0cf8ccda69d68e507500783"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/48.png",
+      "sha": "c7776d2250fd929896c22d472bdd9e511b074f1e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/49.png",
+      "sha": "1c5f83b18959f2c9dac2a37913ea71f431ee25e5"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/50.png",
+      "sha": "be3e32a61acf693305c3bf27cb2496ba3a07ab23"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/51.png",
+      "sha": "81a22b16ad06b7f67b4e1bbc2ce1915d7428abdc"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/52.png",
+      "sha": "56fc22707c718a195d528b905a6ecdf8d0aff426"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/53.png",
+      "sha": "f4fba22f14385bc36df98cfa7914c47811ae8d5f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/54.png",
+      "sha": "308cd42e9546927ab349480a78a4f5b5fe84c8e4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/55.png",
+      "sha": "85011bf34ef6bd14d7dae96476506882e999aaf4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/56.png",
+      "sha": "4d3d963862b93cded4cb344607d7226da9159d5a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/57.png",
+      "sha": "147f63e4b8bfa4d4991074737e3367053fd8e50c"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/58.png",
+      "sha": "478db0e389950e2bfa54df9a112afd291da8f2af"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/59.png",
+      "sha": "111774087f6546c0e0fcb49f1674b9e02117eb25"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/60.png",
+      "sha": "37244b9fb0be165f9cfb625cf6623923ee21528f"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/61.png",
+      "sha": "5ef75eb8e3c098147089d01606f6b2e489a17b92"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/62.png",
+      "sha": "abecabecd935ea31b08f31a8439a0bc000dd325a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/63.png",
+      "sha": "8e1628631ed22c334819cd93cf2e372330fc838a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/64.png",
+      "sha": "d72133d7ef29167c94cd16187de235c7ba30efe4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/65.png",
+      "sha": "c4ea9da51d6b879caa80b3e6882d7243ea8c1d10"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/66.png",
+      "sha": "298d0369b40290c445c34ddc67163e02a432e45c"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/67.png",
+      "sha": "ced17d0cfa5b9c83096ebf10363a3401baefa5de"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/68.png",
+      "sha": "459f8906209d021c63fce494204964cea20db3c9"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/69.png",
+      "sha": "f9eb7539e30a0b7aa0c98e9454ff3bf80911d5bd"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/70.png",
+      "sha": "c692cc476895e7fc4c38289ad12aea79b6cdf813"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/71.png",
+      "sha": "661517eccced6defaa7f0ef6904dabff5c917aba"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/72.png",
+      "sha": "a7e80af8350fd56b2993eca9bb1eef12e2d32088"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/73.png",
+      "sha": "266a42d0c5eedda67804da05f71db11d58624696"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/74.png",
+      "sha": "5b8ae5a44e9c15a99f0b0a7cbb3bb756ebe01ee5"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/75.png",
+      "sha": "a41b51fd1d4841c8956d2e195f309cb31062d7bc"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/76.png",
+      "sha": "94a3ff5b24af5bcb0591d822e9925b7bc83b3ba7"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/77.png",
+      "sha": "ca62a3ff3f2d26239320ae42ddd43b77fbcd7119"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/78.png",
+      "sha": "b4f8b47c117676bc4eaa8c078fbac8bc37a801d4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/79.png",
+      "sha": "fddf92cbe3435f98235bf91f291ba86941c8b760"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/80.png",
+      "sha": "cf2fbf4517fb32711ead9edbdf271c05c7328cee"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/81.png",
+      "sha": "c7fbcaff97329532c211b3f1affc0a898cae449d"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/82.png",
+      "sha": "48b0ae631a865899a802d8206f775ef70d702bc4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/83.png",
+      "sha": "88e7a2a594d3796122265afe3e3a5d5e5692be93"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/84.png",
+      "sha": "104e1e967ba49e48048df99d99913a845e785ebe"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/85.png",
+      "sha": "044b29afeaddfec3991061ec610f706d159f0268"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/86.png",
+      "sha": "43f8ddae2193d017176676aaae11aba89868e9be"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/87.png",
+      "sha": "32d611035bb87730b48bb37d7ef991c717557f28"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/88.png",
+      "sha": "6dd35ea52a06b1c91d0cb1f399cefcc4458b231a"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/89.png",
+      "sha": "56be51e69f92e44c194239dfbf6d6e9d46dfc116"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/90.png",
+      "sha": "4b7609109e973470983a42d61476ade8fe02432e"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/91.png",
+      "sha": "b6b338e1a7c4e0096100afcb7244c3970c955c7b"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/92.png",
+      "sha": "009068d71bb3968be4520a0d65b8e5dc2d40f4e8"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/93.png",
+      "sha": "63a9428b0f7fd5382a6915b994a44391d99647f4"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/94.png",
+      "sha": "ebbdfe1a6b45d17f51c9b75ebe3b6256ef873f27"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/95.png",
+      "sha": "f563fd57d5cfbec65edb9cdf44b4a4fd3912d9e0"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/96.png",
+      "sha": "0ca863ce1ebff7d58df4a68ec7181cde8fb745d3"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/97.png",
+      "sha": "fc0ebc2d0fe92adc666bbc6c06eff5a53aa669b9"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/98.png",
+      "sha": "2e3a05bd585f6ac9257e160f45bb7fde1bf91713"
+    },
+    {
+      "path": "public/img/gitee-2023/mdImg/springcloud/99.png",
+      "sha": "a0046712ec7e8fdc0915dc4eaa03cf31b11056dc"
+    }
+  ]
+}
