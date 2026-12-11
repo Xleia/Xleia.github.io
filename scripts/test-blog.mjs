@@ -115,6 +115,7 @@ try {
   assert(introCard.includes('id="about-card-title"'), 'About card title missing');
   assert(introCard.includes('ABOUT ME'), 'About card label missing');
   assert(introCard.includes('class="about-card-footer"'), 'About card links missing');
+  assert(!introCard.includes('about-card-motto'), 'Removed About motto is still rendered');
   assert(!introCard.includes('data-avatar-orbit'), 'Avatar must remain above the introduction card');
   assert(!records.some((record) => record.path === '/about/'), 'About content entered blog search');
 

@@ -461,7 +461,7 @@ for (const filename of htmlFiles) {
       !introCard.includes('id="about-card-title"') ||
       !introCard.includes('data-about-content') ||
       !introCard.includes('ABOUT ME') ||
-      !introCard.includes('class="about-card-motto"') ||
+      introCard.includes('class="about-card-motto"') ||
       !introCard.includes('class="about-card-footer"') ||
       !introCard.includes('href="https://github.com/Xleia"') ||
       html.indexOf('data-avatar-orbit') > html.indexOf('data-about-card')
