@@ -1,24 +1,52 @@
 /* 关于页：头像环形菜单与独立个人介绍卡片，共用全站深浅色主题变量。 */
+/* 关于页单独压缩纵向留白，不影响其他内页；内容增长时仍可自然滚动。 */
+body[data-room='about'] main.site-main {
+  padding-block: clamp(0.8rem, 2.5vh, 1.5rem);
+}
 body[data-room='about'] .reading-page-heading {
-  margin-bottom: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem 0.4rem;
+  margin-bottom: 0.25rem;
+  padding: 0;
+}
+body[data-room='about'] .reading-heading-icon,
+body[data-room='about'] .reading-page-heading .reading-eyebrow {
+  margin: 0;
+}
+body[data-room='about'] .reading-heading-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+body[data-room='about'] .reading-page-heading h1 {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+}
+body[data-room='about'] .reading-page-heading .reading-page-description {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.9rem;
 }
 .about-profile {
-  width: min(100%, 47.5rem);
+  width: min(100%, 56rem);
   margin-inline: auto;
   text-align: center;
 }
 .avatar-orbit {
   position: relative;
-  width: min(100%, 21rem);
-  aspect-ratio: 1;
+  width: min(100%, 22rem);
+  height: clamp(12.5rem, 27vh, 13.75rem);
   margin-inline: auto;
   isolation: isolate;
 }
 
-/* 圆形轨道与三个等距入口；头像大小随容器缩放，兼顾窄屏。 */
+/* 将环形轨道压缩为横向椭圆，保留三个入口的展开空间，减少头像下方空白。 */
 .avatar-orbit-track {
   position: absolute;
-  inset: 17.5%;
+  inset: 13.5% 16% 0;
   border: 1px dashed color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
   border-radius: 50%;
   pointer-events: none;
@@ -27,9 +55,9 @@ body[data-room='about'] .reading-page-heading {
 .avatar-orbit-toggle {
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: 60%;
   left: 50%;
-  width: min(43%, 150px);
+  width: min(40%, clamp(110px, 16vh, 144px));
   aspect-ratio: 1;
   display: grid;
   place-items: center;
@@ -78,28 +106,28 @@ body[data-room='about'] .reading-page-heading {
     visibility 0.28s;
 }
 .avatar-orbit-item:nth-child(1) {
-  top: 17.5%;
+  top: 1.85rem;
   left: 50%;
   --orbit-offset-x: 0px;
   --orbit-offset-y: 20px;
 }
 .avatar-orbit-item:nth-child(2) {
-  top: 66.25%;
-  left: 21.85%;
+  top: 68%;
+  left: 17%;
   --orbit-offset-x: 17px;
   --orbit-offset-y: -10px;
 }
 .avatar-orbit-item:nth-child(3) {
-  top: 66.25%;
-  left: 78.15%;
+  top: 68%;
+  left: 83%;
   --orbit-offset-x: -17px;
   --orbit-offset-y: -10px;
 }
 .avatar-orbit-icon {
   display: grid;
   place-items: center;
-  width: 2.7rem;
-  height: 2.7rem;
+  width: 2.4rem;
+  height: 2.4rem;
   border: 1px solid var(--color-border);
   border-radius: 50%;
   background: var(--color-surface);
@@ -113,6 +141,7 @@ body[data-room='about'] .reading-page-heading {
 .avatar-orbit-label {
   font-size: 0.78rem;
   font-weight: 550;
+  line-height: 1.3;
   white-space: nowrap;
 }
 .avatar-orbit-item:hover,
@@ -140,8 +169,8 @@ body[data-room='about'] .reading-page-heading {
 }
 /* 个人介绍卡片：将姓名、Markdown 正文、签名及链接集中在同一个阅读区域。 */
 .about-card {
-  margin-top: -0.25rem;
-  padding: clamp(1.25rem, 4vw, 2.25rem);
+  margin-top: 0;
+  padding: clamp(1rem, 2.2vh, 1.4rem) clamp(1.15rem, 3vw, 2rem);
   text-align: left;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -155,7 +184,7 @@ body[data-room='about'] .reading-page-heading {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  padding-bottom: 1.15rem;
+  padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--color-border);
 }
 .about-card-header h2 {
@@ -186,10 +215,10 @@ body[data-room='about'] .reading-page-heading {
 /* Markdown 只负责正文，支持后续添加标题、列表、图片、引用和代码。 */
 .about-card-content {
   min-width: 0;
-  margin-block: 1.35rem;
+  margin-block: 0.9rem;
   color: var(--color-text);
   font-size: 0.98rem;
-  line-height: 1.95;
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 .about-card-content > :first-child {
@@ -199,7 +228,7 @@ body[data-room='about'] .reading-page-heading {
   margin-bottom: 0;
 }
 .about-card-content p {
-  margin-block: 0.85rem;
+  margin-block: 0.55rem;
 }
 .about-card-content :is(h2, h3, h4) {
   margin: 1.4rem 0 0.65rem;
@@ -232,8 +261,8 @@ body[data-room='about'] .reading-page-heading {
 }
 .about-card-content blockquote,
 .about-card-motto {
-  margin: 1.3rem 0;
-  padding: 0.45rem 0 0.45rem 1rem;
+  margin: 0.85rem 0;
+  padding: 0.25rem 0 0.25rem 0.85rem;
   border-left: 2px solid var(--color-accent);
 }
 .about-card-motto {
@@ -252,7 +281,7 @@ body[data-room='about'] .reading-page-heading {
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem 1rem;
-  padding-top: 1.1rem;
+  padding-top: 0.65rem;
   border-top: 1px solid var(--color-border);
 }
 .about-card-link {
@@ -277,13 +306,47 @@ body[data-room='about'] .reading-page-heading {
 }
 @media (max-width: 420px) {
   .about-card {
-    padding: 1.15rem;
+    padding: 1rem 1.15rem;
+  }
+  .avatar-orbit-toggle {
+    width: min(38%, 120px);
+  }
+  .avatar-orbit-item:nth-child(2) {
+    left: 15.5%;
+  }
+  .avatar-orbit-item:nth-child(3) {
+    left: 84.5%;
   }
   .about-card-content {
     font-size: 0.94rem;
   }
   .about-card-label {
     font-size: 0.65rem;
+  }
+}
+/* 笔记本短屏优先显示完整介绍，不通过固定高度或 overflow 隐藏正文。 */
+@media (max-height: 800px) and (min-width: 761px) {
+  body[data-room='about'] main.site-main {
+    padding-block: 0.65rem;
+  }
+  body[data-room='about'] .reading-heading-icon,
+  body[data-room='about'] .reading-page-heading .reading-eyebrow {
+    display: none;
+  }
+  body[data-room='about'] .reading-page-heading h1 {
+    font-size: 1.7rem;
+  }
+  body[data-room='about'] .site-footer {
+    padding-block: 0.8rem;
+  }
+  .about-card {
+    padding-block: 1rem;
+  }
+  .about-card-content {
+    margin-block: 0.7rem;
+  }
+  .about-card-motto {
+    margin-block: 0.65rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
