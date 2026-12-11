@@ -1,7 +1,6 @@
 import { STUDIO_ZONES, type StudioZone, type Vec3 } from '../data/studio';
 
-// Dependency-free perspective blockout. This is intentionally not the final
-// WebGL/GLB pipeline: it tests spatial composition and interaction first.
+// 无外部依赖的透视场景原型，用于验证空间布局与交互；不是最终的 WebGL/glTF 渲染方案。
 type Camera = { target: [number, number, number]; azimuth: number; elevation: number; distance: number };
 type Block = { center: Vec3; size: Vec3; color: string };
 type Face = { vertices: Vec3[]; depth: number; color: string; light: number };
@@ -19,12 +18,13 @@ const color = {
 
 function add(center: Vec3, size: Vec3, c: string): void { blocks.push({ center, size, color: c }); }
 
+// 构建房间内用于透视投影的基础几何块。
 function buildRoom(): void {
   add([0, -0.16, 0], [8.6, 0.25, 6.7], color.floor);
   add([0, 1.72, -3.31], [8.6, 3.7, .18], color.wall);
   add([-4.28, 1.72, 0], [.17, 3.7, 6.7], color.leftWall);
 
-  // Floor planks, inset rug, window opening and skyline pin lights.
+  // 地板、嵌入地毯、窗口及远景灯光。
   for (let z = -3.03; z <= 3.02; z += .42) add([0, -.026, z], [8.22, .013, .39], (Math.round(z * 100) % 3 === 0) ? '#634936' : '#604633');
   add([-0.2, .008, 1.29], [4.2, .025, 2.2], color.rug);
   add([0.62, 2.25, -3.19], [3.8, 1.63, .07], color.night);
@@ -39,7 +39,7 @@ function buildRoom(): void {
     }
   }
 
-  // Tall knowledge shelf with multiple shelves, book spines and small plants.
+  // 多层书架、书脊及小型绿植。
   for (const x of [-3.88, -2.64]) add([x, 1.37, -2.24], [.13, 2.76, .85], color.shelf);
   for (const y of [.16, .76, 1.34, 1.92, 2.53, 2.75]) add([-3.26, y, -2.22], [1.38, .085, .96], color.shelf);
   for (let level = 0; level < 4; level++) {
@@ -50,7 +50,7 @@ function buildRoom(): void {
   }
   add([-3.24, 2.89, -2.24], [1.28, .09, .98], color.wood);
 
-  // Main walnut workstation and two large legs.
+  // 主胡桃木工作台与桌腿。
   add([0, .79, -.68], [3.4, .15, 1.55], color.wood);
   for (const x of [-1.39, 1.39]) for (const z of [-1.21, -.08]) add([x, .36, z], [.16, .73, .14], color.woodDark);
   add([0, 1.62, -1.01], [1.61, 1.04, .12], color.darkMetal);
@@ -61,26 +61,26 @@ function buildRoom(): void {
   for (let i = 0; i < 14; i++) add([-.34 + i * .063, .914, -.17], [.038, .006, .11], '#8497a0');
   add([1.03, .89, -.2], [.14, .045, .21], '#526b77');
 
-  // Lamp: warm spot on the table, plus small cup and desk notes.
+  // 台灯暖光、杯子及便签。
   add([-1.22, .9, -1.07], [.26, .055, .26], color.metal);
   add([-1.22, 1.26, -1.07], [.048, .72, .048], color.metal);
   add([-1.13, 1.61, -1.04], [.4, .16, .27], color.light);
   add([-1.04, .89, -.33], [.16, .19, .16], color.paper);
   add([-.82, .876, -.27], [.36, .012, .23], color.paper);
 
-  // A desk chair with backrest and a modest arm support.
+  // 带靠背和扶手的座椅。
   add([.04, .49, .7], [1.05, .16, .96], color.fabric);
   add([.04, 1.03, 1.05], [1.05, 1.1, .18], '#455767');
   add([.04, .2, .73], [.14, .55, .13], color.metal);
 
-  // Secondary phone pedestal and upright display (Train Libre).
+  // Train Libre 手机支架及直立显示屏。
   add([2.21, .65, .41], [.79, 1.12, .66], color.woodDark);
   add([2.21, 1.23, .41], [.88, .09, .78], color.wood);
   add([2.17, 1.53, .56], [.4, .71, .075], color.darkMetal);
   add([2.17, 1.54, .61], [.33, .6, .02], '#2d6280');
   add([2.17, 1.15, .53], [.22, .06, .23], color.metal);
 
-  // Right-hand Lab workbench, tools, experimental light boxes.
+  // 右侧实验台、工具及发光设备。
   add([3.14, .82, -1.95], [1.75, .11, 1.0], color.wood);
   for (const x of [2.46, 3.8]) add([x, .37, -2.08], [.1, .81, .09], color.darkMetal);
   add([2.93, 1.5, -2.39], [.71, .68, .13], color.darkMetal);
@@ -92,7 +92,7 @@ function buildRoom(): void {
   add([2.93, 2.15, -2.74], [.21, .27, .2], color.paper);
   add([3.32, 2.15, -2.74], [.19, .27, .2], color.bookA);
 
-  // A personal lounge area with sofa, noticeboard and plant.
+  // 私人休息区：沙发、留言板和植物。
   add([-2.82, .33, 1.6], [1.72, .48, .9], '#415661');
   add([-2.84, .75, 2.03], [1.7, .83, .18], '#3d4a55');
   for (const x of [-3.49, -2.14]) add([x, .58, 1.61], [.2, .52, .93], '#364451');
@@ -170,6 +170,7 @@ export function mountStudio(): void {
     return { camera, right, up, forward };
   };
 
+  // 将场景顶点投影到 Canvas，并按深度排序绘制可见表面。
   const render = () => {
     if (!is3D) return;
     const basis = cameraBasis();
@@ -223,8 +224,7 @@ export function mountStudio(): void {
       ctx.stroke();
     }
 
-    // Low-cost luminous haze and labels, retained as atmosphere rather than
-    // claiming physically accurate lighting in the blockout.
+    // 使用低成本光晕和标签塑造氛围，不将其视为物理光照模拟。
     const halo = project([-1.12, 1.63, -.99]);
     const radius = height * .29 / Math.max(halo.depth / 8, .5);
     if (halo.depth > 0) {

@@ -1,3 +1,4 @@
+// 旧工作室交互：根据热点位置切换视角、模拟行走和座椅交互，并支持擦拭窗户。
 import {createCanvasWalk} from './studio-walk-canvas.js';
 import {createRenderer} from './studio-sketch-renderer.js';
 const room = document.querySelector('.room');
@@ -91,9 +92,10 @@ window.addEventListener('resize',paintPassage);
 motion.addEventListener('change',paintPassage);
 preparePassage();
 
+// 将镜头对准所选区域。
 function aimAt(place) {
   route = place;
-  // Use the hotspot's projected position, including the mobile crop.
+  // 使用热点实际投影位置，包含移动端裁切带来的偏移。
   const box = spots.get(place).getBoundingClientRect();
   const dx = stage.clientWidth / 2 - box.left - box.width / 2;
   const dy = stage.clientHeight / 2 - box.top - box.height / 2;
@@ -114,6 +116,7 @@ function walk(value) {
   if (!passage.hidden && !destination) hint.textContent = '滚轮前进或后退';
 }
 
+// 到达目标热点后切换对应的交互状态。
 function arrive(place, button) {
   if (destination) return;
   if (route !== place) { walk(0); aimAt(place); }

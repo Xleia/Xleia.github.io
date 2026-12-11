@@ -1,3 +1,4 @@
+// 草图摄像机交互：处理指针移动、视角限制、初始化及按需动画帧。
 import {createRenderer} from './studio-sketch-renderer.js';
 
 const stage=document.querySelector('main'),canvas=stage.querySelector('canvas');

@@ -1,3 +1,4 @@
+// 可选 GPU 耗时统计：通过 WebGL2 扩展异步读取已完成的查询，不阻塞渲染线程。
 /** Optional WebGL2 GPU elapsed-time queries, collected without blocking the GPU.
  * Works only where EXT_disjoint_timer_query_webgl2 is exposed.
  * Do not call getQueryParameter(QUERY_RESULT) before QUERY_RESULT_AVAILABLE.
@@ -14,6 +15,7 @@ export function createStudioGpuTimer(gl:WebGL2RenderingContext) {
     for(const query of waiting)remove(query);
     waiting.length=0;
   };
+  // 检查查询是否完成，以及 GPU 是否出现 disjoint（计时结果失效）。
   const poll=()=>{
     if(!ext)return;
     if(gl.isContextLost()||gl.getParameter(ext.GPU_DISJOINT_EXT)){
@@ -22,7 +24,7 @@ export function createStudioGpuTimer(gl:WebGL2RenderingContext) {
       measurements.length=0;
       return;
     }
-    // Read only completed queries; never introduce a synchronous GPU stall.
+    // 只读取已完成的 GPU 查询，避免同步等待造成卡顿。
     for(let i=waiting.length-1;i>=0;i--){
       const query=waiting[i];
       if(gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE)===true){

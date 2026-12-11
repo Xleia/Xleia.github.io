@@ -1,5 +1,4 @@
-// The canvas covers just the glass. Each drop refracts a small sample of the
-// photographed city; the frame, desk, and the rest of the room stay still.
+// Canvas 只覆盖玻璃区域，每滴雨水折射少量城市图片；窗框、桌面等保持静止。
 const room = document.querySelector('.room');
 const photo = room.querySelector('.poster');
 const glass = room.querySelector('.glass');
@@ -8,7 +7,7 @@ const toggle = menu.querySelector('summary');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const ctx = glass.getContext('2d');
 const drops = [
-  // Room coordinates. The mullion lies between x=1105 and x=1135.
+  // 房间坐标：窗户竖框位于 x=1105 至 x=1135 之间。
   {x:1027,y:135,run:57,r:1.65,cycle:13100,offset:2300},
   {x:1165,y:117,run:68,r:1.85,cycle:17900,offset:0},
   {x:1207,y:199,run:44,r:1.5,cycle:11300,offset:7300},

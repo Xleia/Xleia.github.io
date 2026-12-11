@@ -1,3 +1,4 @@
+// glTF 模型加载器：仅接受本站的受限 glTF 2.0 数据，校验缓冲区、顶点属性及节点变换，生成渲染器可使用的顶点。
 /** Xleia Studio's strict, same-origin glTF 2.0 subset loader.
  * Supports embedded buffers, non-indexed FLOAT VEC3 triangles, material factors,
  * per-node translation/scale/quaternion rotation, and reusable mesh instances.
@@ -48,6 +49,7 @@ const normalize=(p:Vec3):Vec3=>{
   return [p[0]/length,p[1]/length,p[2]/length];
 };
 
+/** 读取模型、校验数据范围，应用节点变换并提取位置、法线与材质参数。 */
 export async function loadStudioModel(url:string):Promise<AssetVertex[]>{
   if(!url.startsWith('/models/studio/')||!url.endsWith('.gltf')||url.includes('..'))
     throw new Error('Only reviewed local Studio glTF assets are permitted');
@@ -68,6 +70,7 @@ export async function loadStudioModel(url:string):Promise<AssetVertex[]>{
   const bytes=new Uint8Array(decoded.length);
   for(let i=0;i<decoded.length;i++)bytes[i]=decoded.charCodeAt(i);
   const binary=new DataView(bytes.buffer);
+  // 依据 accessor 和 bufferView 读取向量，检查步长与边界。
   const read=(index:number):Vec3[]=>{
     const acc=document.accessors?.[index],view=document.bufferViews?.[acc?.bufferView];
     if(!acc||!view||view.buffer!==0||acc.componentType!==5126||acc.type!=='VEC3'||
@@ -129,5 +132,5 @@ export async function loadStudioModel(url:string):Promise<AssetVertex[]>{
   return vertices;
 }
 
-/** Backward-compatible V0.4 API. */
+/** 保留 V0.4 台灯加载 API 的兼容名称。 */
 export const loadStudioLamp=loadStudioModel;

@@ -1,4 +1,4 @@
-/** Real depth-only shadow map pass for the Xleia Studio WebGL2 scene. */
+/** Studio WebGL2 深度阴影贴图：从光源视角渲染深度，供主着色器判断遮挡。 */
 export type ShadowBasis = {eye: readonly number[]; right: readonly number[]; up: readonly number[]; forward: readonly number[]};
 const shadowVertex = `#version 300 es
 precision highp float;

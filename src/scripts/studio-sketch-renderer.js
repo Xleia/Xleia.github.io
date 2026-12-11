@@ -1,3 +1,4 @@
+// 工作室草图渲染器：将场景表面和纹理交给 WebGL 绘制，并提供受限摄像机路径。
 import { buildRoom,WIDTH,HEIGHT,FOCAL } from './studio-sketch-geometry.js';
 
 const vertex=`
@@ -64,11 +65,11 @@ export async function createRenderer(canvas, walkMode = false){
     gl.viewport(0,0,bw,bh);gl.clearColor(.065,.057,.06,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const portrait=w<h, angle=x*.060, pitch=y*.022;
     const eyeX=4.0*Math.sin(angle),eyeY=y*.082;
-    // A bounded arc around the working area. The focal length is fixed throughout the gesture.
+    // 摄像机沿工作区的受限弧线移动，手势过程中焦距保持不变。
     gl.uniform3f(loc.eye,eyeX,eyeY,4*(1-Math.cos(angle)));
     gl.uniform2f(loc.angles,-angle+(portrait ? .12+x*.29 : 0),-pitch);
     if(walkMode){
-      // Skirt the left edge of the low table before turning back towards the window.
+      // 绕过矮桌左边缘，再转向窗户。
       const eye = walkCamera(walk,x,y,portrait);
       gl.uniform3f(loc.eye,eye.x,eye.y,eye.z);
       gl.uniform2f(loc.angles,eye.yaw,eye.pitch);

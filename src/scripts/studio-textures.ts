@@ -1,4 +1,4 @@
-/** Same-origin studio texture loader. Falls back to neutral 1x1 texture. */
+/** 加载本站纹理；图片就绪前使用 1×1 中性纹理，确保场景仍可绘制。 */
 export function loadStudioTexture(gl:WebGL2RenderingContext,url:string,onReady:()=>void) {
   const tex=gl.createTexture();
   if(!tex)throw new Error('Studio texture allocation failed');

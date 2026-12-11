@@ -4,7 +4,7 @@ import { createShadowMap } from './studio-shadows';
 import { loadStudioTexture } from './studio-textures';
 import { createStudioGpuTimer } from './studio-gpu-timer';
 
-// V0.8: optional async GPU timing, honest loading telemetry, LOD and material shading.
+// Studio WebGL2 主渲染器：场景几何、材质光照、阴影缓存、LOD、摄像机交互和可选 GPU 性能测量。
 type Camera = { target: [number, number, number]; azimuth: number; elevation: number; distance: number };
 const HOME: Camera = { target: [0, 1.23, -.28], azimuth: .34, elevation: .28, distance: 12.6 };
 const TAU = Math.PI * 2;
@@ -19,7 +19,7 @@ const palette = {
   darkBlue: '#102139', paper: '#d4c6a4', green: '#3a6953', slate: '#536574', navy: '#26384d', rug: '#344156',
 };
 
-// Interleaved per-vertex data: xyz position, xyz normal, rgb albedo, emissive strength, material kind.
+// 顶点采用交错布局：位置 XYZ、法线 XYZ、基础颜色 RGB、自发光、材质类型及 PBR 参数。
 const vertices: number[] = [];
 type FurnitureGroup = 'desk' | 'bookshelf' | 'chair';
 const furnitureRanges: Array<{group:FurnitureGroup;from:number;to:number}> = [];
@@ -61,7 +61,7 @@ function cylinder(x:number,y:number,z:number,rad:number,height:number,col:string
   }
 }
 
-/** Tapered cylinders and low-poly ellipsoids make the V0.3 furniture less box-like. */
+/** 使用锥形圆柱和低多边形椭球构建更自然的家具轮廓。 */
 function tapered(x:number,y:number,z:number,bottom:number,top:number,height:number,col:string,emit=0,kind=0,segments=14) {
   for(let i=0;i<segments;i++){
     const a=i*TAU/segments,b=(i+1)*TAU/segments;
@@ -89,15 +89,16 @@ function ellipsoid(x:number,y:number,z:number,rx:number,ry:number,rz:number,col:
   }
 }
 
+// 构建基础房间、家具和装饰几何；外部模型未加载时仍可使用此场景。
 function buildScene(){
   const {floor,plank,wall,left,wood,woodDark,bezel,screen,keyboard,metal,cyan,gold,darkBlue,paper,green,slate,rug}=palette;
-  // Architectural shell: floorboards, warm/cool wall surfaces and a large nighttime window.
+  // 房间外壳：地板、冷暖墙面及夜景窗户。
   box(0,-.17,0,8.7,.26,6.8,floor,0,1);
   for(let i=0;i<17;i++)box(0,-.019,-3.12+i*.389,8.4,.013,.375,i%4===0?'#79543a':plank,0,1);
   box(0,1.79,-3.36,8.7,3.85,.19,wall);
   box(-4.32,1.79,0,.18,3.85,6.8,left);
   box(.45,2.22,-3.236,4.03,1.9,.045,darkBlue,.13);
-  // Skyline silhouettes and luminous windows (intentionally abstract, not a location claim).
+  // 抽象城市剪影和发光窗格，不对应真实地点。
   for(let i=0;i<17;i++){
     const x=-1.41+i*.226;
     const ht=.27+.75*(.5+.5*Math.sin(i*1.9));
@@ -109,7 +110,7 @@ function buildScene(){
   }
   for(const x of [-1.56,.39,2.47]) box(x,2.2,-3.11,.075,1.98,.13,metal);
   for(const y of [1.29,2.21,3.14])box(.45,y,-3.11,4.09,.075,.13,metal);
-  // Tall left bookshelf, occupied with differently sized books and trailing plants.
+  // 左侧书架：不同尺寸的书本及垂吊绿植。
   legacyFurniture('bookshelf',()=>{
   for(const x of [-3.98,-2.52])box(x,1.45,-2.34,.13,2.9,.92,woodDark);
   for(const y of [.15,.69,1.24,1.8,2.35,2.78])box(-3.25,y,-2.34,1.62,.082,.97,wood);
@@ -120,7 +121,7 @@ function buildScene(){
     if(i%4===0)box(-3.89+i*.118,.22+r*.555+height*.78,-1.695,.075,.015,.015,gold,.3);
   }
   });
-  // Main walnut desk, brass accents, KOTO monitor and actual layered glowing screen.
+  // 主工作台：胡桃木桌、黄铜细节和分层发光显示器。
   legacyFurniture('desk',()=>{
   box(0,.81,-.72,3.57,.14,1.6,wood,0,1);
   for(const x of [-1.55,1.55])for(const z of [-1.3,-.19])box(x,.39,z,.135,.78,.15,woodDark,0,1);
@@ -139,7 +140,7 @@ function buildScene(){
   cylinder(-1.12,1.25,-1.11,.044,.68,metal); cylinder(-1.12,.94,-1.11,.19,.12,metal);
   cylinder(-1.12,1.61,-1.11,.28,.19,gold,.88);
   cylinder(-.94,.98,-.36,.09,.18,paper);box(-.65,.89,-.33,.40,.015,.28,'#dbbb8a');
-  // Chair with cushion, mechanical base and a rug (separate from the workbench).
+  // 座椅、坐垫、机械底座和独立地毯。
   box(.04,.06,1.24,3.98,.035,2.27,rug);
   legacyFurniture('chair',()=>{
   box(.04,.49,.82,1.06,.20,.93,slate); box(.04,1.03,1.17,1.06,1.12,.20,'#445365');
@@ -149,13 +150,13 @@ function buildScene(){
     box(.04+Math.cos(ang)*.25,.11,.9+Math.sin(ang)*.25,.36,.05,.08,bezel);
   }
   });
-  // Phone display with bright gym UI color blocks; not a screenshot or download link.
+  // 手机屏幕用色块表现健身界面，不表示真实截图或下载入口。
   box(2.14,.67,.51,.87,1.13,.76,woodDark,0,1); box(2.14,1.26,.51,1.0,.095,.82,wood,0,1);
   box(2.14,1.64,.65,.47,.77,.09,bezel);box(2.14,1.65,.707,.38,.65,.017,'#256c87',.65);
   box(2.14,1.76,.722,.29,.10,.006,'#64c4d4',.84);
   for(let i=0;i<3;i++)box(2.14,1.62-i*.11,.722,.24,.027,.008,'#96d6e0',.75);
   box(2.14,1.26,.57,.28,.055,.25,metal);
-  // Lab workshop, equipment, translucent-inspired cyan emissive cores.
+  // 实验区：工作台、仪器及青色发光部件。
   box(3.16,.85,-1.97,1.75,.12,1.08,wood,0,1);
   for(const x of [2.46,3.87])box(x,.40,-2.05,.13,.86,.15,bezel);
   box(2.98,1.5,-2.43,.75,.72,.11,bezel);box(2.98,1.52,-2.359,.65,.58,.025,'#215274',.87);
@@ -163,7 +164,7 @@ function buildScene(){
   box(3.66,1.10,-2.16,.48,.45,.5,'#3e4e67');cylinder(3.66,1.36,-2.16,.125,.2,cyan,.9);
   box(3.36,2.10,-2.88,1.35,.09,.55,woodDark);box(2.99,2.25,-2.8,.22,.24,.2,paper);
   box(3.37,2.25,-2.8,.21,.24,.2,'#59758a');
-  // Personal corner: fabric sofa, plant, pinboard, framed art and small lamps.
+  // 私人角落：布艺沙发、植物、留言板、装饰画及灯具。
   box(-2.84,.37,1.7,1.73,.50,.96,'#455969');box(-2.84,.78,2.10,1.72,.87,.21,'#34475a');
   for(const x of [-3.58,-2.1])box(x,.62,1.7,.2,.52,.94,'#3d5062');
   box(-2.58,.68,1.44,.54,.15,.48,'#847766');
@@ -173,11 +174,11 @@ function buildScene(){
     const a=i*TAU/7;
     box(-3.85+Math.cos(a)*.22,1.08+Math.sin(a*2)*.07,.57+Math.sin(a)*.17,.27,.055,.16,'#407c60');
   }
-  // Lighting accents to make the scene feel occupied at night.
+  // 夜间氛围光。
   box(-1.2,.884,-1.09,.62,.005,.56,'#d6a071',.20);
   box(3.47,.90,-2.07,.5,.005,.46,'#497a9a',.31);
 
-  // V0.3 joinery: layered walnut edge, inset drawers, brass handles and desk cable raceway.
+  // V0.3 家具细节：桌边、抽屉、黄铜把手和走线槽。
   legacyFurniture('desk',()=>{
   box(0,.715,-.70,3.49,.050,1.51,'#3b291f',0,1);
   box(0,.875,-.70,3.50,.024,1.55,'#a5764e',0,1);
@@ -190,7 +191,7 @@ function buildScene(){
     box(x,.08,z,.19,.062,.19,'#222b33',0,2);
 
   });
-  // Peripherals: rounded speakers, headphones, coaster, ceramic cup and layered notes.
+  // 桌面外设：音箱、耳机、杯垫、陶瓷杯和便签。
   for(const x of [-.98,1.18]) {
     box(x,1.038,-1.035,.27,.38,.28,'#1c2733',0,2);
     cylinder(x,1.075,-.873,.105,.029,'#344b60',0,18);
@@ -207,18 +208,18 @@ function buildScene(){
   }
   box(1.35,.89,-1.08,.14,.045,.15,'#304252',0,2);
 
-  // Desk lamp: flared brass shade, softer translucent-inspired lower diffuser.
+  // 台灯：喇叭形黄铜灯罩及柔和的下部扩散光。
   tapered(-1.12,1.62,-1.11,.29,.12,.22,'#cb9961',.20,2,20);
   tapered(-1.12,1.49,-1.11,.23,.18,.045,'#fff1c7',.64,4,20);
   cylinder(-1.12,1.67,-1.11,.073,.055,'#efe0c2',.27,16);
-  // Monitor: header, accent framing, subtitle rails and live waveform markers.
+  // 显示器：标题、边框、字幕轨道和波形标记。
   box(0,2.205,-.962,1.68,.018,.022,'#65879b',.12,2);
   box(0,1.51,-.949,1.37,.022,.015,'#29627b',.23,2);
   for(let i=0;i<5;i++) box(-.56+i*.27,1.35,-.936,.18,.019,.015,
     i%2===0?'#5794b2':'#3b6c92',.42);
   ellipsoid(.67,1.97,-.944,.035,.035,.012,'#78dfd5',.92,4);
 
-  // Bookcase carpentry, labels, book stacks and one trailing plant.
+  // 书架结构、标签、书堆和垂吊植物。
   legacyFurniture('bookshelf',()=>{
   box(-3.26,.10,-1.92,1.58,.09,.95,'#3d2d26',0,1);
   for(const level of [0,1,2,3])for(const i of [1,4,8,10]) {
@@ -237,7 +238,7 @@ function buildScene(){
   }
 
   });
-  // Window depth, sill, mullions, external lights and a subtle warm light strip.
+  // 窗框深度、窗台、竖框、室外灯光与暖色灯带。
   box(.45,1.225,-3.05,4.20,.095,.25,'#283747',0,2);
   box(.45,3.20,-3.12,4.23,.12,.21,'#394a5b',0,2);
   for(let i=0;i<7;i++){
@@ -247,7 +248,7 @@ function buildScene(){
   box(-.65,3.45,-3.17,2.2,.035,.07,'#d3a06a',.37,2);
   for(const x of [-1.72,2.59])box(x,2.20,-3.09,.14,2.05,.18,'#334257',0,3);
 
-  // Lab surface: mini server rack, circuit-board traces, instrument keys, glass tubes.
+  // 实验台：微型服务器、线路、仪表按键和玻璃管。
   box(3.20,.925,-1.93,1.34,.025,.83,'#374b59',0,2);
   box(3.75,1.28,-1.76,.29,.61,.28,'#1f2b37',0,2);
   for(let i=0;i<4;i++)box(3.75,1.07+i*.12,-1.602,.18,.018,.013,
@@ -261,14 +262,14 @@ function buildScene(){
   ellipsoid(3.44,1.50,-2.14,.10,.09,.10,'#5acbce',.75,4);
   for(let i=0;i<3;i++) box(2.83+i*.12,1.62,-2.324,.075,.017,.019,'#b7e1ef',.66,4);
 
-  // Train Libre phone: screen hierarchy, slim stand and tiny activity indicator.
+  // Train Libre 展示手机：屏幕层次、支架和状态指示灯。
   box(2.14,1.64,.727,.37,.65,.009,'#1e475e',.45,4);
   box(2.14,1.87,.738,.27,.061,.009,'#78bfd2',.72,4);
   for(let i=0;i<4;i++)box(2.04+i*.069,1.65+(i%2)*.040,.737,.050,.075+(i%2)*.08,.008,
     i===2?'#7abf9a':'#4d9ab2',.56,4);
   box(2.14,1.42,.738,.25,.014,.008,'#8bc1c2',.65,4);
 
-  // About corner: sofa cushions, stitched seams, framed paper and a small floor lamp.
+  // 关于区：沙发靠垫、缝线、纸质装饰和落地灯。
   for(const x of [-3.20,-2.49])ellipsoid(x,.68,1.53,.31,.14,.32,'#75858c',0,3);
   for(const x of [-3.46,-2.24])box(x,.65,1.69,.035,.36,.70,'#263747',0,3);
   box(-2.99,1.93,-3.087,.62,.42,.02,'#685d50',0,1);
@@ -282,23 +283,22 @@ function buildScene(){
   }
 
 
-  // V0.8 warm/cool finishing pass: low-cost architectural accents and
-  // furniture-integrated LED details. These are intentionally subtle.
-  // Warm indirect lighting along the walnut desk's front edge.
+  // V0.8 冷暖光细节：使用低成本几何装饰与家具内嵌 LED 灯带，保持柔和效果。
+  // 主工作台前缘的暖色间接光。
   box(0,.739,.058,3.12,.014,.022,'#b67f53',.22,4);
   for(const x of [-1.42,1.42])
     box(x,.67,-.70,.022,.085,1.22,'#70513b',0,1);
 
-  // Dark wood wall slats on the right of the night window.
+  // 夜景窗右侧的深木色墙板。
   for(let i=0;i<7;i++){
     const x=2.85+i*.205;
     box(x,1.91,-3.225,.065,2.44,.045,i%3===0?'#47372d':'#3e3230',0,1);
   }
-  // Restrained cyan Lab workbench under-light and warm bookshelf guide strip.
+  // 实验台青色底灯及书架暖色引导灯。
   box(3.18,.759,-1.53,1.28,.016,.02,'#4d93a6',.19,4);
   box(-3.25,2.69,-1.81,1.35,.017,.025,'#d1a16d',.18,4);
 
-  // Personal corner: low round coffee table, a framed note and brass edge.
+  // 私人角落：圆形矮桌、相框及黄铜桌边。
   cylinder(-2.06,.48,1.65,.36,.052,'#74513b',0,20);
   cylinder(-2.06,.28,1.65,.045,.42,'#455060',0,14);
   box(-2.93,2.66,-3.13,.92,.48,.046,'#58463b',0,1);
@@ -395,7 +395,7 @@ void main() {
     albedo*=mix(vec3(1.0),clamp(tex/vec3(.58,.42,.30),vec3(.65),vec3(1.4)),.35);
     roughness=mix(roughness,texture(uWalnutRoughness,uv).r,.45);
   }else if(vMaterial>1.5&&vMaterial<2.5){
-    // Metal BRDF factors originate in the glTF material when available.
+    // 优先使用 glTF 材质提供的金属度等 BRDF 参数。
   }else if(vMaterial>2.5&&vMaterial<3.5){
     vec2 fabricUV=vWorld.xz*2.25+vec2(vWorld.y*.65);
     albedo*=mix(vec3(1.0),clamp(texture(uFabricAlbedo,fabricUV).rgb/.84,vec3(.7),vec3(1.3)),.28);
@@ -417,6 +417,7 @@ void main() {
   outputColor=vec4(pow(c,vec3(.85)),1.0);
 }`;
 
+// 编译单个 GLSL 着色器；编译失败时交由初始化错误处理。
 function compile(gl:WebGL2RenderingContext,kind:number,code:string) {
   const sh=gl.createShader(kind);
   if(!sh)throw new Error('WebGL Shader allocation failed');
@@ -426,6 +427,7 @@ function compile(gl:WebGL2RenderingContext,kind:number,code:string) {
   }
   return sh;
 }
+// 初始化 GPU 程序、顶点缓冲和渲染状态。
 function setup(gl:WebGL2RenderingContext){
   const program=gl.createProgram();if(!program)throw new Error('WebGL program allocation failed');
   const vs=compile(gl,gl.VERTEX_SHADER,vert),fs=compile(gl,gl.FRAGMENT_SHADER,frag);
@@ -466,10 +468,8 @@ export async function mountStudio(): Promise<void> {
   const quality=root.querySelector<HTMLSelectElement>('[data-studio-quality]');
   if(!canvas||!stage||!fallback||!details||!reset||!view)return;
 
-  // The source furniture remains a reliable fallback. Only remove a furniture
-  // range after its independently stored glTF asset has loaded and validated.
-  // Prepare high and reduced-detail geometry once; upload a new static buffer
-  // only when switching a distance/quality LOD. Keep per-object fallback.
+  // 内置家具作为可靠兜底；独立 glTF 模型加载并通过校验后才移除对应旧几何。
+  // 预先构建高低两级几何，只在距离或画质导致 LOD 切换时重新上传静态缓冲。
   type Level='high'|'low';
   const furnitureKeys=['desk','bookshelf','chair'] as const;
   const assetURLs=[
@@ -557,6 +557,7 @@ export async function mountStudio(): Promise<void> {
   const benchmarkStatus=root.querySelector<HTMLElement>('[data-studio-benchmark-status]');
   const BENCHMARK_MS=5000;
   const formatMs=(n:number)=>n.toFixed(2)+'ms';
+  // 汇总主动测量期间的 CPU、帧率与可用 GPU 样本。
   const finishBenchmark=(aborted=false)=>{
     if(!benchStart)return;
     const elapsed=performance.now()-benchStart;
@@ -580,6 +581,7 @@ export async function mountStudio(): Promise<void> {
       :'GPU 计时扩展不可用';
     benchmarkStatus.textContent=`测量 ${(elapsed/1000).toFixed(1)}s · rAF ${fps.toFixed(1)} FPS · CPU 均值 ${formatMs(averageCPU)} / P95 ${formatMs(p95)} · ${gpu} · 模型下载+解析 ${formatMs(modelFetchAndParseMs)} · ${selectedQuality} / ${currentLOD} LOD`;
   };
+  // 按画质创建阴影贴图；静态场景使用脏标记避免重复绘制阴影。
   const initializeShadow=()=>{
     shadow?.dispose();
     shadow=undefined;
@@ -604,6 +606,7 @@ export async function mountStudio(): Promise<void> {
   reset.disabled=false;view.disabled=false;
   if(benchmarkButton)benchmarkButton.disabled=false;
 
+  // 渲染当前摄像机视角，并同步页面中的热点投影位置。
   function redraw(){
     if(!in3d)return;
     const b=basis(current),focal=1/Math.tan(40*Math.PI/360),aspect=width/height;
@@ -635,6 +638,7 @@ export async function mountStudio(): Promise<void> {
       pin.style.left=`${x}px`;pin.style.top=`${y}px`;
     }
   }
+  // 动画帧入口：更新摄像机、LOD、性能采样，并按需申请下一帧。
   function step(now:number){
     frame=0;
     if(benchStart){
@@ -651,7 +655,7 @@ export async function mountStudio(): Promise<void> {
     for(const key of ['azimuth','elevation','distance'] as const){
       const delta=target[key]-current[key];current[key]+=delta*speed;distance+=Math.abs(delta);
     }
-    // Hysteresis avoids repeated buffer uploads near the switch threshold.
+    // 使用滞回区间，避免在 LOD 切换阈值附近频繁上传缓冲。
     const nextLOD:Level=selectedQuality==='low'||(currentLOD==='high'&&current.distance>14.0)
       ||(currentLOD==='low'&&current.distance>12.8)?'low':'high';
     if(nextLOD!==currentLOD){
