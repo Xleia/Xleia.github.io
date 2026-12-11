@@ -186,42 +186,6 @@ body:not([data-room='home']) .page-intro h1 {
   font-size: 0.82rem;
   white-space: nowrap;
 }
-.reading-search.archive-controls {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(9rem, 13rem);
-  align-items: end;
-  gap: 0.8rem;
-  margin: 0;
-}
-.reading-search label {
-  min-width: 0;
-}
-.reading-input-wrap {
-  position: relative;
-  display: block;
-}
-.reading-input-wrap svg {
-  position: absolute;
-  left: 0.9rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--color-muted);
-  pointer-events: none;
-}
-.reading-search input#blog-search {
-  padding-left: 2.65rem;
-}
-.reading-search input,
-.reading-search select {
-  min-height: 3rem;
-  border-radius: 0.65rem;
-}
-.reading-search-status {
-  min-height: 1.2rem;
-  font-size: 0.78rem;
-  color: var(--color-muted);
-  margin: 0.4rem 0 0;
-}
 .reading-list-toolbar {
   display: flex;
   align-items: baseline;
@@ -391,9 +355,6 @@ body:not([data-room='home']) .page-intro h1 {
   }
   .reading-card-grid,
   #blog-article-list.reading-card-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .reading-search.archive-controls {
     grid-template-columns: minmax(0, 1fr);
   }
   .timeline-month li {
@@ -1029,20 +990,6 @@ body:not([data-room='home']) .project-card:hover {
   }
 }
 
-/* 文章归档与全文搜索合并为一个入口。 */
-.archive-search-panel {
-  width: min(100%, 51rem);
-  margin: 0 auto 2rem;
-}
-.archive-search-panel .archive-count {
-  margin: 0.35rem 0;
-}
-#blog-search {
-  scroll-margin-top: 1rem;
-}
-.reading-timeline [hidden] {
-  display: none !important;
-}
 .about-links .reading-resource h3 {
   margin: 0;
   font-size: 1rem;

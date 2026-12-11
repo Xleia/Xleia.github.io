@@ -1,19 +1,11 @@
 ---
-// 通用文章时间轴：按年、月分组并保留永久链接；主归档页可额外输出搜索所需的元数据。
-import { articleDate, getArticlePath, getCategories, getTags, type Article } from '../utils/blog';
+// 通用文章时间轴：按年、月分组并保留永久链接，搜索索引不再重复写入列表。
+import { articleDate, getArticlePath, type Article } from '../utils/blog';
 import { archivePath } from '../utils/archive';
 interface Props {
   articles: Article[];
-  searchable?: boolean;
 }
-const { articles, searchable = false } = Astro.props;
-// 年/月子归档只负责浏览；只有支持搜索的主归档需要构建分类和标签映射。
-const categories = searchable ? getCategories(articles) : [];
-const tags = searchable ? getTags(articles) : [];
-const membership = (article: Article, groups: typeof categories) =>
-  groups
-    .filter((group) => group.paths.includes(getArticlePath(article)))
-    .map((group) => group.slug);
+const { articles } = Astro.props;
 const years = [...new Set(articles.map((article) => articleDate(article).slice(0, 4)))];
 ---
 
@@ -31,7 +23,7 @@ const years = [...new Set(articles.map((article) => articleDate(article).slice(0
               <h2>
                 <a href={archivePath(year)}>{year}</a>
               </h2>
-              <span data-year-count>{yearArticles.length} 篇</span>
+              <span>{yearArticles.length} 篇</span>
             </>
           </header>
           {months.map((month) => (
@@ -43,23 +35,7 @@ const years = [...new Set(articles.map((article) => articleDate(article).slice(0
                 {yearArticles
                   .filter((article) => articleDate(article).startsWith(month + '-'))
                   .map((article) => (
-                    <li
-                      data-archive-entry={searchable ? '' : undefined}
-                      data-path={searchable ? getArticlePath(article) : undefined}
-                      data-categories={
-                        searchable ? JSON.stringify(membership(article, categories)) : undefined
-                      }
-                      data-search={
-                        searchable
-                          ? [
-                              article.data.title,
-                              article.data.category,
-                              ...membership(article, categories),
-                              ...membership(article, tags)
-                            ].join(' ')
-                          : undefined
-                      }
-                    >
+                    <li>
                       <time datetime={articleDate(article)}>{articleDate(article)}</time>
                       <a href={getArticlePath(article)}>{article.data.title}</a>
                     </li>

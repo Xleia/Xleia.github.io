@@ -289,29 +289,6 @@ body[data-room='home'] .site-header.is-scrolled {
   background: color-mix(in srgb, var(--color-surface) 94%, transparent);
 }
 
-@media (min-width: 1101px) {
-  body[data-room='home'] .header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 0.5rem;
-  }
-  body[data-room='home'] .site-brand {
-    display: none;
-  }
-  body[data-room='home'] .desktop-nav {
-    grid-column: 2;
-  }
-  body[data-room='home'] .header-actions {
-    grid-column: 3;
-    justify-self: end;
-  }
-  body[data-room='home'] .nav-list {
-    gap: clamp(0.25rem, 0.8vw, 0.8rem);
-  }
-  body[data-room='home'] .nav-list a {
-    padding-inline: 0.45rem;
-  }
-}
 
 @media (max-width: 640px) {
   body[data-room='home'] {

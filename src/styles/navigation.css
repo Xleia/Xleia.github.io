@@ -59,25 +59,20 @@
   background: color-mix(in srgb, var(--color-surface) 94%, transparent);
   box-shadow: none;
 }
-.header-search-label {
-  display: none;
-}
 @media (min-width: 1101px) {
   .site-header .header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 0.5rem;
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.12rem, 0.55vw, 0.65rem);
   }
   .site-header .site-brand {
     display: none;
   }
   .site-header .desktop-nav {
-    grid-column: 2;
     display: block;
   }
   .site-header .header-actions {
-    grid-column: 3;
-    justify-self: end;
+    gap: clamp(0.12rem, 0.55vw, 0.65rem);
   }
   .site-header .nav-list {
     gap: clamp(0.12rem, 0.55vw, 0.65rem);
@@ -85,16 +80,6 @@
   .site-header .nav-list a,
   .site-header .nav-more summary {
     padding-inline: 0.45rem;
-  }
-  .site-header .header-search {
-    display: flex;
-    width: auto;
-    gap: 0.35rem;
-    padding-inline: 0.4rem;
-  }
-  .header-search-label {
-    display: inline;
-    font-size: 0.9rem;
   }
 }
 @media (max-width: 1100px) {
@@ -137,5 +122,51 @@
     border: 1px solid var(--color-border);
     border-radius: 0.8rem;
     box-shadow: var(--shadow-card);
+  }
+}
+
+/* 搜索与主题切换属于导航操作：共用字重、尺寸、描边和悬停反馈，不使用独立卡片背景。 */
+.site-header .header-actions .header-action {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  min-width: 44px;
+  width: auto;
+  height: auto;
+  padding: 0.55rem 0.45rem;
+  color: var(--color-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 570;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+.site-header .header-actions .header-action:hover,
+.site-header .header-actions .header-action:focus-visible {
+  color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+}
+.site-header .header-action svg {
+  flex-shrink: 0;
+}
+.theme-icon-moon,
+:root[data-theme='light'] .theme-icon-sun {
+  display: none;
+}
+:root[data-theme='light'] .theme-icon-moon {
+  display: block;
+}
+@media (max-width: 1100px) {
+  .site-header .header-action-label {
+    display: none;
   }
 }

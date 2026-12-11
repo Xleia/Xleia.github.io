@@ -2,6 +2,7 @@
 // 公共页面骨架：统一页面元数据、Canonical、RSS、导航、页脚与深浅色主题。
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SearchDialog from '../components/SearchDialog.astro';
 import { SITE } from '../data/site';
 import '../styles/global.css';
 import '../styles/interior.css';
@@ -64,5 +65,6 @@ const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).toSt
       <slot />
     </main>
     <SiteFooter />
+    <SearchDialog />
   </body>
 </html>
