@@ -1,4 +1,4 @@
-/** Cycle the actual words collection, pausing offscreen, in background and on request. */
+/** 首页随想轮播：使用真实句子集合，支持手动暂停、后台暂停及不可见时停止计时。 */
 export const WORD_INTERVAL = 6000;
 export function mountWordRotation(root: HTMLElement) {
   const display = root.querySelector<HTMLElement>('[data-word-current]');
@@ -15,15 +15,18 @@ export function mountWordRotation(root: HTMLElement) {
   let focused = false;
   let visible = typeof IntersectionObserver === 'undefined';
   let timer: ReturnType<typeof setInterval> | undefined;
+  // 到达最后一句后回到第一句，实现循环播放。
   function advance() {
     index = (index + 1) % sentences.length;
     display!.textContent = sentences[index];
   }
+  // 统一管理定时器，先清除旧计时器，再根据交互和可见性决定是否重新启动。
   function sync() {
     if (timer !== undefined) clearInterval(timer);
     timer = undefined;
     if (!paused && !hovered && !focused && visible && !document.hidden) timer = setInterval(advance, WORD_INTERVAL);
   }
+  // 同步按钮文字与无障碍状态，遵循用户减少动态效果的系统偏好。
   function syncPause() {
     pause!.setAttribute('aria-pressed', String(paused));
     pause!.textContent = paused ? '播放' : '暂停';
@@ -48,7 +51,7 @@ export function mountWordRotation(root: HTMLElement) {
   }) : undefined;
   observer?.observe(root);
   syncPause();
-  // Native navigation discards the document. On bfcache return, synchronize with visibility.
+  // 普通导航销毁文档；从浏览器前进/后退缓存恢复时重新同步可见性。
   window.addEventListener('pageshow', sync, {signal});
   window.addEventListener('pagehide', () => { if (timer !== undefined) clearInterval(timer); timer = undefined; }, {signal});
   return () => { controller.abort(); observer?.disconnect(); if (timer !== undefined) clearInterval(timer); };

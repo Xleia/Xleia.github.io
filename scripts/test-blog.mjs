@@ -1,3 +1,4 @@
+// 完整发布回归：创建临时新文章和草稿，验证发布、搜索、归档、标签、SEO、随想及统计，最后清理测试产物。
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
@@ -8,11 +9,13 @@ function run(...args) {
   const result = spawnSync(npm, args, { stdio: 'inherit', shell: process.platform === 'win32' });
   assert.equal(result.status, 0, args.join(' ') + ' failed');
 }
+// 先执行独立的时钟测试，确保后台暂停与恢复正常。
 const clockTest = spawnSync(process.execPath, ['--test', 'scripts/test-visible-clock.mjs'], { stdio: 'inherit' });
 assert.equal(clockTest.status, 0, 'Visible clock test failed');
 if (existsSync(dir)) throw new Error('Regression fixture directory already exists: ' + dir);
 mkdirSync(dir);
 try {
+  // 测试文章覆盖已有标签、新中文标签及跨年份归档；保留 P0RegressionTag。
   writeFileSync(dir + '/published.md', '---\ntitle: "P0 regression article"\npubDate: "2027-01-02"\nslug: "p0-regression-published"\ncategory: "P0Regression"\ntags: ["P0RegressionTag", "git", "测试标签"]\n---\n\nRegression content. P1BodyOnlyNeedle 全文搜索专用标识。\n');
   writeFileSync(dir + '/draft.md', '---\ntitle: "P0 regression draft"\npubDate: "2027-01-02"\nslug: "p0-regression-draft"\ncategory: "P0DraftOnly"\ntags: ["P0DraftOnlyTag"]\ndraft: true\n---\n\nDraft content. P1DraftOnlyNeedle 不应进入发布产物。\n');
   run('run', 'check');
@@ -30,6 +33,7 @@ try {
     assert(!readFileSync('dist/' + page, 'utf8').includes('p0-regression-draft'), 'Draft leaked in ' + page);
   }
 
+  // 检查静态搜索索引及 XML/RSS/Sitemap，确保草稿未泄漏。
   const records = JSON.parse(readFileSync('dist/search-index.json','utf8'));
   const record = records.find(entry => entry.path === url);
   assert(record, 'Published article missing from index');
@@ -63,8 +67,10 @@ try {
   console.log('P1 full-text search, dynamic archive/taxonomy, XML and draft regression passed.');
   console.log('Published article, future year, taxonomy and draft regression passed.');
 } finally {
+  // 无论断言是否通过，都移除临时文章和测试构建产物，防止误发布。
   rmSync(dir, { recursive: true, force: true });
   rmSync('dist', { recursive: true, force: true });
 }
+// 成功后恢复正式构建产物，并再次校验。
 run('run', 'build');
 run('run', 'verify');

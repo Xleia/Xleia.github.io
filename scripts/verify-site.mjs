@@ -1,3 +1,4 @@
+// 全站静态验收：检查构建产物、历史路径、WebGL 资源、页面结构、SEO 与索引一致性。
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -32,14 +33,14 @@ if (!existsSync(outputDirectory)) {
   throw new Error('dist/ not found. Run npm run build first.');
 }
 
-// Keep WebGL2 shadow sampler precision explicit: TypeScript/Astro checks do not compile GLSL.
+// TypeScript/Astro 检查不会编译 GLSL，因此单独验证 WebGL2 阴影采样器的精度声明。
 const studioShaderSource = readFileSync('src/scripts/studio-webgl.ts','utf8');
 if (!/uniform\s+(?:lowp|mediump|highp)\s+sampler2DShadow\s+uShadowMap\s*;/.test(studioShaderSource)) {
   failures.push('Studio WebGL2 shadow sampler must declare explicit precision');
 }
 
 
-// Studio V0.4: enforce local-only glTF / texture delivery and validate embedded geometry.
+// Studio V0.4：模型和纹理必须由本站提供，校验内嵌几何数据的合法性。
 const studioAssets = [
   'models/studio/pendant-lamp.gltf',
   'textures/studio/walnut-albedo.svg',
@@ -73,7 +74,7 @@ if (existsSync(modelPath)) {
     failures.push('Invalid Studio glTF asset: '+String(error));
   }
 }
-// V0.5: check three independent furniture models, transform bounds and material contracts.
+// V0.5：校验三个独立家具模型的变换范围、节点和材质约束。
 const furnitureAssets = [
   {file:'models/studio/desk.gltf',minimumNodes:12},
   {file:'models/studio/bookshelf.gltf',minimumNodes:50},
@@ -125,31 +126,36 @@ for (const {file,minimumNodes} of furnitureAssets) {
       throw new Error('Missing Studio material classification');
   } catch(error){failures.push('Studio furniture glTF invalid: '+file+' ('+String(error)+')');}
 }
+// 源码契约检查只关心关键字与表达式，不依赖 Prettier 的空格和换行。
+function containsContract(source, contract) {
+  const compact = value => value.replace(/\s+/g, '').replace(/"/g, "'");
+  return compact(source).includes(compact(contract));
+}
 const sceneSource=readFileSync('src/scripts/studio-webgl.ts','utf8');
 for(const furniture of ['desk','bookshelf','chair']){
-  if(!sceneSource.includes("legacyFurniture('"+furniture+"'"))
+  if(!containsContract(sceneSource, "legacyFurniture('"+furniture+"'"))
     failures.push('Missing fallback for Studio furniture: '+furniture);
 }
-if(!sceneSource.includes('let shadowDirty=true')||
-   !sceneSource.includes('shadow&&shadowDirty'))
+if(!containsContract(sceneSource, 'let shadowDirty=true')||
+   !containsContract(sceneSource, 'shadow&&shadowDirty'))
   failures.push('Studio static shadow cache is missing');
 
-// V0.6: assert packed PBR attributes, quality tiers and geometry granularity.
+// V0.6：校验 PBR 材质属性、顶点布局与画质等级。
 const studioLoaderSource=readFileSync('src/scripts/studio-assets.ts','utf8');
 for(const key of ['metallic: number','roughness: number','metallic,roughness']) {
-  if(!studioLoaderSource.includes(key)) failures.push('Studio material-factor attribute missing: '+key);
+  if(!containsContract(studioLoaderSource, key)) failures.push('Studio material-factor attribute missing: '+key);
 }
 for(const key of ['layout(location=5) in float aMetallic','layout(location=6) in float aRoughness',
                   'uniform highp sampler2DShadow uShadowMap','const stride=13*4',
                   'kind,item.metallic,item.roughness']) {
-  if(!studioShaderSource.includes(key)) failures.push('Studio V0.6 shader packing contract missing: '+key);
+  if(!containsContract(studioShaderSource, key)) failures.push('Studio V0.6 shader packing contract missing: '+key);
 }
 for(const key of ["low:{pixelRatio:1,shadowSize:512}",
                   "balanced:{pixelRatio:1.5,shadowSize:1024}",
                   "high:{pixelRatio:1.75,shadowSize:1536}"]) {
-  if(!studioShaderSource.includes(key)) failures.push('Studio GPU quality tier missing: '+key);
+  if(!containsContract(studioShaderSource, key)) failures.push('Studio GPU quality tier missing: '+key);
 }
-// V0.7: validate LOD variants, locally hosted fabric maps and sampler contracts.
+// V0.7：校验 LOD 模型、本站织物纹理与采样器约定。
 for(const id of ['desk','bookshelf','chair']){
   const highFile=join(outputDirectory,'models/studio/'+id+'.gltf');
   const lowFile=join(outputDirectory,'models/studio/'+id+'-low.gltf');
@@ -184,7 +190,7 @@ for(const contract of [
   'uniform sampler2D uWalnutAlbedo, uWalnutRoughness, uFabricAlbedo, uFabricRoughness',
   'gl.uniform1i(uniforms.fabricAlbedo,3)'
 ]){
-  if(!studioShaderSource.includes(contract))
+  if(!containsContract(studioShaderSource, contract))
     failures.push('Missing Studio V0.7 shader/runtime contract: '+contract);
 }
 const studioUI=readFileSync('src/pages/studio/dev/index.astro','utf8');
@@ -192,18 +198,18 @@ if(!studioUI.includes('data-studio-benchmark') ||
    !studioUI.includes('data-studio-benchmark-status'))
   failures.push('Missing Studio V0.7 benchmark controls');
 
-// V0.8: instrumentation is opt-in and independent of CPU/rAF timing.
+// V0.8：GPU 性能统计按需启动，与 CPU/rAF 计时独立。
 const gpuTimerSource=readFileSync('src/scripts/studio-gpu-timer.ts','utf8');
 for(const contract of ['EXT_disjoint_timer_query_webgl2','GPU_DISJOINT_EXT','QUERY_RESULT_AVAILABLE',
                        'TIME_ELAPSED_EXT','waiting.length>=8']){
-  if(!gpuTimerSource.includes(contract))failures.push('Studio GPU timing safety contract missing: '+contract);
+  if(!containsContract(gpuTimerSource, contract))failures.push('Studio GPU timing safety contract missing: '+contract);
 }
 for(const contract of ["createStudioGpuTimer(gl)","gpuTimer.start()","gpuTimer.stop()",
                        'gpuTimer.poll()','gpuTimer.results()','gpuTimer.dispose()',
                        'modelFetchAndParseMs','gl.drawArrays(gl.TRIANGLES,0,graphics.count)']){
-  if(!studioShaderSource.includes(contract))failures.push('Studio V0.8 telemetry missing: '+contract);
+  if(!containsContract(studioShaderSource, contract))failures.push('Studio V0.8 telemetry missing: '+contract);
 }
-if(!studioShaderSource.includes('V0.8 warm/cool finishing pass'))
+if(!containsContract(studioShaderSource, 'V0.8 冷暖光细节'))
   failures.push('Studio V0.8 night-scene details missing');
 const chairAsset=join(outputDirectory,'models/studio/chair.gltf');
 if(existsSync(chairAsset)) {
@@ -231,7 +237,7 @@ for (const asset of studioAssets.slice(1)) {
 }
 
 
-// Historical source integrity is checked by verify-legacy.mjs.
+// 历史文件完整性由 verify-legacy.mjs 负责；这里检查对应页面和兼容路径。
 const legacyManifest = JSON.parse(readFileSync('scripts/legacy-manifest.json', 'utf8'));
 const legacyAliases = JSON.parse(readFileSync('src/data/legacy-aliases.json', 'utf8'));
 const legacyPageRoutes = JSON.parse(readFileSync('scripts/legacy-page-routes.json', 'utf8'));
@@ -292,16 +298,14 @@ for (const filename of htmlFiles) {
     failures.push('Legacy Studio is missing its return link to the blog');
   }
 
-  // P2-3: Public project pages must not link to private app deployments,
-  // unverified downloads or upstream builds presented as this fork.
-  // To approve a future public project URL, review it and add the exact URL
-  // to this allowlist in the same PR as the project page change.
+  // 公开项目页只能链接已审核的外部地址，避免泄露私有服务或误导下载。
+  // 后续新增外部链接时，在同一 PR 中审核并更新白名单。
   if (route === '/projects/koto/' || route === '/projects/train-libre/') {
     const approvedProjectExternalLinks = new Set(['https://github.com/Xleia']);
     for (const match of html.matchAll(/\bhref="([^"]+)"/g)) {
       let target;
       try { target = new URL(match[1].replaceAll('&amp;', '&'), pageUrl); }
-      catch { continue; } // The generic link validator below reports malformed URLs.
+      catch { continue; } // 非法 URL 由下方通用链接检查报告。
       if ((target.protocol === 'https:' || target.protocol === 'http:') &&
           target.origin !== siteOrigin &&
           !approvedProjectExternalLinks.has(target.href)) {
@@ -339,7 +343,7 @@ for (const filename of htmlFiles) {
   }
 }
 
-// Validate the generated discovery artifacts against the actual built article/page inventory.
+// 对照实际生成的 HTML 页面，校验 Sitemap、RSS、搜索索引和旧 XML 的 URL 集合。
 function readArtifact(path) {
   if (!existsSync(join(outputDirectory,path))) {
     failures.push('Missing discovery artifact: '+path);

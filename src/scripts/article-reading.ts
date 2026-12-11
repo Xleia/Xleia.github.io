@@ -1,4 +1,4 @@
-// Progressive enhancement for the static, fully readable article HTML.
+// 阅读体验增强：静态文章在禁用 JavaScript 时仍可阅读；此脚本补充目录、进度、复制和图片预览。
 const article = document.querySelector<HTMLElement>('[data-reading-article]');
 const content = document.querySelector<HTMLElement>('[data-reading-content]');
 const progress = document.querySelector<HTMLElement>('[data-reading-progress]');
@@ -10,7 +10,7 @@ if (details && compact.matches) details.open = false;
 compact.addEventListener('change', e=>{ if (details) details.open = !e.matches; });
 
 if (article && content) {
-  // Also handle raw HTML headings found in the historical Markdown.
+  // 历史 Markdown 可能包含原生 HTML 标题，为缺少 ID 的标题生成不重复的锚点。
   const used = new Set<string>();
   const headings = Array.from(content.querySelectorAll<HTMLElement>('h1,h2,h3,h4'));
   for (const heading of headings) {
@@ -22,7 +22,7 @@ if (article && content) {
     }
     used.add(heading.id);
   }
-  // Rebuild the TOC from actual rendered headings, including legacy HTML headings.
+  // 根据实际渲染出的标题重建目录，兼容历史 HTML 标题。
   if (toc && headings.length) {
     const list = nav ?? document.createElement('ol');
     if (!nav) {
@@ -47,6 +47,7 @@ if (article && content) {
     try { return document.getElementById(decodeURIComponent(link.hash.slice(1))); } catch { return null; }
   });
   let scheduled = false;
+  // 按正文可视位置计算阅读进度，并高亮最近经过的章节。
   function syncReading() {
     scheduled = false;
     const top = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 80;
@@ -59,6 +60,7 @@ if (article && content) {
       if (index===active) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current');
     });
   }
+  // 使用 requestAnimationFrame 合并高频滚动和 resize 事件，避免重复计算布局。
   const schedule = ()=>{ if (!scheduled) { scheduled=true; requestAnimationFrame(syncReading); } };
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',schedule,{passive:true});
@@ -68,6 +70,7 @@ if (article && content) {
     if (compact.matches && event.target instanceof Element && event.target.closest('[data-toc-link]') && details) details.open=false;
   });
 
+  // 为代码块生成语言标识和复制按钮，复制原始文本而非高亮 HTML。
   for (const pre of content.querySelectorAll<HTMLPreElement>('pre')) {
     if (pre.parentElement?.classList.contains('article-code-wrap')) continue;
     const code = pre.querySelector('code');
@@ -90,6 +93,7 @@ if (article && content) {
     toolbar.append(lang,copy); wrap.append(toolbar,pre);
   }
 
+  // 图片预览使用原生 dialog；不改变已有链接图片的点击行为。
   const dialog=document.querySelector<HTMLDialogElement>('[data-image-dialog]');
   const preview=dialog?.querySelector<HTMLImageElement>('[data-image-preview]');
   const caption=dialog?.querySelector<HTMLElement>('[data-image-caption]');

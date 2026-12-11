@@ -1,10 +1,12 @@
+// 文章内容集合：统一校验 Markdown 的元数据，区分历史文章与新文章，保证静态构建前发现无效配置。
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Group names are also single URL segments. Preserve existing Chinese and ASCII names.
+// 分类和标签同时是 URL 路径片段，因此保留中英文名称，但禁止路径分隔符等非法字符。
 const groupName = z.string().trim().min(1).max(80)
   .refine(value => !/[\/\\?#%\u0000-\u001f\u007f]/.test(value) && value !== '.' && value !== '..', 'Invalid category/tag URL segment');
 
+// 从指定目录加载 Markdown；draft 默认为 false，历史文章必须保留原有元数据。
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
@@ -20,6 +22,7 @@ const blog = defineCollection({
     originalUrl: z.string().url().optional(),
     notionArchive: z.string().url().optional(),
   }).superRefine((data, ctx) => {
+    // 历史文章必须使用原地址且不得转为草稿；新文章必须提供规范 slug。
     if (data.historical) {
       for (const field of ['legacyPath', 'originalUrl', 'notionArchive'] as const) {
         if (!data[field]) ctx.addIssue({ code: 'custom', path: [field], message: 'Required for historical articles' });
