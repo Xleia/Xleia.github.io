@@ -231,3 +231,10 @@ body:not([data-room='home']) .project-card:hover { transform:none; box-shadow:no
 .about-links { border-top:1px solid var(--color-border); padding-top:1.25rem; }
 .about-links p { font-size:.9rem; color:var(--color-muted); line-height:1.85; }
 @media(max-width:500px){ .about-identity { align-items:flex-start; gap:1rem; } .word-meta { flex-direction:column; } .activity-legend small { flex-basis:100%; } }
+
+/* Unified article archive/search, no separate library route. */
+.archive-search-panel { width:min(100%,51rem); margin:0 auto 2rem; }
+.archive-search-panel .archive-count { margin:.35rem 0; }
+#blog-search { scroll-margin-top: 1rem; }
+.reading-timeline [hidden] { display:none !important; }
+.about-links .reading-resource h3 { margin:0; font-size:1rem; font-weight:550; }

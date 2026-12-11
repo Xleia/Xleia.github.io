@@ -34,7 +34,7 @@ export const STUDIO_ZONES: readonly StudioZone[] = [
   {
     id: 'blog', name: 'Blog · 文章书架', kicker: '左侧书架 / 技术积累',
     description: '沿原有永久链接保存的技术笔记，包含 Java、Spring、Redis、Git 和数据结构等主题。',
-    href: '/blog/', linkLabel: '浏览技术文章',
+    href: '/archives/', linkLabel: '浏览技术文章',
     pin: [-3.24, 2.02, -1.97], focus: [-3.23, 1.6, -1.95],
     distance: 5.3, azimuth: 0.08, elevation: 0.20,
   },

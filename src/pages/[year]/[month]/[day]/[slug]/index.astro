@@ -44,7 +44,7 @@ const historical = article.data.historical;
   <article class="post reading-post" data-reading-article>
     <nav class="breadcrumb" aria-label="面包屑导航">
       <a href="/">首页</a><span aria-hidden="true">/</span>
-      <a href="/blog/">博客</a><span aria-hidden="true">/</span>
+      <a href="/archives/">文章</a><span aria-hidden="true">/</span>
       <span aria-current="page">{historical ? '历史文章' : '文章'}</span>
     </nav>
     <header class="post-header">
@@ -62,7 +62,7 @@ const historical = article.data.historical;
         {newer && <a href={getArticlePath(newer)} rel="prev"><small>← 上一篇（较新）</small><strong>{newer.data.title}</strong></a>}
         {older && <a href={getArticlePath(older)} rel="next"><small>下一篇（较早） →</small><strong>{older.data.title}</strong></a>}
       </nav>
-      <a class="text-link" href="/blog/">← 返回文章目录</a>
+      <a class="text-link" href="/archives/">← 返回文章目录</a>
     </footer>
   </article>
   <ArticleToc headings={headings} />

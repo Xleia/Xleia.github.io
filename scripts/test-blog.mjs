@@ -20,13 +20,13 @@ try {
   run('run', 'verify');
   const url = '/2027/01/02/p0-regression-published/';
   assert(existsSync('dist' + url + 'index.html'));
-  for (const page of ['index.html','blog/index.html','archives/index.html','categories/P0Regression/index.html','tags/P0RegressionTag/index.html','tags/git/index.html','tags/测试标签/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
+  for (const page of ['index.html','archives/index.html','categories/P0Regression/index.html','tags/P0RegressionTag/index.html','tags/git/index.html','tags/测试标签/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
     assert(readFileSync('dist/' + page, 'utf8').includes(url), 'Missing article link: ' + page);
   }
   for (const path of ['2027/01/02/p0-regression-draft/index.html','categories/P0DraftOnly/index.html','tags/P0DraftOnlyTag/index.html']) {
     assert(!existsSync('dist/' + path), 'Draft leaked: ' + path);
   }
-  for (const page of ['index.html','blog/index.html','archives/index.html','categories/index.html','tags/index.html','studio/legacy/index.html','about/index.html','words/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
+  for (const page of ['index.html','archives/index.html','categories/index.html','tags/index.html','studio/legacy/index.html','about/index.html','words/index.html','archives/2027/index.html','archives/2027/01/index.html']) {
     assert(!readFileSync('dist/' + page, 'utf8').includes('p0-regression-draft'), 'Draft leaked in ' + page);
   }
 
@@ -48,6 +48,9 @@ try {
   assert(about.includes('data-activity-year="2027"'), 'About activity year is not derived from published posts');
   assert(about.includes('data-published-count="1"'), 'Draft included in publication activity');
   assert(about.includes('data-date="2027-01-02" data-count="1"'), 'Incorrect publication-day count');
+  assert(!readFileSync('dist/sitemap.xml','utf8').includes('<loc>https://xleia.github.io/blog/</loc>'), 'Old article page remains indexed');
+  assert(readFileSync('dist/blog/index.html','utf8').includes('https://xleia.github.io/archives/'), 'Old article page redirect missing');
+  assert(readFileSync('dist/archives/index.html','utf8').includes('data-archive-entry'), 'Archive search metadata missing');
   assert(readFileSync('dist/tags/index.html','utf8').includes('data-tag-cloud'), 'Missing tag cloud');
   assert(readFileSync('dist/sitemap.xml','utf8').includes('/words/'), 'One-liner page missing from sitemap');
   console.log('Court theme tag cloud, one-liners and real publication activity verified.');

@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import PublicationActivity from '../../components/PublicationActivity.astro';
 import { getPublishedArticles } from '../../utils/blog';
-import { SITE } from '../../data/site';
+import { SITE, ABOUT_ITEMS } from '../../data/site';
 const articles = await getPublishedArticles();
 ---
 <BaseLayout title="关于" description="关于 Xleia 的个人工作室、技术笔记与项目。">
@@ -24,10 +24,16 @@ const articles = await getPublishedArticles();
       </a>
     </article>
     <PublicationActivity articles={articles} />
+    <section class="about-links" aria-labelledby="about-explore-title">
+      <h2 id="about-explore-title">个人项目与探索</h2>
+      <div class="reading-resource-list" data-about-destinations>
+        {ABOUT_ITEMS.map(item => <a class="reading-card reading-resource" href={item.href}><div><h3>{item.label}</h3></div><span aria-hidden="true">↗</span></a>)}
+      </div>
+    </section>
     <article class="about-links">
       <h2>关于这个博客</h2>
       <p>使用 Astro 静态生成，保留历史技术笔记与文章地址。你可以从以下入口浏览本站内容。</p>
-      <div class="reading-chip-list"><a class="reading-chip" href="/blog/">文章</a><a class="reading-chip" href="/projects/">项目</a><a class="reading-chip" href="/lab/">实验室</a><a class="reading-chip" href="/words/">一言</a><a class="reading-chip" href="/rss.xml">RSS</a></div>
+      <div class="reading-chip-list"><a class="reading-chip" href="/archives/">文章</a><a class="reading-chip" href="/words/">随想</a><a class="reading-chip" href="/rss.xml">RSS</a></div>
       <p><small>部分实现参考 <a href="https://github.com/xingwangzhe/stalux" target="_blank" rel="noopener noreferrer">Stalux</a>，<a href="/licenses/stalux-MIT.txt">MIT 许可</a>。</small></p>
     </article>
   </section>

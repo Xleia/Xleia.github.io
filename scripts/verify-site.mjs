@@ -268,7 +268,7 @@ for (const filename of htmlFiles) {
     if ((html.match(/class="landing-feed-item"/g) ?? []).length > 4) failures.push('Homepage must show at most four recent articles');
     if (!html.includes('id="recent"') || !html.includes('href="#recent"') || !html.includes('data-home-clock')) failures.push('Missing two-screen homepage controls');
     if (!existsSync(join(outputDirectory, 'patterns/basketball-doodles.svg'))) failures.push('Missing homepage pattern');
-    for (const href of ['/blog/', '/blog/#blog-search', '/archives/', '/categories/', '/tags/', '/words/', '/projects/', '/studio/legacy/']) {
+    for (const href of ['/archives/', '/archives/#blog-search', '/categories/', '/tags/', '/words/', '/about/']) {
       if (!html.includes(`href="${href}"`)) failures.push(`Missing homepage entry point: ${href}`);
     }
   }
@@ -278,7 +278,10 @@ for (const filename of htmlFiles) {
       if (!html.includes(marker)) failures.push('Missing reading UI '+marker+' in '+route);
     }
   }
-  if (route === '/blog/' && (!html.includes('id="blog-search"') || !html.includes('id="blog-article-list"') || !html.includes('post-preview'))) failures.push('Missing article library/search UI');
+  if (route === '/archives/' && (!html.includes('id="blog-search"') || !html.includes('data-archive-entry') || !html.includes('reading-timeline'))) failures.push('Missing archive full-text search UI');
+  if (route === '/blog/' && (html.includes('id="blog-article-list"') || html.includes('reading-library'))) failures.push('Old article library must only redirect');
+  if (route === '/' && (html.includes('class="nav-more"') || html.includes('href="/blog/"') || html.includes('href="/projects/"') || html.includes('href="/lab/"') || html.includes('href="/studio/legacy/"'))) failures.push('Homepage navigation must be simplified');
+  if (route === '/about/') for (const href of ['/projects/', '/lab/', '/studio/legacy/']) if (!html.includes('href="'+href+'"')) failures.push('Missing About destination '+href);
   if (route === '/about/' && !html.includes('href="/licenses/stalux-MIT.txt"')) failures.push('Missing published third-party license');
   if (route === '/tags/' && !html.includes('data-tag-cloud')) failures.push('Missing tag cloud');
   if (route === '/words/' && !html.includes('reading-words')) failures.push('Missing one-liner page');

@@ -11,14 +11,13 @@ export const SITE = {
 
 export const NAV_ITEMS = [
   { label: '首页', href: '/' },
-  { label: '文章', href: '/blog/' },
-  { label: '归档', href: '/archives/' },
+  { label: '文章', href: '/archives/' },
   { label: '分类', href: '/categories/' },
   { label: '标签', href: '/tags/' },
-  { label: '一言', href: '/words/' },
+  { label: '随想', href: '/words/' },
   { label: '关于', href: '/about/' },
 ] as const;
-export const MORE_ITEMS = [
+export const ABOUT_ITEMS = [
   { label: '项目', href: '/projects/' },
   { label: '实验室', href: '/lab/' },
   { label: '原版工作室', href: '/studio/legacy/' },

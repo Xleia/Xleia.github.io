@@ -1,7 +1,8 @@
 {
-  "/page/2/": "/blog/",
+  "/page/2/": "/archives/",
   "/archives/page/2/": "/archives/",
   "/archives/2023/page/2/": "/archives/2023/",
   "/archives/2023/06/page/2/": "/archives/2023/06/",
-  "/categories/学习/page/2/": "/categories/学习/"
+  "/categories/学习/page/2/": "/categories/学习/",
+  "/blog/": "/archives/"
 }
