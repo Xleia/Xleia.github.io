@@ -454,6 +454,20 @@ for (const filename of htmlFiles) {
     if (/data-publication-activity|class="about-links"|写作足迹|关于这个博客/.test(html)) {
       failures.push('Removed About sections must not be rendered');
     }
+    // 介绍正文独立于头像菜单，并以 Markdown 渲染；不将个人介绍加入文章集合。
+    const introCard = html.match(/<article\b[^>]*data-about-card[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
+    if (
+      !introCard ||
+      !introCard.includes('id="about-card-title"') ||
+      !introCard.includes('data-about-content') ||
+      !introCard.includes('ABOUT ME') ||
+      !introCard.includes('class="about-card-motto"') ||
+      !introCard.includes('class="about-card-footer"') ||
+      !introCard.includes('href="https://github.com/Xleia"') ||
+      html.indexOf('data-avatar-orbit') > html.indexOf('data-about-card')
+    ) {
+      failures.push('Missing or misplaced About introduction card');
+    }
     const licensePath = join(outputDirectory, 'licenses/stalux-MIT.txt');
     if (
       !existsSync(licensePath) ||

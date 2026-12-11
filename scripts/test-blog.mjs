@@ -110,6 +110,14 @@ try {
   const about = readFileSync('dist/about/index.html', 'utf8');
   assert(about.includes('data-avatar-orbit'), 'Avatar orbit missing');
   assert(about.includes('data-orbit-toggle'), 'Avatar button missing');
+  const introCard = about.match(/<article\b[^>]*data-about-card[^>]*>[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert(introCard.includes('data-about-content'), 'About Markdown content missing');
+  assert(introCard.includes('id="about-card-title"'), 'About card title missing');
+  assert(introCard.includes('ABOUT ME'), 'About card label missing');
+  assert(introCard.includes('class="about-card-footer"'), 'About card links missing');
+  assert(!introCard.includes('data-avatar-orbit'), 'Avatar must remain above the introduction card');
+  assert(!records.some((record) => record.path === '/about/'), 'About content entered blog search');
+
   assert(!about.includes('data-publication-activity'), 'Removed publication activity remains visible');
   assert(!about.includes('class="about-links"'), 'Removed About resource cards remain visible');
   assert(!about.includes('关于这个博客'), 'Removed blog description remains visible');

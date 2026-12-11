@@ -1,33 +1,65 @@
 ---
-// 关于页：保留个人资料，项目等入口收纳至头像环形菜单。
+// 关于页：头像及环形入口独立展示，个人介绍正文由 Markdown 维护。
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import AvatarOrbit from '../../components/AvatarOrbit.astro';
+import { Content as AboutContent } from '../../content/about.md';
 import { SITE } from '../../data/site';
 import '../../styles/about.css';
+
+const domain = new URL(SITE.url).hostname;
 ---
 
 <BaseLayout title="关于" description="关于 Xleia 的个人介绍、技术笔记与项目。">
   <PageHeading eyebrow="ABOUT / 关于" title="关于" description="了解更多关于我" />
   <section class="about-profile" aria-label="个人介绍">
     <AvatarOrbit />
-    <h2 class="about-profile-name">Xleia</h2>
-    <p class="about-profile-domain">本站域名：<a href="/">xleia.github.io</a></p>
-    <p class="about-profile-intro">Hi，这里是 Xleia。热爱技术与篮球，记录开发、学习和个人项目。</p>
-    <p class="about-profile-motto">{SITE.themeMotto}</p>
-    <a
-      class="about-profile-github"
-      href={SITE.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Xleia 的 GitHub"
-    >
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"
-          ><path
-            d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.61 0c2.14-1.46 3.08-1.16 3.08-1.16.62 1.55.23 2.7.12 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.16 5.56.41.36.77 1.04.77 2.09v3.07c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"
-          ></path></svg
+    <article class="about-card" data-about-card aria-labelledby="about-card-title">
+      <header class="about-card-header">
+        <h2 id="about-card-title">Xleia</h2>
+        <span class="about-card-label">ABOUT ME</span>
+      </header>
+
+      <div class="about-card-content" data-about-content>
+        <AboutContent />
+      </div>
+
+      <blockquote class="about-card-motto">
+        <p>{SITE.themeMotto}</p>
+      </blockquote>
+
+      <footer class="about-card-footer">
+        <a class="about-card-link" href="/" aria-label="返回本站首页">
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z" />
+          </svg>
+          <span>{domain}</span>
+        </a>
+        <a
+          class="about-card-link about-card-github"
+          href={SITE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Xleia 的 GitHub"
         >
-      <span>GitHub</span>
-    </a>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.08c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.71-1.51-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.61 0c2.14-1.46 3.08-1.16 3.08-1.16.62 1.55.23 2.7.12 2.98.72.79 1.16 1.8 1.16 3.03 0 4.33-2.64 5.28-5.16 5.56.41.36.77 1.04.77 2.09v3.07c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z" />
+          </svg>
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </article>
   </section>
 </BaseLayout>

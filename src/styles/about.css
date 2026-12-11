@@ -1,9 +1,9 @@
-/* 关于页只保留个人介绍；头像周围的入口采用统一主题色，不再使用整块列表卡片。 */
+/* 关于页：头像环形菜单与独立个人介绍卡片，共用全站深浅色主题变量。 */
 body[data-room='about'] .reading-page-heading {
   margin-bottom: 0.5rem;
 }
 .about-profile {
-  width: min(100%, 44rem);
+  width: min(100%, 47.5rem);
   margin-inline: auto;
   text-align: center;
 }
@@ -138,46 +138,160 @@ body[data-room='about'] .reading-page-heading {
     )
     scale(0.8);
 }
-.about-profile-name {
-  margin: -0.75rem 0 0.6rem;
-  font-size: clamp(1.65rem, 4vw, 2.1rem);
+/* 个人介绍卡片：将姓名、Markdown 正文、签名及链接集中在同一个阅读区域。 */
+.about-card {
+  margin-top: -0.25rem;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 24px var(--color-shadow);
+}
+.about-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.about-card-header h2 {
+  position: relative;
+  margin: 0;
+  padding-left: 0.85rem;
+  color: var(--color-text);
+  font-size: clamp(1.6rem, 4vw, 2rem);
   letter-spacing: 0.02em;
 }
-.about-profile-domain {
-  margin: 0 0 0.75rem;
-  color: var(--color-muted);
-  font-size: 0.86rem;
+.about-card-header h2::before {
+  position: absolute;
+  top: 0.13em;
+  bottom: 0.13em;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  content: '';
 }
-.about-profile-intro {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.9;
+.about-card-label {
+  color: var(--color-accent);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
 }
-.about-profile-motto {
-  margin: 0.65rem 0 1.25rem;
-  color: var(--color-muted);
-  font-size: 0.95rem;
+
+/* Markdown 只负责正文，支持后续添加标题、列表、图片、引用和代码。 */
+.about-card-content {
+  min-width: 0;
+  margin-block: 1.35rem;
+  color: var(--color-text);
+  font-size: 0.98rem;
+  line-height: 1.95;
   overflow-wrap: anywhere;
 }
-.about-profile-github {
+.about-card-content > :first-child {
+  margin-top: 0;
+}
+.about-card-content > :last-child {
+  margin-bottom: 0;
+}
+.about-card-content p {
+  margin-block: 0.85rem;
+}
+.about-card-content :is(h2, h3, h4) {
+  margin: 1.4rem 0 0.65rem;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+}
+.about-card-content :is(ul, ol) {
+  padding-inline-start: 1.4rem;
+}
+.about-card-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+.about-card-content pre {
+  max-width: 100%;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+.about-card-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.about-card-content :is(th, td) {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--color-border);
+}
+.about-card-content blockquote,
+.about-card-motto {
+  margin: 1.3rem 0;
+  padding: 0.45rem 0 0.45rem 1rem;
+  border-left: 2px solid var(--color-accent);
+}
+.about-card-motto {
+  color: var(--color-accent);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.about-card-motto p {
+  margin: 0;
+}
+.about-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-border);
+}
+.about-card-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.6rem;
+  gap: 0.45rem;
+  max-width: 100%;
   color: var(--color-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-decoration: none;
+  transition: color 0.2s ease;
 }
-.about-profile-github:hover,
-.about-profile-github:focus-visible {
+.about-card-link svg {
+  flex-shrink: 0;
+}
+.about-card-link:hover,
+.about-card-link:focus-visible {
   color: var(--color-accent);
+}
+.about-card-github {
+  color: var(--color-text);
+}
+@media (max-width: 420px) {
+  .about-card {
+    padding: 1.15rem;
+  }
+  .about-card-content {
+    font-size: 0.94rem;
+  }
+  .about-card-label {
+    font-size: 0.65rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .avatar-orbit-item,
   .avatar-orbit-track,
   .avatar-orbit-toggle img,
-  .avatar-orbit-icon {
+  .avatar-orbit-icon,
+  .about-card-link {
     transition: none;
   }
 }
