@@ -1,0 +1,308 @@
+/* 关于页：头像环形菜单与独立个人介绍卡片，共用全站深浅色主题变量。 */
+/* 页面标题及顶部间距完全沿用公共内页样式，仅压缩下方内容与页脚间距。 */
+body[data-room='about'] main.site-main {
+  padding-bottom: clamp(0.8rem, 2.5vh, 1.5rem);
+}
+.about-profile {
+  width: min(100%, 56rem);
+  margin-inline: auto;
+  text-align: center;
+}
+.avatar-orbit {
+  position: relative;
+  width: min(100%, 22rem);
+  height: clamp(12.5rem, 27vh, 13.75rem);
+  margin-inline: auto;
+  isolation: isolate;
+}
+
+/* 将环形轨道压缩为横向椭圆，保留三个入口的展开空间，减少头像下方空白。 */
+.avatar-orbit-track {
+  position: absolute;
+  inset: 13.5% 16% 0;
+  border: 1px dashed color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+.avatar-orbit-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 60%;
+  left: 50%;
+  width: min(40%, clamp(110px, 16vh, 144px));
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.avatar-orbit-toggle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 10%, transparent);
+  transition: box-shadow 0.28s ease;
+}
+.avatar-orbit[data-orbit-open='true'] .avatar-orbit-toggle img {
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+.avatar-orbit-links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.avatar-orbit-item {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 4rem;
+  color: var(--color-text);
+  text-decoration: none;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  transition:
+    transform 0.28s ease,
+    opacity 0.25s ease,
+    color 0.2s ease,
+    visibility 0.28s;
+}
+.avatar-orbit-item:nth-child(1) {
+  top: 1.85rem;
+  left: 50%;
+  --orbit-offset-x: 0px;
+  --orbit-offset-y: 20px;
+}
+.avatar-orbit-item:nth-child(2) {
+  top: 68%;
+  left: 17%;
+  --orbit-offset-x: 17px;
+  --orbit-offset-y: -10px;
+}
+.avatar-orbit-item:nth-child(3) {
+  top: 68%;
+  left: 83%;
+  --orbit-offset-x: -17px;
+  --orbit-offset-y: -10px;
+}
+.avatar-orbit-icon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.avatar-orbit-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.avatar-orbit-label {
+  font-size: 0.78rem;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.avatar-orbit-item:hover,
+.avatar-orbit-item:focus-visible {
+  color: var(--color-accent);
+}
+.avatar-orbit-item:hover .avatar-orbit-icon,
+.avatar-orbit-item:focus-visible .avatar-orbit-icon {
+  border-color: var(--color-accent);
+}
+
+/* 关闭时从轨道向头像收拢，同时禁止点击；JS 的 inert 属性禁止 Tab 进入隐藏链接。 */
+.avatar-orbit[data-orbit-ready][data-orbit-open='false'] .avatar-orbit-track {
+  opacity: 0;
+}
+.avatar-orbit[data-orbit-ready][data-orbit-open='false'] .avatar-orbit-item {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(
+      calc(-50% + var(--orbit-offset-x)),
+      calc(-50% + var(--orbit-offset-y))
+    )
+    scale(0.8);
+}
+/* 个人介绍卡片：集中展示姓名、Markdown 正文及链接，使用轻透背景保留篮球线稿。 */
+.about-card {
+  margin-top: 0;
+  padding: clamp(1rem, 2.2vh, 1.4rem) clamp(1.15rem, 3vw, 2rem);
+  text-align: left;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card-surface);
+  box-shadow: 0 4px 16px var(--color-shadow);
+}
+.about-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.about-card-header h2 {
+  position: relative;
+  margin: 0;
+  padding-left: 0.85rem;
+  color: var(--color-text);
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  letter-spacing: 0.02em;
+}
+.about-card-header h2::before {
+  position: absolute;
+  top: 0.13em;
+  bottom: 0.13em;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  content: '';
+}
+.about-card-label {
+  color: var(--color-accent);
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+}
+
+/* Markdown 只负责正文，支持后续添加标题、列表、图片、引用和代码。 */
+.about-card-content {
+  min-width: 0;
+  margin-block: 0.9rem;
+  color: var(--color-text);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.about-card-content > :first-child {
+  margin-top: 0;
+}
+.about-card-content > :last-child {
+  margin-bottom: 0;
+}
+.about-card-content p {
+  margin-block: 0.55rem;
+}
+.about-card-content :is(h2, h3, h4) {
+  margin: 1.4rem 0 0.65rem;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+}
+.about-card-content :is(ul, ol) {
+  padding-inline-start: 1.4rem;
+}
+.about-card-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+.about-card-content pre {
+  max-width: 100%;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+.about-card-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.about-card-content :is(th, td) {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--color-border);
+}
+.about-card-content blockquote {
+  margin: 0.85rem 0;
+  padding: 0.25rem 0 0.25rem 0.85rem;
+  border-left: 2px solid var(--color-accent);
+}
+.about-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+}
+.about-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.about-card-link svg {
+  flex-shrink: 0;
+}
+.about-card-link:hover,
+.about-card-link:focus-visible {
+  color: var(--color-accent);
+}
+.about-card-github {
+  color: var(--color-text);
+}
+@media (max-width: 420px) {
+  .about-card {
+    padding: 1rem 1.15rem;
+  }
+  .avatar-orbit-toggle {
+    width: min(38%, 120px);
+  }
+  .avatar-orbit-item:nth-child(2) {
+    left: 15.5%;
+  }
+  .avatar-orbit-item:nth-child(3) {
+    left: 84.5%;
+  }
+  .about-card-content {
+    font-size: 0.94rem;
+  }
+  .about-card-label {
+    font-size: 0.65rem;
+  }
+}
+/* 笔记本短屏优先显示完整介绍，不通过固定高度或 overflow 隐藏正文。 */
+@media (max-height: 800px) and (min-width: 761px) {
+  body[data-room='about'] main.site-main {
+    padding-bottom: 0.65rem;
+  }
+  .about-card {
+    padding-block: 1rem;
+  }
+  .about-card-content {
+    margin-block: 0.7rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-orbit-item,
+  .avatar-orbit-track,
+  .avatar-orbit-toggle img,
+  .avatar-orbit-icon,
+  .about-card-link {
+    transition: none;
+  }
+}

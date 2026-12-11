@@ -45,7 +45,7 @@ draft: false
 
 ## 博客功能
 
-全文搜索：/blog/；RSS：/rss.xml；Sitemap：/sitemap.xml。保留旧文章 URL、归档、分类和标签；旧分页跳转至完整列表。所有发现索引仅包含已发布文章。
+全部文章：/archives/（/blog/ 保留兼容跳转）；全文搜索：任意普通页面的顶部搜索按钮（Ctrl/Command + K）；RSS：/rss.xml；Sitemap：/sitemap.xml。保留旧文章 URL、归档、分类和标签；旧分页跳转至完整列表。所有发现索引仅包含已发布文章。
 
 ## 部署与回滚
 
@@ -56,3 +56,7 @@ deploy.yml 初始仅 workflow_dispatch，且只允许 main 构建。上线前完
 回滚：Settings → Pages → Deploy from a branch，选择 gh-pages / (root)。保持旧站分支及备份不变。
 
 详细流程见 docs/blog-publishing.md。
+
+## 字体与主题
+
+普通博客采用方案 B：IBM Plex Sans + Noto Sans SC，代码与时钟使用 JetBrains Mono。三个字体由固定版本 Fontsource 依赖提供，不使用外部 CDN；OFL 许可保留在 `public/licenses/`。首页站名保持原有字体。

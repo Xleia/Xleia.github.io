@@ -1,15 +1,11 @@
 ---
+// 公共页脚仅展示居中的版权信息，返回顶部独立于页脚。
 import { SITE } from '../data/site';
+import '../styles/footer.css';
 ---
 
-<footer class="site-footer">
+<footer class="site-footer" data-site-footer>
   <div class="container footer-inner">
     <small>© {new Date().getFullYear()} {SITE.name}</small>
-    <nav aria-label="页脚导航" class="footer-links">
-      <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="/rss.xml">RSS</a>
-      <a href="/links/">友情链接</a>
-      <a href="#page-top">返回顶部</a>
-    </nav>
   </div>
 </footer>

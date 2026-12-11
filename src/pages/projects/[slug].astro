@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { PROJECTS, type Project, projectPath } from '../../data/projects';
+import PageHeading from '../../components/PageHeading.astro';
+import { PROJECTS, type Project } from '../../data/projects';
 
 export function getStaticPaths() {
   return PROJECTS.map((project) => ({
     params: { slug: project.slug },
-    props: { project },
+    props: { project }
   }));
 }
 
@@ -17,17 +18,17 @@ const { project } = Astro.props;
 ---
 
 <BaseLayout title={project.name} description={project.summary}>
-  <article class="project-detail">
-    <nav class="breadcrumb" aria-label="面包屑导航">
-      <a href="/">首页</a><span aria-hidden="true">/</span>
-      <a href="/projects/">项目</a><span aria-hidden="true">/</span>
-      <span aria-current="page">{project.name}</span>
-    </nav>
-    <header class="project-detail-header">
-      <span class="project-symbol project-symbol-large" aria-hidden="true">{project.symbol}</span>
-      <p class="eyebrow">{project.category}</p>
-      <h1>{project.name}</h1>
-      <p class="lead">{project.summary}</p>
+  <PageHeading
+    eyebrow={project.category}
+    title={project.name}
+    description={project.summary}
+    back={{ label: '← 全部项目', href: '/projects/' }}
+  />
+  <article class="reading-project-detail">
+    <header class="reading-project-detail-header">
+      <span class="project-symbol" aria-hidden="true">{project.symbol}</span><p>
+        {project.category}
+      </p>
     </header>
     <section class="project-detail-section" aria-labelledby="project-about">
       <h2 id="project-about">项目介绍</h2>
@@ -41,11 +42,11 @@ const { project } = Astro.props;
     </section>
     <section class="project-detail-section" aria-labelledby="project-stack">
       <h2 id="project-stack">技术栈</h2>
-      <div class="tech-tags">
-        {project.technologies.map((tech) => <span class="tech-tag">{tech}</span>)}
+      <div class="reading-chip-list">
+        {project.technologies.map((tech) => <span class="reading-chip">{tech}</span>)}
       </div>
     </section>
-    <aside class="project-availability" aria-label="公开访问状态">
+    <aside class="reading-card reading-availability" aria-label="公开访问状态">
       <strong>访问与下载</strong>
       <p>{project.availability}。本页面用于项目展示，尚未提供经过验证的公开外部入口。</p>
     </aside>

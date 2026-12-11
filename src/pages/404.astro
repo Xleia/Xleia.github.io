@@ -2,11 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="页面未找到" description="抱歉，没有找到请求的页面。" canonicalPath="/404.html" noindex>
-  <section class="page-intro" aria-labelledby="not-found-title">
-    <p class="eyebrow">404 · Not Found</p>
+<BaseLayout
+  title="页面未找到"
+  description="抱歉，没有找到请求的页面。"
+  canonicalPath="/404.html"
+  noindex
+>
+  <section class="reading-not-found" aria-labelledby="not-found-title">
+    <strong aria-hidden="true">404</strong>
     <h1 id="not-found-title">页面未找到</h1>
-    <p class="lead">地址可能已变更，或者页面暂时不存在。你可以返回首页或通过导航查找内容。</p>
-    <a class="button-link" href="/">返回首页 <span aria-hidden="true">→</span></a>
+    <p>地址可能已变更，或者页面暂时不存在。回到首页，或者搜索其他文章。</p>
+    <div class="action-links">
+      <a class="button-link" href="/">返回首页 →</a><a
+        class="text-link"
+        href="/archives/">浏览文章 ↗</a
+      >
+    </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import { WORDS } from '../../data/words';
+const words = [...WORDS].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+---
+
+<BaseLayout title="随笔" description="Xleia 的随笔、短句与个人记录。">
+  <PageHeading
+    eyebrow="NOTES / 随笔"
+    title="随笔"
+    description={`记录只言片语与生活感悟（共 ${words.length} 条）`}
+  />
+  <section class="reading-words" aria-label="随笔记录">
+    {
+      words.map((word) => (
+        <article class="reading-card word-card">
+          <span class="word-quote" aria-hidden="true">
+            ”
+          </span>
+          <blockquote>
+            <p>{word.text}</p>
+            {word.translation && <p class="word-translation">{word.translation}</p>}
+          </blockquote>
+          <footer class="word-meta">
+            {word.date ? <time datetime={word.date}>{word.date}</time> : <span>未记录日期</span>}
+            {word.source && <span class="word-source">—— {word.source}</span>}
+          </footer>
+        </article>
+      ))
+    }
+    {!words.length && <p class="reading-empty">还没有记录。</p>}
+  </section>
+</BaseLayout>

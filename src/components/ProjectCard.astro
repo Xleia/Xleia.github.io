@@ -1,26 +1,21 @@
 ---
 import { projectPath, type Project } from '../data/projects';
-
 interface Props {
   project: Project;
 }
-
 const { project } = Astro.props;
 ---
 
-<article class="project-card">
-  <div class="project-card-top">
+<article class="reading-card reading-project-card">
+  <header class="reading-project-card-header">
     <span class="project-symbol" aria-hidden="true">{project.symbol}</span>
-    <span class="project-category">{project.category}</span>
+    <div><p>{project.category}</p><h2><a href={projectPath(project)}>{project.name}</a></h2></div>
+  </header>
+  <p class="reading-project-description">{project.summary}</p>
+  <div class="reading-chip-list" aria-label="主要技术">
+    {project.technologies.map((tech) => <span class="reading-chip">{tech}</span>)}
   </div>
-  <h3><a class="project-title-link" href={projectPath(project)}>{project.name}</a></h3>
-  <p class="project-summary">{project.summary}</p>
-  <div class="tech-tags" aria-label="主要技术">
-    {project.technologies.slice(0, 3).map((tech) => (
-      <span class="tech-tag">{tech}</span>
-    ))}
-  </div>
-  <a class="project-more" href={projectPath(project)}>
-    了解项目 <span aria-hidden="true">→</span>
-  </a>
+  <a class="post-preview-more" href={projectPath(project)} aria-label={'了解项目：' + project.name}
+    >了解项目 <span aria-hidden="true">↗</span></a
+  >
 </article>

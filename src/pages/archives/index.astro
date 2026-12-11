@@ -1,19 +1,17 @@
 ---
-import {getPublishedArticles, getArticlePath, articleDate} from '../../utils/blog';
+// 全部文章的时间轴入口，全文搜索由公共布局中的全站弹窗负责。
+import { getPublishedArticles } from '../../utils/blog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const articles=await getPublishedArticles();
-const years=[...new Set(articles.map(a=>a.data.pubDate.getUTCFullYear()))];
+import PageHeading from '../../components/PageHeading.astro';
+import ArchiveTimeline from '../../components/ArchiveTimeline.astro';
+const articles = await getPublishedArticles();
 ---
-<BaseLayout title="归档" description="xleiaの个人博客 - 文章归档">
- <section class="page-intro"><p class="eyebrow">ARCHIVES</p><h1>归档</h1><p class="lead">共计 {articles.length} 篇文章</p></section>
- <section class="archive-board" aria-label="文章归档">
- {years.map(year=><div class="archive-year" id={'year-'+year}>
-  <h2><a href={'/archives/'+year+'/'}>{year}</a></h2><ol class="article-list">
-  {articles.filter(a=>a.data.pubDate.getUTCFullYear()===year).map(a=><li class="article-list-item">
-   <time class="article-date" datetime={articleDate(a)}>{articleDate(a)}</time>
-   <div class="article-info"><a href={getArticlePath(a)}>{a.data.title}</a></div>
-  </li>)}
-  </ol>
- </div>)}
- </section>
+
+<BaseLayout title="文章" description="Xleia 的全部文章，按时间浏览。">
+  <PageHeading
+    eyebrow="ARCHIVE / 时间轴"
+    title="文章归档"
+    description={`共计 ${articles.length} 篇文章，按发布时间浏览`}
+  />
+  <ArchiveTimeline articles={articles} />
 </BaseLayout>

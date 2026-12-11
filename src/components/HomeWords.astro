@@ -1,0 +1,43 @@
+---
+// 首页随笔：共用随笔页数据；预留最长句子高度，避免逐字出现时推动其他内容。
+import { WORDS } from '../data/words';
+const sentences = [...new Set(WORDS.map((word) => word.text.trim()).filter(Boolean))];
+---
+
+{
+  sentences.length > 0 && (
+    <div class="home-words" data-home-words>
+      <div class="home-words-stage">
+        <div class="home-words-reserve" aria-hidden="true">
+          {sentences.map((sentence) => (
+            <span>{sentence}</span>
+          ))}
+        </div>
+        <p class="landing-motto">
+          <button
+            type="button"
+            class="home-word-toggle"
+            data-word-toggle
+            aria-label={sentences[0] + '；点击暂停或继续轮播'}
+            aria-pressed="false"
+            title="点击文字暂停或继续"
+            disabled
+          >
+            <span data-word-current aria-hidden="true">{sentences[0]}</span>
+          </button>
+        </p>
+      </div>
+      <ul hidden data-word-items>
+        {sentences.map((sentence) => (
+          <li>{sentence}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+<script>
+  import { mountWordRotation } from '../scripts/home-words';
+
+  const root = document.querySelector<HTMLElement>('[data-home-words]');
+  if (root) mountWordRotation(root);
+</script>

@@ -1,0 +1,156 @@
+---
+// 文章详情：独立宽屏三栏，左侧阅读辅助，中间正文，右侧时钟与导航。
+import { render, type CollectionEntry } from 'astro:content';
+import {
+  getPublishedArticles,
+  getArticlePath,
+  articleDate,
+  getCategories,
+  getTags
+} from '../../../../../utils/blog';
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import ArticleSidebarLeft from '../../../../../components/ArticleSidebarLeft.astro';
+import ArticleSidebarRight from '../../../../../components/ArticleSidebarRight.astro';
+import { articleSummary } from '../../../../../utils/discovery';
+import { selectRelatedArticles } from '../../../../../utils/related-articles';
+import '../../../../../styles/article-reading.css';
+
+// 路由统一从文章公共服务取得，保留历史地址并自动支持新年份。
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((article) => {
+    const parts = getArticlePath(article).split('/').filter(Boolean);
+    if (parts.length < 4) throw new Error(`Invalid article URL ${getArticlePath(article)}`);
+    return {
+      // Gitee 的刷题本使用两级 slug；其余永久链接保持原样。
+      params: { year: parts[0], month: parts[1], day: parts[2], slug: parts.slice(3).join('/') },
+      props: { article }
+    };
+  });
+}
+
+interface Props {
+  article: CollectionEntry<'blog'>;
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+const articles = await getPublishedArticles();
+const path = getArticlePath(article);
+// 文章按发布日期倒序排列，据此定位较新和较早的相邻文章。
+const current = articles.findIndex((item) => getArticlePath(item) === path);
+const newer = current > 0 ? articles[current - 1] : undefined;
+const older = current >= 0 ? articles[current + 1] : undefined;
+const categoryGroups = getCategories(articles);
+const tagGroups = getTags(articles);
+const namesForPath = (groups: typeof categoryGroups, target: string) =>
+  groups.filter((group) => group.paths.includes(target)).map((group) => group.slug);
+
+// 使用同一份已发布数据与历史分类映射，相关文章不包含草稿或自身。
+const relatedCandidates = articles.map((item) => {
+  const itemPath = getArticlePath(item);
+  return {
+    path: itemPath,
+    title: item.data.title,
+    date: articleDate(item),
+    category: item.data.category,
+    categories: namesForPath(categoryGroups, itemPath),
+    tags: namesForPath(tagGroups, itemPath)
+  };
+});
+const categories = namesForPath(categoryGroups, path);
+const tags = namesForPath(tagGroups, path);
+const related = selectRelatedArticles(
+  { path, title: article.data.title, date: articleDate(article), category: article.data.category, categories, tags },
+  relatedCandidates
+);
+// 优先使用作者填写的摘要，否则复用现有正文摘录，不生成虚构内容。
+const summary = articleSummary(article);
+// 根据中文字符与其他词汇数量粗略估算阅读分钟数，不作为精确阅读统计。
+const raw = article.body ?? '';
+const han = raw.match(/\p{Script=Han}/gu)?.length ?? 0;
+const words = raw.replace(/\p{Script=Han}/gu, ' ').match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+const minutes = Math.max(1, Math.ceil(han / 350 + words / 220));
+const date = articleDate(article);
+const historical = article.data.historical;
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description ??
+    (historical ? '历史技术笔记：' : '技术笔记：') + article.data.title}
+  canonicalPath={getArticlePath(article)}
+  reading
+>
+  <div class="article-reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <div class="article-reading-layout" data-reading-layout>
+    <ArticleSidebarLeft minutes={minutes} related={related} />
+    <article class="post reading-post" data-reading-article>
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span aria-hidden="true">/</span>
+        <a href="/archives/">文章</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{historical ? '历史文章' : '文章'}</span>
+      </nav>
+      <header class="post-header">
+        <h1>{article.data.title}</h1>
+        <p class="post-meta">
+          <span>发布于 <time datetime={date}>{date}</time></span>
+          <span class="article-meta-dot" aria-hidden="true">·</span>
+          <span>约 {minutes} 分钟阅读</span>
+          {historical && <><span class="article-meta-dot" aria-hidden="true">·</span><span>历史归档</span></>}
+        </p>
+      </header>
+      <section class="article-summary" data-article-summary aria-label="本文摘要">
+        <h2>本文摘要</h2>
+        <p>{summary}{!article.data.description && summary.length === 240 ? '…' : ''}</p>
+      </section>
+      {
+        historical && (
+          <p class="post-notice">
+            本文保留 2023
+            年历史笔记内容。部分技术版本、配置和解决方法可能已过时，实际使用前请核实最新文档。
+          </p>
+        )
+      }
+      <div class="post-content" data-reading-content>
+        <Content />
+      </div>
+      <footer class="post-footer">
+        <nav class="article-neighbors" aria-label="相邻文章">
+          {
+            newer && (
+              <a href={getArticlePath(newer)} rel="prev">
+                <>
+                  <small>← 上一篇（较新）</small>
+                  <strong>{newer.data.title}</strong>
+                </>
+              </a>
+            )
+          }
+          {
+            older && (
+              <a href={getArticlePath(older)} rel="next">
+                <>
+                  <small>下一篇（较早） →</small>
+                  <strong>{older.data.title}</strong>
+                </>
+              </a>
+            )
+          }
+        </nav>
+        <a class="text-link" href="/archives/">← 返回文章目录</a>
+      </footer>
+    </article>
+    <ArticleSidebarRight headings={headings} categories={categories} tags={tags} />
+  </div>
+  <dialog class="article-image-dialog" data-image-dialog aria-label="图片预览">
+    <form method="dialog">
+      <button type="submit" class="image-dialog-close" aria-label="关闭图片预览">关闭 ×</button>
+    </form>
+    <img alt="" data-image-preview />
+    <p data-image-caption></p>
+  </dialog>
+</BaseLayout>
+<script>
+  import '../../../../../scripts/article-reading';
+</script>

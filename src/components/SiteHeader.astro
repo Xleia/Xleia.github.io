@@ -1,36 +1,75 @@
 ---
+// 全站导航：统一主导航、当前页面状态、文章搜索入口、主题开关和移动端折叠菜单。
 import ThemeToggle from './ThemeToggle.astro';
-import { SITE, NAV_ITEMS, MORE_ITEMS } from '../data/site';
-interface Props { overlay?: boolean; }
-const { overlay=false } = Astro.props;
-const path=Astro.url.pathname;
-const isCurrent=(href:string)=>href==='/'?path==='/':path===href||path.startsWith(href);
+import NavIcon from './NavIcon.astro';
+import '../styles/navigation.css';
+import { SITE, NAV_ITEMS } from '../data/site';
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  href === '/'
+    ? path === '/'
+    : href === '/archives/' && /^\/\d{4}\/\d{2}\/\d{2}\//.test(path)
+      ? true
+      : path === href || path.startsWith(href);
 ---
-<header class:list={['site-header',{'site-header--overlay':overlay}]} id="site-header">
+
+<header class:list={['site-header', { 'site-header--overlay': overlay }]} id="site-header">
   <div class="container header-inner">
-    <a class="site-brand" href="/" aria-label={SITE.brand+'，返回首页'}>
-      <img class="site-avatar" src="/img/avatar.png" width="36" height="36" alt="" decoding="async" />
+    <a class="site-brand" href="/" aria-label={SITE.brand + '，返回首页'}>
+      <img
+        class="site-avatar"
+        src="/img/avatar.png"
+        width="36"
+        height="36"
+        alt=""
+        decoding="async"
+      />
       <span>{SITE.brand}</span>
     </a>
     <nav class="desktop-nav" aria-label="主导航">
       <ul class="nav-list">
-        {NAV_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}>{item.label}</a></li>)}
-        <li>
-          <details class="nav-more">
-            <summary>更多 <span aria-hidden="true">⌄</span></summary>
-            <div class="nav-more-content">
-              {MORE_ITEMS.map(item=><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}>{item.label}</a>)}
-            </div>
-          </details>
-        </li>
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                <>
+                  <NavIcon href={item.href} />
+                  <span>{item.label}</span>
+                </>
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
     <div class="header-actions">
-      <a class="header-search" href="/blog/#blog-search" title="搜索文章" aria-label="搜索文章">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.4 4.4"/>
+      <button
+        type="button"
+        class="header-action header-search"
+        data-search-open
+        aria-label="全文搜索"
+        aria-haspopup="dialog"
+        aria-controls="site-search"
+        title="全文搜索（Ctrl / ⌘ + K）"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="10.7" cy="10.7" r="6.7"></circle><path d="m16 16 4.4 4.4"></path>
         </svg>
-      </a>
+        <span class="header-action-label">搜索</span>
+      </button>
       <ThemeToggle />
       <details class="mobile-menu">
         <summary class="mobile-menu-trigger">
@@ -39,8 +78,18 @@ const isCurrent=(href:string)=>href==='/'?path==='/':path===href||path.startsWit
         </summary>
         <nav class="mobile-nav" aria-label="移动端导航">
           <ul class="mobile-nav-list">
-            {NAV_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}>{item.label}</a></li>)}
-            {MORE_ITEMS.map(item=><li><a href={item.href} aria-current={isCurrent(item.href)?'page':undefined}>{item.label}</a></li>)}
+            {
+              NAV_ITEMS.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                    <>
+                      <NavIcon href={item.href} />
+                      <span>{item.label}</span>
+                    </>
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </nav>
       </details>
@@ -48,14 +97,25 @@ const isCurrent=(href:string)=>href==='/'?path==='/':path===href||path.startsWit
   </div>
 </header>
 <script>
-  const overlay=document.querySelector<HTMLElement>('.site-header--overlay');
-  if(overlay){
-    const sync=()=>overlay.classList.toggle('is-scrolled',window.scrollY>48);
-    sync();window.addEventListener('scroll',sync,{passive:true});
+  // 根据滚动位置调整导航背景；使用 Escape 或点击外部关闭移动端菜单。
+  const overlay = document.querySelector<HTMLElement>('.site-header');
+  if (overlay) {
+    const sync = () => overlay.classList.toggle('is-scrolled', window.scrollY > 48);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
   }
-  document.addEventListener('click',e=>{
-    if(!(e.target instanceof Node))return;
-    document.querySelectorAll<HTMLDetailsElement>('.nav-more[open],.mobile-menu[open]')
-      .forEach(item=>{if(!item.contains(e.target as Node))item.open=false;});
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const opened = document.querySelectorAll<HTMLDetailsElement>('.mobile-menu[open]');
+    for (const item of opened) {
+      if (item.contains(document.activeElement)) item.querySelector('summary')?.focus();
+      item.open = false;
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target instanceof Node)) return;
+    document.querySelectorAll<HTMLDetailsElement>('.mobile-menu[open]').forEach((item) => {
+      if (!item.contains(e.target as Node)) item.open = false;
+    });
   });
 </script>

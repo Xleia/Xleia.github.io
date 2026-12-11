@@ -1,25 +1,54 @@
 <button
   type="button"
-  class="theme-toggle"
+  class="header-action theme-toggle"
   data-theme-toggle
   aria-label="切换深浅主题"
   title="切换深浅主题"
 >
-  <span data-theme-icon aria-hidden="true">◐</span>
+  <svg
+    class="theme-icon theme-icon-sun"
+    viewBox="0 0 24 24"
+    width="18"
+    height="18"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+  </svg>
+  <svg
+    class="theme-icon theme-icon-moon"
+    viewBox="0 0 24 24"
+    width="18"
+    height="18"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M20.7 14.6A9 9 0 0 1 9.4 3.3 9 9 0 1 0 20.7 14.6Z" />
+  </svg>
+  <span class="header-action-label" data-theme-label>浅色</span>
 </button>
 
 <script>
+  // 使用与导航一致的 SVG 图标，根元素主题属性负责切换颜色并保持状态。
   const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
 
   if (toggle) {
-    const icon = toggle.querySelector<HTMLElement>('[data-theme-icon]');
+    const label = toggle.querySelector<HTMLElement>('[data-theme-label]');
 
     const refreshLabel = () => {
       const isDark = document.documentElement.dataset.theme === 'dark';
       const description = isDark ? '切换为浅色模式' : '切换为深色模式';
       toggle.setAttribute('aria-label', description);
       toggle.setAttribute('title', description);
-      if (icon) icon.textContent = isDark ? '☀' : '☾';
+      if (label) label.textContent = isDark ? '浅色' : '深色';
     };
 
     refreshLabel();
@@ -29,7 +58,7 @@
       try {
         window.localStorage.setItem('xleia-theme', nextTheme);
       } catch {
-        // Private browsing or disabled storage: the current page can still switch.
+        // 本地存储不可用时，当前页面仍可切换主题。
       }
       refreshLabel();
     });

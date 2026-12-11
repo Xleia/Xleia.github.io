@@ -1,3 +1,4 @@
+/* 个人项目展示和详情页的基础样式。 */
 /* P2-1: reusable project and home-page presentation */
 .home-section {
   margin-top: clamp(3rem, 7vw, 5.5rem);
@@ -28,7 +29,7 @@
   padding: clamp(1.4rem, 2.5vw, 2rem);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  background: var(--color-card-surface);
   box-shadow: var(--shadow-card);
 }
 
@@ -195,7 +196,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .project-card::before {
@@ -224,7 +228,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card { transition: none; }
+  .project-card {
+    transition: none;
+  }
   .project-card:hover,
-  .project-card:focus-within { transform: none; }
+  .project-card:focus-within {
+    transform: none;
+  }
 }

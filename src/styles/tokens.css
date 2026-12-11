@@ -1,18 +1,60 @@
+/* 全局设计 Token：集中定义篮球主题的颜色、字号相关间距、圆角、容器宽度和阴影；浅色模式只覆盖必要颜色。 */
 :root {
- color-scheme:light;
- --color-bg:#f5f7fb;--color-surface:#fff;--color-surface-alt:#f1f5fa;
- --color-text:#27364b;--color-muted:#718298;--color-border:#e4eaf0;
- --color-accent:#48729a;--color-accent-hover:#2a547e;--color-focus:#dbab82;
- --color-shadow:rgb(29 57 89 / 10%);
- --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-6:1.5rem;
- --space-8:2rem;--space-12:3rem;--space-16:4rem;
- --radius-sm:.45rem;--radius-md:.8rem;--radius-lg:1.1rem;
- --container:75rem;--shadow-card:0 14px 42px var(--color-shadow);
+  color-scheme: dark;
+  --color-bg: #26292b;
+  --color-surface: #303436;
+  --color-surface-alt: #3b3f40;
+  --color-text: #f3eee6;
+  --color-muted: #bdc1c0;
+  --color-border: #494e50;
+  --color-accent: #e9a16e;
+  --color-accent-hover: #ffc29a;
+  --color-on-accent: #2a2927;
+  --color-focus: #f3b286;
+  --color-shadow: rgb(16 18 19 / 12%);
+
+  /* 全站内容卡片统一透明度：25% 底色、75% 透明，文字颜色不受影响。 */
+  --card-surface-opacity: 25%;
+  --color-card-surface: color-mix(
+    in srgb,
+    var(--color-surface) var(--card-surface-opacity),
+    transparent
+  );
+
+  /* 英文优先 IBM Plex Sans，中文使用 Noto Sans SC；代码和时钟使用等宽字体。 */
+  --font-ui:
+    'IBM Plex Sans Variable', 'Noto Sans SC Variable', 'Noto Sans CJK SC', 'Microsoft YaHei',
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'Noto Sans SC Variable', 'Noto Sans CJK SC', Consolas,
+    'Microsoft YaHei', monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius-sm: 0.45rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1.1rem;
+  --container: 75rem;
+  --shadow-card: 0 14px 42px var(--color-shadow);
 }
-:root[data-theme='light']{color-scheme:light}
-:root[data-theme='dark']{
- color-scheme:dark;--color-bg:#171d28;--color-surface:#232d3d;--color-surface-alt:#2d394c;
- --color-text:#edf2fa;--color-muted:#b4c2d3;--color-border:#3b4a5f;
- --color-accent:#a3c7ed;--color-accent-hover:#d1e5ff;--color-focus:#deb896;
- --color-shadow:rgb(0 0 0 / 24%);
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #eeeae3;
+  --color-surface: #faf7f2;
+  --color-surface-alt: #e4dfd6;
+  --color-text: #343637;
+  --color-muted: #606460;
+  --color-border: #cec8be;
+  --color-accent: #91461f;
+  --color-accent-hover: #6c3218;
+  --color-on-accent: #fff8ed;
+  --color-focus: #a35329;
+  --color-shadow: rgb(55 46 39 / 10%);
 }
